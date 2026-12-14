@@ -1,0 +1,118 @@
+/* Three themes on one set of semantic tokens (DESIGN_SYSTEM.md §2). Components read only these. */
+:root,
+[data-theme='carta'] {
+  --surface: #f7f3ea;
+  --surface-raised: #fffdf8;
+  --surface-sunken: #f3eee4;
+  --ink: #1d1b18;
+  --ink-muted: #5e574d;
+  --accent: #7a1f2b;
+  --accent-text: #7a1f2b;
+  --on-accent: #ffffff;
+  --highlight: #efe3d3;
+  --hairline: #e4ddcf;
+  --scrim: rgba(29, 27, 24, 0.35);
+  --font-read: 'Literata Variable', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius-control: 12px;
+  --radius-sheet: 22px;
+  --sheet-inset: 0px;
+  --shadow-sheet: 0 -8px 32px rgba(29, 27, 24, 0.12);
+  --cover-sat: 38%;
+  --cover-light: 32%;
+  color-scheme: light;
+}
+
+[data-theme='carta-sera'] {
+  --surface: #1f1c18;
+  --surface-raised: #2a2621;
+  --surface-sunken: #181613;
+  --ink: #e9e2d4;
+  --ink-muted: #b5ab9a;
+  --accent: #d98c8f;
+  --accent-text: #e3a3a6;
+  --on-accent: #1f1c18;
+  --highlight: #3b332a;
+  --hairline: #3a342c;
+  --scrim: rgba(0, 0, 0, 0.5);
+  --font-read: 'Literata Variable', Georgia, serif;
+  --font-ui: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  --radius-control: 12px;
+  --radius-sheet: 22px;
+  --sheet-inset: 0px;
+  --shadow-sheet: 0 -8px 32px rgba(0, 0, 0, 0.4);
+  --cover-sat: 30%;
+  --cover-light: 40%;
+  color-scheme: dark;
+}
+
+[data-theme='piazza'] {
+  --surface: #efe6d8;
+  --surface-raised: #fffaf3;
+  --surface-sunken: #e4d8c6;
+  --ink: #2b2620;
+  --ink-muted: #5e544a;
+  --accent: #b4532a;
+  --accent-text: #9a3f1b;
+  --on-accent: #ffffff;
+  --highlight: #f7d9c4;
+  --hairline: #dccdb7;
+  --scrim: rgba(43, 38, 32, 0.35);
+  --font-read: 'Fraunces Variable', Georgia, serif;
+  --font-ui: 'Figtree Variable', system-ui, -apple-system, sans-serif;
+  --radius-control: 999px;
+  --radius-sheet: 28px;
+  --sheet-inset: 12px;
+  --shadow-sheet: 0 12px 40px rgba(43, 38, 32, 0.2);
+  --cover-sat: 52%;
+  --cover-light: 40%;
+  color-scheme: light;
+}
+
+[data-theme='notturno'] {
+  --surface: #0f1626;
+  --surface-raised: #18213a;
+  --surface-sunken: #0b1120;
+  --ink: #e8e6e1;
+  --ink-muted: #a7adb8;
+  --accent: #e0a458;
+  --accent-text: #e9b877;
+  --on-accent: #0f1626;
+  --highlight: #26324f;
+  --hairline: #2a3553;
+  --scrim: rgba(0, 0, 0, 0.55);
+  --font-read: 'Newsreader Variable', Georgia, serif;
+  --font-ui: 'Space Grotesk Variable', system-ui, -apple-system, sans-serif;
+  --radius-control: 10px;
+  --radius-sheet: 20px;
+  --sheet-inset: 0px;
+  --shadow-sheet: 0 -8px 40px rgba(0, 0, 0, 0.5);
+  --cover-sat: 45%;
+  --cover-light: 30%;
+  color-scheme: dark;
+}
+
+:root {
+  --font-ar: 'Noto Naskh Arabic Variable', 'Geeza Pro', 'Noto Naskh Arabic', serif;
+  --read-size: 19px;
+  --read-leading: 1.6;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --tabbar-h: 64px;
+  --mini-h: 60px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --motion: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0ms;
+  }
+}
