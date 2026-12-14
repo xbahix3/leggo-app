@@ -36,6 +36,11 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      # One preview server for both test steps: a second one refuses to start while the first shuts down.
+      - name: Start the preview server
+        run: |
+          nohup npm run preview > preview.log 2>&1 &
+          node -e "const go=async()=>{for(let i=0;i<60;i++){try{if((await fetch('http://localhost:4173/')).ok)return}catch{}await new Promise(r=>setTimeout(r,500))}process.exit(1)};go()"
       - name: End-to-end tests (automated browsers, not a real iPhone)
         run: npx playwright test e2e/smoke.spec.ts
       - name: Preview screenshots
