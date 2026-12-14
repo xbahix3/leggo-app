@@ -35,6 +35,7 @@ export function ReaderPage() {
   const readerSize = useSettings((s) => s.readerSize);
   const readerLeading = useSettings((s) => s.readerLeading);
   const paged = useSettings((s) => s.readerMode) === 'paged';
+  const settingsLoaded = useSettings((s) => s.loaded);
 
   const saved = useLiveQuery(() => db.positions.get([bookId, 'read']), [bookId]);
   const paramChapter = params.get('c');
@@ -80,9 +81,14 @@ export function ReaderPage() {
   const seen = useRef(new Set<string>());
   const restored = useRef('');
 
-  // Restore the position once per chapter.
+  // Switching between scroll and pages keeps your place: restore again in the new layout.
   useEffect(() => {
-    if (!data?.chapter || saved === undefined) return;
+    restored.current = '';
+  }, [paged]);
+
+  // Restore the position once per chapter, once the settings (and so the layout) are known.
+  useEffect(() => {
+    if (!data?.chapter || saved === undefined || !settingsLoaded) return;
     const key = `${bookId}:${chapterIdx}`;
     if (paged && !box.w) return;
     if (restored.current === key) return;
@@ -91,7 +97,9 @@ export function ReaderPage() {
     requestAnimationFrame(() => {
       const el = target ? document.querySelector<HTMLElement>(`[data-sid="${CSS.escape(target)}"]`) : null;
       if (paged) {
-        setPage(el ? pageOf(el, pagerRef.current) : 0);
+        const pager = pagerRef.current;
+        if (pager && pager.clientWidth) setPageCount(Math.max(1, Math.round(pager.scrollWidth / pager.clientWidth)));
+        setPage(el ? pageOf(el, pager) : 0);
         if (el && paramSentence) {
           el.classList.add('active');
           setTimeout(() => el.classList.remove('active'), 1600);
@@ -106,7 +114,7 @@ export function ReaderPage() {
         }
       } else window.scrollTo(0, 0);
     });
-  }, [data?.chapter, saved, bookId, chapterIdx, paramSentence, paged, box.w]);
+  }, [data?.chapter, saved, bookId, chapterIdx, paramSentence, paged, box.w, settingsLoaded]);
 
   // Track the reading position and the sentences you have seen.
   useEffect(() => {
@@ -157,9 +165,16 @@ export function ReaderPage() {
     if (!paged || !pager || !box.w) return;
     const count = () => setPageCount(Math.max(1, Math.round(pager.scrollWidth / box.w)));
     count();
+    // Columns are laid out after the fonts arrive, and resizing the article box does not always
+    // change its size in a multi-column flow, so count again on the next frame and after fonts load.
+    const raf = requestAnimationFrame(count);
+    void document.fonts?.ready.then(count);
     const ro = new ResizeObserver(count);
     if (articleRef.current) ro.observe(articleRef.current);
-    return () => ro.disconnect();
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
   }, [paged, box, data?.chapter, readerSize, readerLeading, showTr]);
 
   // Pages: show the current page, and save the position and the sentences on it.
