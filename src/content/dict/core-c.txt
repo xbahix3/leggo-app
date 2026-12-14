@@ -1,0 +1,62 @@
+# Adjectives
+antico|adj||A2|ancient, old|قديم، عتيق|antichi|
+anziano|adj||A2|elderly|مسنّ||
+azzurro|adj||A1|light blue, sky blue|أزرق فاتح||
+bello|adj||A1|beautiful, nice|جميل|bei,begli|
+bianco|adj||A1|white|أبيض|bianchi,bianche|
+bravo|adj||A1|good, skilled; (bravo!) well done|ماهر؛ (bravo!) أحسنت||
+caldo|adj||A1|hot, warm|ساخن، دافئ||
+caro|adj||A1|dear; expensive|عزيز؛ غالٍ||
+familiare|adj||B1|familiar|مألوف||
+forte|adj||A1|strong|قويّ||
+fresco|adj||A1|fresh, cool|طازج، بارد قليلًا|freschi,fresche|
+giallo|adj||A1|yellow|أصفر||
+giusto|adj||A2|right, fair, correct|صحيح، عادل، مناسب||
+grigio|adj||A1|grey|رماديّ|grigi,grigie|
+immobile|adj||B1|motionless, still|بلا حراك||
+liscio|adj||B1|smooth|ناعم، أملس|lisci,lisce|
+lungo|adj||A1|long|طويل|lunghi,lunghe|
+migliore|adj||A2|better, best|أفضل||
+nuovo|adj||A1|new|جديد||
+orgoglioso|adj||B1|proud|فخور||
+piccolo|adj||A1|small, little|صغير||
+pieno|adj||A1|full|مليء||
+privato|adj||A2|private|خاصّ||
+rosso|adj||A1|red|أحمر||
+scarico|adj||B1|flat (battery), empty|فارغ (البطّاريّة)|scarichi,scariche|
+silenzioso|adj||A2|silent, quiet|صامت، هادئ||
+stanco|adj||A1|tired|متعب|stanchi,stanche|
+stretto|adj||A2|narrow, tight|ضيّق|strettissimo,strettissima,strettissimi,strettissime|
+tortuoso|adj||B1|winding|متعرّج||
+triste|adj||A1|sad|حزين||
+vecchio|adj||A1|old|قديم، عجوز|vecchi,vecchie|
+verde|adj||A1|green|أخضر||
+# Names (proper nouns)
+Ada|name||A1|Ada (a name)|آدا (اسم)||
+Amira|name||A1|Amira (a name)|أميرة (اسم)||
+Ballarò|name||A1|Ballarò (a market in Palermo)|بالّارو (سوق في باليرمو)||
+Bianchi|name||A1|Bianchi (a surname)|بيانكي (اسم عائلة)||
+Bologna|name||A1|Bologna (a city)|بولونيا (مدينة)||
+Chiara|name||A1|Chiara (a name)|كيارا (اسم)||
+Elena|name||A1|Elena (a name)|إيلينا (اسم)||
+Ferri|name||A1|Ferri (a surname)|فيرّي (اسم عائلة)||
+Firenze|name||A1|Florence|فلورنسا||
+Giulia|name||A1|Giulia (a name)|جوليا (اسم)||
+Luca|name||A1|Luca (a name)|لوكا (اسم)||
+Lucia|name||A1|Lucia (a name)|لوتشيا (اسم)||
+Marco|name||A1|Marco (a name)|ماركو (اسم)||
+Napoli|name||A1|Naples|نابولي||
+Nicolò|name||A1|Nicolò (a name)|نيكولو (اسم)||
+Palermo|name||A1|Palermo|باليرمو||
+Paolo|name||A1|Paolo (a name)|باولو (اسم)||
+Pepe|name||A1|Pepe (the cat's name; pepe also means pepper)|بيبي (اسم القطّ؛ وتعني أيضًا الفلفل)||
+Rialto|name||A1|Rialto (a bridge and area in Venice)|ريالتو (جسر وحيّ في البندقيّة)||
+Roma|name||A1|Rome|روما||
+Sara|name||A1|Sara (a name)|سارة (اسم)||
+Sicilia|name||A1|Sicily|صقلّية||
+Tommaso|name||A1|Tommaso (a name)|توماسو (اسم)||
+Trieste|name||A1|Trieste (a city)|ترييستي (مدينة)||
+Tunisi|name||A1|Tunis|تونس (العاصمة)||
+Venezia|name||A1|Venice|البندقيّة||
+Youssef|name||A1|Youssef (a name)|يوسف (اسم)||
+kharshuf|name||A2|kharshuf (Arabic for artichoke)|خرشوف||

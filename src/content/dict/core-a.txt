@@ -1,0 +1,148 @@
+# lemma|pos|gender|level|English|Arabic (fusha)|extra forms|flags
+# pos: n noun, adj, v verb, adv, prep, conj, pron, art, det, num, intj, name, part (preposition+article)
+# flags: isc (-isc- verb), irr (irregular: only listed forms), ponte:<note> Arabic or English bridge
+il|art|m|A1|the (masculine)|الـ (أداة التعريف للمذكّر)|i|
+lo|art|m|A1|the (masculine, before s+consonant, z, gn)|الـ (للمذكّر قبل s مع ساكن أو z)|gli|
+la|art|f|A1|the (feminine)|الـ (أداة التعريف للمؤنّث)|le,l'|
+un|art|m|A1|a, an (masculine)|أداة التنكير للمذكّر|uno|
+una|art|f|A1|a, an (feminine)|أداة التنكير للمؤنّث|un'|
+a|prep||A1|to, at, in|إلى، في|ad|
+di|prep||A1|of, from|مِن (للملكيّة أو الأصل)|d'|
+da|prep||A1|from, at (someone's place), since|مِن، عند، منذ||
+in|prep||A1|in, into|في||
+con|prep||A1|with|مع||
+su|prep||A1|on|على||
+per|prep||A1|for, through, in order to|لِـ، من أجل||
+tra|prep||A2|between, among, in (time)|بين، خلال|fra|
+al|part|m|A1|to the, at the|إلى الـ، في الـ||
+alla|part|f|A1|to the, at the|إلى الـ، في الـ||
+ai|part|m|A1|to the, at the (plural)|إلى الـ (جمع)||
+all'|part||A1|to the, at the|إلى الـ||
+alle|part|f|A1|to the, at the (plural)|إلى الـ (جمع)||
+agli|part|m|A1|to the (plural)|إلى الـ (جمع)||
+del|part|m|A1|of the, some|من الـ، بعض||
+della|part|f|A1|of the, some|من الـ، بعض||
+dei|part|m|A1|of the, some (plural)|من الـ، بعض (جمع)||
+dello|part|m|A1|of the, some|من الـ، بعض||
+delle|part|f|A1|of the, some (plural)|من الـ، بعض (جمع)||
+degli|part|m|A1|of the, some (plural)|من الـ، بعض (جمع)||
+dell'|part||A1|of the, some|من الـ، بعض||
+dal|part|m|A1|from the|من الـ||
+dalla|part|f|A1|from the, at (someone's place)|من الـ، عند||
+dall'|part||A1|from the|من الـ||
+dai|part|m|A1|from the (plural)|من الـ (جمع)||
+nel|part|m|A1|in the|في الـ||
+nella|part|f|A1|in the|في الـ||
+nei|part|m|A1|in the (plural)|في الـ (جمع)||
+nell'|part||A1|in the|في الـ||
+sul|part|m|A1|on the|على الـ||
+sulla|part|f|A1|on the|على الـ||
+sui|part|m|A1|on the (plural)|على الـ (جمع)||
+sull'|part||A1|on the|على الـ||
+e|conj||A1|and|وَ|ed|
+o|conj||A1|or|أو||
+ma|conj||A1|but|لكنّ||
+se|conj||A2|if, whether|إذا، إنْ||
+che|conj||A1|that, which, who, what|أنّ، الذي، ماذا||
+come|adv||A1|how, like, as|كيف، مثل||
+quando|conj||A1|when|عندما، متى||
+perché|conj||A1|because, why|لأنّ، لماذا||
+dove|adv||A1|where|أين، حيث||
+quanto|adv||A1|how much|كم|quanta,quanti,quante|
+chi|pron||A1|who|مَن||
+cosa|pron|f|A1|what; thing|ماذا؛ شيء|cose|
+non|adv||A1|not|لا، ليس||
+sì|adv||A1|yes|نعم||
+no|adv||A1|no|لا||
+anche|adv||A1|also, too|أيضًا|anch'|
+ancora|adv||A1|still, again|لا يزال، مرّةً أخرى||
+sempre|adv||A1|always|دائمًا||
+mai|adv||A2|never, ever|أبدًا، قطّ||
+oggi|adv||A1|today|اليوم||
+domani|adv||A1|tomorrow|غدًا||
+ieri|adv||A1|yesterday|أمس||
+adesso|adv||A1|now|الآن||
+ora|adv||A1|now; hour|الآن؛ ساعة|ore|
+poi|adv||A1|then, afterwards|ثمّ، بعد ذلك||
+dopo|adv||A1|after, later|بعد||
+prima|adv||A1|before, first|قبل، أوّلًا||
+presto|adv||A1|early, soon, quickly|مبكّرًا، قريبًا، بسرعة||
+tardi|adv||A1|late|متأخّرًا||
+subito|adv||A1|at once, immediately|فورًا||
+qui|adv||A1|here|هنا|qua|
+lì|adv||A1|there|هناك|là|
+molto|adv||A1|very, a lot; much, many|جدًّا، كثيرًا؛ كثير|molta,molti,molte|
+tanto|adv||A1|so much; many|كثيرًا؛ كثير|tanta,tanti,tante|
+poco|adv||A1|little, not much|قليلًا|poca,pochi,poche|
+più|adv||A1|more, most|أكثر||
+meglio|adv||A2|better|أفضل||
+solo|adv||A1|only; alone|فقط؛ وحيد|sola,soli,sole|
+soltanto|adv||A2|only|فقط، ليس إلّا||
+quasi|adv||A2|almost|تقريبًا||
+piano|adv||A2|slowly, quietly; floor (of a building)|ببطء، بهدوء؛ طابق|piani|
+insieme|adv||A1|together|معًا||
+fuori|adv||A1|outside|في الخارج||
+dentro|adv||A1|inside|داخل||
+sotto|prep||A1|under, below|تحت||
+davanti|adv||A1|in front|أمام||
+accanto|adv||A2|next to, beside|بجانب||
+vicino|adv||A1|near, close by|قرب، بجانب|vicina,vicini,vicine|
+fino|prep||A2|until, as far as|حتّى||
+senza|prep||A1|without|بدون، بلا||
+così|adv||A1|so, like this|هكذا، إلى هذا الحدّ||
+allora|adv||A1|then, so|إذن، حينئذٍ||
+finalmente|adv||A2|finally, at last|أخيرًا||
+infine|adv||B1|at last, finally|في النهاية، أخيرًا||
+lentamente|adv||A2|slowly|ببطء||
+stamattina|adv||A1|this morning|هذا الصباح||
+stasera|adv||A1|this evening, tonight|هذا المساء، الليلة||
+nemmeno|adv||B1|not even|ولا حتّى||
+ecco|adv||A1|here is, here are|ها هو، تفضّل||
+bene|adv||A1|well, fine|جيّدًا، حسنًا||
+grazie|intj||A1|thank you|شكرًا||
+buongiorno|intj||A1|good morning, hello|صباح الخير||
+scusa|intj||A1|sorry, excuse me (informal)|عفوًا، آسف||
+scusi|intj||A1|excuse me (polite)|عفوًا (للاحترام)||
+oh|intj||A1|oh|أوه||
+pazienza|n|f|A2|patience; never mind|صبر؛ لا بأس||
+io|pron||A1|I|أنا||
+tu|pron||A1|you (informal)|أنتَ، أنتِ||
+lui|pron||A1|he, him|هو||
+lei|pron||A1|she, her; you (polite)|هي؛ حضرتك||
+noi|pron||A1|we|نحن||
+mi|pron||A1|me, to me, myself|ـني، لي، نفسي|me|
+ti|pron||A1|you, to you, yourself|ـكَ، لكَ، نفسَك|te|
+ci|pron||A1|us, to us; there|ـنا، لنا؛ هناك|c'|
+si|pron||A1|himself, herself, themselves; one|نفسه، نفسها؛ (للمجهول)|se|
+gli|pron||A2|to him; the (masculine plural)|له؛ الـ (للجمع المذكّر)||
+le|pron||A2|to her; them (feminine); the (feminine plural)|لها؛ ـهنّ؛ الـ (للجمع المؤنّث)||
+ne|pron||B1|of it, of them, some|منه، منها، بعضها||
+questo|det||A1|this|هذا|questa,questi,queste|
+quello|det||A1|that|ذلك|quella,quelli,quelle,quel,quei,quegli|
+ogni|det||A1|every, each|كلّ||
+tutto|det||A1|all, everything, whole|كلّ، جميع|tutta,tutti,tutte|
+altro|det||A1|other|آخَر|altra,altri,altre|
+stesso|adj||A2|same|نفسه|stessa,stessi,stesse|
+certo|adj||A2|certain; of course|معيّن؛ طبعًا|certa,certi,certe|
+nessuno|det||A2|no, nobody|لا أحد، لا أيّ|nessuna,nessun|
+mio|det||A1|my|ـي (للملكيّة)|mia,miei,mie|
+tuo|det||A1|your (informal)|ـكَ (للملكيّة)|tua,tuoi,tue|
+suo|det||A1|his, her, its; your (polite)|ـه، ـها (للملكيّة)|sua,suoi,sue|
+uno|num||A1|one|واحد||
+due|num||A1|two|اثنان||
+tre|num||A1|three|ثلاثة||
+sei|num||A1|six|ستّة||
+sette|num||A1|seven|سبعة||
+otto|num||A1|eight|ثمانية||
+nove|num||A1|nine|تسعة||
+dieci|num||A1|ten|عشرة||
+diciannove|num||A1|nineteen|تسعة عشر||
+ventotto|num||A1|twenty-eight|ثمانية وعشرون||
+quaranta|num||A1|forty|أربعون||
+settantatré|num||A2|seventy-three|ثلاثة وسبعون||
+novantuno|num||A2|ninety-one|واحد وتسعون|novantun|
+primo|adj||A1|first|أوّل|prima,primi,prime|
+terzo|adj||A1|third|ثالث|terza,terzi,terze|
+ultimo|adj||A1|last|أخير|ultima,ultimi,ultime|
+mezzo|n|m|A1|half; middle|نصف؛ وسط|mezza,mezz'|
+metà|n|f|A2|half, middle|نصف، منتصف||

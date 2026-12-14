@@ -1,0 +1,251 @@
+# Verbs
+essere|v||A1|to be|يكون، كان|è,sono,sei,siamo,siete,ero,eri,era,eravamo,erano,fu,fui,furono,sarà,sarei,sia,fosse,fossi,stato,stata,stati,state,essendo|irr
+avere|v||A1|to have|يملك، لديه|ho,hai,ha,abbiamo,avete,hanno,avevo,avevi,aveva,avevamo,avevano,ebbi,ebbe,ebbero,avrò,avrà,avrei,abbia,avessi,avesse,avuto,avendo|irr
+andare|v||A1|to go|ذهب، يذهب|vado,vai,va,andiamo,andate,vanno,andrò,andrei,vada,va'||
+fare|v||A1|to do, to make|فعل، صنع|faccio,fai,fa,facciamo,fate,fanno,facevo,facevi,faceva,facevano,feci,fece,fecero,farò,farei,faccia,facesse,fatto,fatta,fatti,facendo|irr
+dire|v||A1|to say, to tell|قال|dico,dici,dice,diciamo,dite,dicono,dicevo,diceva,dissi,disse,dissero,dirò,direi,dica,detto,detta,dicendo|irr
+stare|v||A1|to stay, to be (feeling, doing)|بقي، يكون (في حال)|sto,stai,sta,stiamo,state,stanno,stavo,stava,stavano,stetti,stette,starò,starei,stia,stesse,stato,stata,stando|irr
+volere|v||A1|to want|أراد|voglio,vuoi,vuole,vuol,vogliamo,volete,vogliono,volli,volle,vorrò,vorrei,vorrebbe,voglia|
+sapere|v||A1|to know, to know how to|عرف، يعرف كيف|so,sai,sa,sappiamo,sapete,sanno,seppi,seppe,saprò,saprei,sappia|
+potere|v||A1|to be able to, can|استطاع|posso,puoi,può,possiamo,potete,possono,potrò,potrei,possa|
+dovere|v||A1|to have to, must|يجب، اضطرّ|devo,devi,deve,dobbiamo,dovete,devono,dovrò,dovrei,debba|
+vedere|v||A1|to see|رأى|vidi,vide,videro,visto,vista,vedrò,vedrei|
+venire|v||A1|to come|جاء، أتى|vengo,vieni,viene,veniamo,venite,vengono,venni,venisti,venne,vennero,verrò,verrei,venga,venuto,venuta|
+prendere|v||A1|to take|أخذ|presi,prese,presero,preso,presa|
+mettere|v||A1|to put|وضع|misi,mise,misero,messo,messa|
+ammettere|v||B1|to admit|اعترف|ammisi,ammise,ammesso|
+chiedere|v||A1|to ask|سأل|chiesi,chiese,chiesero,chiesto,chiesta|
+rispondere|v||A1|to answer, to reply|أجاب، ردّ|risposi,rispose,risposero,risposto|
+scrivere|v||A1|to write|كتب|scrissi,scrisse,scritto,scritta|
+leggere|v||A1|to read|قرأ|lessi,lesse,letto,letta|
+rimanere|v||A2|to remain, to stay|بقي|rimango,rimani,rimane,rimangono,rimasi,rimase,rimasto,rimasta|
+vivere|v||A1|to live|عاش|vissi,visse,vissuto,vissuta|
+chiudere|v||A1|to close|أغلق، أغمض|chiusi,chiuse,chiuso,chiusa|
+ridere|v||A1|to laugh|ضحك|risi,rise,riso|
+sorridere|v||A2|to smile|ابتسم|sorrisi,sorrise,sorriso|
+appendere|v||B1|to hang (up)|علّق|appesi,appese,appeso,appesa|
+accendere|v||A2|to light, to switch on|أشعل، أضاء|accesi,accese,acceso,accesa|
+aprire|v||A1|to open|فتح|aperto,aperta|
+morire|v||A2|to die|مات، تُوفّي|muoio,muori,muore,muoiono,morto,morta|
+offrire|v||A2|to offer|قدّم، عرض|offerto,offerta|
+sedersi|v||A2|to sit down|جلس|siedo,siedi,siede,siedono,sedetti,sedette,seduto,seduta|
+bere|v||A1|to drink|شرب|bevo,bevi,beve,beviamo,bevete,bevono,bevevo,beveva,bevvi,bevve,bevuto,bevendo|irr
+dipendere|v||B1|to depend|توقّف على|dipeso|
+riconoscere|v||B1|to recognise|تعرّف، عرف|riconobbi,riconobbe,riconosciuto|
+scorrere|v||B1|to flow, to pass (time)|جرى، مضى|scorse,scorso|
+correre|v||A1|to run|ركض|corsi,corse,corso|
+decidere|v||A2|to decide|قرّر|decisi,decise,deciso,decisa|
+perdere|v||A1|to lose; (perdersi) to get lost|أضاع؛ ضاع|perso,persa|
+rompere|v||A2|to break|كسر|ruppi,ruppe,rotto,rotta|
+cadere|v||A2|to fall|سقط، وقع|caddi,cadde|
+dispiacere|v||A2|to be sorry (mi dispiace = I'm sorry)|أسِف (mi dispiace: أنا آسف)|dispiace|
+sentire|v||A1|to hear, to feel|سمع، شعر||
+seguire|v||A2|to follow|تبع||
+costruire|v||A2|to build|بنى||isc
+pulire|v||A2|to clean|نظّف||isc
+finire|v||A1|to finish, to end|انتهى، أنهى||isc
+preoccuparsi|v||A2|to worry|قلق||
+trovare|v||A1|to find|وجد||
+guardare|v||A1|to look at, to watch|نظر، شاهد||
+abitare|v||A1|to live (somewhere)|سكن||
+arrivare|v||A1|to arrive|وصل||
+attraversare|v||A2|to cross|عبر||
+camminare|v||A1|to walk|مشى||
+portare|v||A1|to bring, to carry|أحضر، حمل||
+pensare|v||A1|to think|فكّر، ظنّ||
+parlare|v||A1|to speak, to talk|تكلّم، تحدّث||
+preparare|v||A1|to prepare, to make|أعدّ، حضّر||
+pagare|v||A1|to pay|دفع||
+salutare|v||A1|to greet, to say goodbye|حيّا، ودّع||
+restare|v||A2|to stay, to remain|بقي||
+ripetere|v||A2|to repeat|كرّر||
+continuare|v||A2|to continue|استمرّ||
+costare|v||A1|to cost|كلّف، ثمنه||
+gridare|v||A2|to shout|صاح||
+fermarsi|v||A2|to stop|توقّف||
+mescolare|v||A2|to mix, to stir|خلط||
+impastare|v||B1|to knead|عجن||
+allargare|v||B1|to widen, to spread (arms)|وسّع، فتح (الذراعين)||
+alzare|v||A2|to raise, to lift|رفع||
+usare|v||A1|to use|استعمل||
+sembrare|v||A2|to seem|بدا||
+odorare|v||B1|to smell (of)|فاح برائحة||
+passare|v||A1|to pass, to go by|مرّ||
+lavorare|v||A1|to work|عمل||
+tagliare|v||A2|to cut|قطع||
+chiamare|v||A1|to call; (chiamarsi) to be called|نادى، اتّصل؛ (chiamarsi) اسمه||
+sistemare|v||B1|to arrange, to tidy up|رتّب||
+aspettare|v||A1|to wait (for)|انتظر||
+comprare|v||A1|to buy|اشترى||
+cercare|v||A1|to look for|بحث عن||
+suonare|v||A2|to play (an instrument), to ring|عزف، رنّ||
+bussare|v||A2|to knock|طرق (الباب)||
+ascoltare|v||A1|to listen (to)|استمع، أصغى||
+imparare|v||A1|to learn|تعلّم||
+svuotare|v||B1|to empty|أفرغ||
+spiegare|v||A2|to explain|شرح||
+girare|v||A2|to turn|أدار، قلّب||
+esitare|v||B1|to hesitate|تردّد||
+toccare|v||A2|to touch|لمس||
+cominciare|v||A1|to begin, to start|بدأ||
+tornare|v||A1|to return, to come back|عاد||
+dimenticare|v||A2|to forget|نسي||
+sistemarsi|v||B1|to settle in|استقرّ||
+## (nouns)
+abete|n|m|B1|fir, spruce|التنّوب (شجر)||
+albergo|n|m|A1|hotel|فندق||
+amica|n|f|A1|friend (female)|صديقة|amico,amici,amiche|
+anno|n|m|A1|year|سنة، عام||
+arancia|n|f|A1|orange|برتقالة|arance|ponte:From Arabic nāranj (نارنج), originally Persian.
+arabo|n|m|A2|Arab; Arabic (language)|عربيّ؛ اللغة العربيّة|araba,arabi,arabe|
+ascensore|n|m|A1|lift, elevator|مِصعَد||
+attrezzo|n|m|B1|tool|أداة||
+autunno|n|m|A1|autumn|خريف||
+bagno|n|m|A1|bathroom|حمّام||
+banco|n|m|A2|counter (at a bar)|مِنضدة، طاولة البيع||
+bar|n|m|A1|café, coffee bar|مقهى||
+biblioteca|n|f|A1|library|مكتبة (عامّة)||
+biglietteria|n|f|A2|ticket office|شبّاك التذاكر||
+biglietto|n|m|A1|ticket|تذكرة||
+binario|n|m|A2|platform, track|رصيف (في المحطّة)||
+borsa|n|f|A1|bag|حقيبة||
+bottega|n|f|B1|workshop, small shop|ورشة، دكّان||
+braccio|n|m|A2|arm|ذراع|braccia|
+buco|n|m|A2|hole|حفرة، ثقب||
+busta|n|f|A2|envelope|ظرف||
+caffè|n|m|A1|coffee; café|قهوة؛ مقهى||ponte:From Arabic qahwa (قهوة), via Turkish kahve.
+calle|n|f|B1|alley (in Venice)|زقاق (في البندقيّة)||
+camera|n|f|A1|bedroom, room|غرفة (نوم)||
+campo|n|m|A1|field|حقل||
+canale|n|m|A2|canal, channel|قناة||
+carciofo|n|m|A2|artichoke|خرشوف|carciofi|ponte:From Arabic kharshūf (خرشوف).
+cartolina|n|f|A2|postcard|بطاقة بريديّة||
+casa|n|f|A1|house, home, flat|بيت، منزل||
+caso|n|m|A2|chance, case|صدفة، حالة||
+cassetto|n|m|A2|drawer|دُرج||
+chiave|n|f|A1|key|مفتاح||
+collina|n|f|A2|hill|تلّ||
+colla|n|f|B1|glue|غِراء||
+colore|n|m|A1|colour|لون||
+coraggio|n|m|A2|courage|شجاعة||
+corda|n|f|A2|string, rope|وتر، حبل||
+cornetto|n|m|A1|croissant|كرواسون||
+cucina|n|f|A1|kitchen; cooking|مطبخ؛ طبخ||
+disastro|n|m|A2|disaster, mess|كارثة، فوضى||
+domenica|n|f|A1|Sunday|يوم الأحد||
+donna|n|f|A1|woman|امرأة||
+euro|n|m|A1|euro|يورو||
+farina|n|f|A2|flour|طحين||
+figlio|n|m|A1|son; (figli) children|ابن؛ أولاد|figli,figlia,figlie|
+fila|n|f|A2|queue, line|طابور، صفّ||
+fine|n|f|A1|end|نهاية||
+finestra|n|f|A1|window|نافذة||
+finestrino|n|m|A2|window (of a train or car)|نافذة (القطار أو السيّارة)||
+forchetta|n|f|A1|fork|شوكة||
+francobollo|n|m|A2|stamp|طابع بريديّ||
+frase|n|f|A1|sentence, phrase|جملة، عبارة||
+fratello|n|m|A1|brother|أخ||
+fretta|n|f|A2|hurry|عَجَلة||
+gatto|n|m|A1|cat|قطّ||
+giorno|n|m|A1|day|يوم||
+girasole|n|m|B1|sunflower|دوّار الشمس||
+gondola|n|f|B1|gondola|جندول||
+gondoliere|n|m|B1|gondolier|صاحب الجندول||
+grammo|n|m|A2|gram|غرام||
+impasto|n|m|B1|dough|عجين||
+impiegato|n|m|A2|clerk, employee|موظّف|impiegata|
+inverno|n|m|A1|winter|شتاء||
+lavoro|n|m|A1|work, job|عمل||
+legno|n|m|A2|wood|خشب||
+lettera|n|f|A1|letter|رسالة||
+libro|n|m|A1|book|كتاب||
+lingua|n|f|A1|language; tongue|لغة؛ لسان||
+lunedì|n|m|A1|Monday|يوم الإثنين||
+madre|n|f|A1|mother|أمّ||
+maestro|n|m|A2|master, teacher|معلّم، أستاذ||
+mamma|n|f|A1|mum|ماما، أمّي||
+mano|n|f|A1|hand|يد|mani|
+mappa|n|f|A1|map|خريطة||
+mattina|n|f|A1|morning|صباح||
+mercato|n|m|A1|market|سوق||
+messaggio|n|m|A1|message|رسالة||
+mestiere|n|m|B1|trade, craft|حرفة، صنعة||
+mezzanotte|n|f|A2|midnight|منتصف الليل||
+minuto|n|m|A1|minute|دقيقة||
+mucchio|n|m|B1|pile, heap|كومة||
+muro|n|m|A2|wall|جدار|muri|
+negozio|n|m|A1|shop|متجر||
+nome|n|m|A1|name|اسم||
+nonna|n|f|A1|grandmother|جدّة||
+nonno|n|m|A1|grandfather; (nonni) grandparents|جدّ؛ أجداد||
+nota|n|f|A2|note (music)|نغمة||
+occhio|n|m|A1|eye|عين||
+orologio|n|m|A1|clock, watch|ساعة||
+ottobre|n|m|A1|October|تشرين الأوّل، أكتوبر||
+paese|n|m|A1|village, small town; country|قرية، بلدة؛ بلد||
+parete|n|f|A2|wall (inside a room)|جدار (داخليّ)||
+parola|n|f|A1|word|كلمة||
+parte|n|f|A1|part, side|جزء، جهة||
+pasta|n|f|A1|pasta; dough|معكرونة؛ عجين||
+pavimento|n|m|A2|floor|أرضيّة||
+persona|n|f|A1|person|شخص||
+piede|n|m|A1|foot; (in piedi) standing|قدم؛ (in piedi) واقفًا||
+pianta|n|f|A1|plant|نبتة||
+piazza|n|f|A1|square|ساحة||
+pietra|n|f|A2|stone|حجر||
+pizza|n|f|A1|pizza|بيتزا||
+ponte|n|m|A1|bridge|جسر||
+porta|n|f|A1|door|باب||
+pranzo|n|m|A1|lunch|غداء||
+primavera|n|f|A1|spring|ربيع||
+problema|n|m|A1|problem|مشكلة||
+profumo|n|m|A2|smell, scent, perfume|رائحة، عطر||
+proposito|n|m|B1|purpose; (di proposito) on purpose|قصد؛ (di proposito) عمدًا||
+punto|n|m|A2|point|نقطة، لحظة||
+radio|n|f|A1|radio|مذياع، راديو||
+ragazzo|n|m|A1|boy, young man|شابّ، فتى||
+ragione|n|f|A2|reason; (avere ragione) to be right|سبب؛ (avere ragione) كان على حقّ||
+ricetta|n|f|A2|recipe|وصفة||
+ritardo|n|m|A2|delay|تأخير||
+ritorno|n|m|A2|return|عودة||
+sabato|n|m|A1|Saturday|يوم السبت||
+scala|n|f|A1|staircase; (scale) stairs|دَرَج، سُلَّم||
+scrivania|n|f|A2|desk|مكتب (طاولة)||
+secolo|n|m|A2|century|قرن||
+sera|n|f|A1|evening|مساء||
+signora|n|f|A1|lady, Mrs|سيّدة||
+signorina|n|f|A1|young lady, Miss|آنسة||
+silenzio|n|m|A2|silence|صمت||
+sole|n|m|A1|sun|شمس||
+sopracciglio|n|m|B1|eyebrow|حاجب|sopracciglia|
+stanza|n|f|A1|room|غرفة||
+stazione|n|f|A1|station|محطّة||
+strada|n|f|A1|road, street, way|طريق، شارع||
+suono|n|m|A2|sound|صوت||
+tabellone|n|m|A2|departures board|لوحة المواعيد||
+tavola|n|f|A2|board, plank; table|لوح؛ مائدة||
+tavolo|n|m|A1|table|طاولة||
+telefono|n|m|A1|phone|هاتف||
+tempo|n|m|A1|time; weather|وقت؛ طقس||
+terra|n|f|A1|ground, earth|أرض||
+terrazza|n|f|A2|terrace|شرفة||
+treno|n|m|A1|train|قطار||
+uccello|n|m|A2|bird|طائر||
+uomo|n|m|A1|man|رجل|uomini|
+uovo|n|m|A1|egg|بيضة|uova|
+valigia|n|f|A1|suitcase|حقيبة سفر|valigie|
+venditore|n|m|A2|seller, vendor|بائع||
+viaggio|n|m|A1|journey, trip|رحلة، سفر||
+violinista|n|f|B1|violinist|عازف الكمان||
+violino|n|m|A2|violin|كمان، كمنجة||
+vita|n|f|A1|life|حياة||
+voce|n|f|A1|voice|صوت||
+volo|n|m|A1|flight|رحلة جوّيّة||
+volta|n|f|A1|time (occasion)|مرّة||
+vulcano|n|m|A2|volcano|بركان||
+zafferano|n|m|B1|saffron|زعفران||ponte:From Arabic za'farān (زعفران).
+zia|n|f|A1|aunt|عمّة، خالة|zio|
+zucchero|n|m|A1|sugar|سكّر||ponte:From Arabic sukkar (سكّر).
+zucchina|n|f|A2|courgette, zucchini|كوسا|zucchine|
+controluce|adv||B1|against the light|في مواجهة الضوء||
+fatica|n|f|B1|effort; (a fatica) with difficulty, barely|جهد؛ (a fatica) بصعوبة||
