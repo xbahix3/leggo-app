@@ -12,6 +12,8 @@ export interface Lemma {
   ar: string;
   /** An Arabic or English bridge note (Ponte). */
   ponte?: string;
+  /** Where the entry comes from: Leggo's own dictionary (default) or the Wiktionary pack. */
+  source?: 'leggo' | 'wiktionary';
 }
 
 export interface Candidate {

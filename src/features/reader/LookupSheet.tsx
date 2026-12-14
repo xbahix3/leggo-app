@@ -10,6 +10,7 @@ import { getDictionary } from '../../core/lang/load';
 import { analyse } from '../../core/lang/lemmatize';
 import { POS_LABEL, type Lemma } from '../../core/lang/dictionary';
 import { formLabel } from '../../core/lang/formLabel';
+import { usePack } from '../../core/lang/pack';
 import { speak, hasSystemVoice } from '../../core/audio/speech';
 import { saveSentence, saveWord } from '../../core/memory/items';
 import { recordEncounter } from '../../core/memory/encounters';
@@ -30,7 +31,9 @@ export function LookupSheet({ sentence, token, onClose }: { sentence: Sentence |
   const [editingNote, setEditingNote] = useState(false);
   const [noteDraft, setNoteDraft] = useState('');
 
-  const analysis = useMemo(() => (token ? analyse(getDictionary(), token.text) : null), [token]);
+  const packStatus = usePack((s) => s.status);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- re-run once the dictionary pack has been added
+  const analysis = useMemo(() => (token ? analyse(getDictionary(), token.text) : null), [token, packStatus]);
   const senses = useMemo(() => {
     const out: { lemma: Lemma; tags: string[] }[] = [];
     for (const c of analysis?.candidates ?? []) {
@@ -103,10 +106,19 @@ export function LookupSheet({ sentence, token, onClose }: { sentence: Sentence |
                       {POS_LABEL[lemma.pos][lang]}
                       {lemma.gender ? ` · ${lemma.gender === 'm' ? (lang === 'ar' ? 'مذكّر' : 'masculine') : lang === 'ar' ? 'مؤنّث' : 'feminine'}` : ''}
                     </span>
-                    <SourceChip kind="dictionary" label={t('source_dictionary')} />
+                    <SourceChip kind="dictionary" label={lemma.source === 'wiktionary' ? 'Wiktionary' : t('source_dictionary')} />
                   </div>
-                  <p className="lk-gloss" lang={lang}>{lemma[lang]}</p>
-                  <p className="lk-other" lang={other}>{lemma[other]}</p>
+                  {lemma[lang] ? (
+                    <>
+                      <p className="lk-gloss" lang={lang}>{lemma[lang]}</p>
+                      {lemma[other] ? <p className="lk-other" lang={other}>{lemma[other]}</p> : null}
+                    </>
+                  ) : (
+                    <>
+                      <p className="lk-gloss" lang={other} dir="ltr">{lemma[other]}</p>
+                      <p className="caption">{t('noArabicYet')}</p>
+                    </>
+                  )}
                   <p className="caption" style={{ marginTop: 4 }}>{tags.map((tg) => formLabel(tg, lang)).join(' · ')}</p>
                   {lemma.ponte ? (
                     <p className="lk-ponte"><b>{t('bridge')}:</b> <span lang="ar">{lemma.ponte}</span></p>

@@ -31,6 +31,7 @@ const STRINGS = {
   nothingDue: { en: 'Nothing to review right now.', ar: 'لا شيء للمراجعة الآن.' },
   dueCount: { en: 'due', ar: 'مستحقّة' },
   source_dictionary: { en: 'Dictionary', ar: 'قاموس' },
+  noArabicYet: { en: 'No Arabic meaning for this word yet.', ar: 'لا يوجد معنى عربيّ لهذه الكلمة بعد، فهذا معناها بالإنجليزيّة.' },
   source_leggo: { en: 'Leggo note', ar: 'ملاحظة ليغّو' },
   source_rule: { en: 'Rule', ar: 'قاعدة' },
   source_mt: { en: 'Machine translation', ar: 'ترجمة آليّة' },
