@@ -100,6 +100,10 @@ test('milestone screens', async ({ page, browserName }, info) => {
   await shot('15-structure');
   await page.keyboard.press('Escape');
 
+  // M4: Voice Studio, in Arabic with the night theme, then in English with an entry
+  await page.goto('./#/settings');
+  await page.getByRole('radio', { name: 'Notturno' }).click();
+  await page.getByRole('radio', { name: 'العربيّة' }).click();
   await page.goto('./#/voices');
   await page.waitForTimeout(300);
   await shot('18-voice-studio-arabic');

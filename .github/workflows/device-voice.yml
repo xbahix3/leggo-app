@@ -52,7 +52,8 @@ jobs:
         if: always()
         run: |
           set -e
-          cp /tmp/device-voice/*.json /tmp/report/ 2>/dev/null || true
+          mkdir -p /tmp/report && cp /tmp/device-voice/*.json /tmp/report/ 2>/dev/null || true
+          cp -r test-results /tmp/report/ 2>/dev/null || true
           cd /tmp/report
           git init -q -b leggo/device-voice
           git config user.name "github-actions[bot]"

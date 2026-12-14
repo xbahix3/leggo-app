@@ -34,6 +34,8 @@ export default defineConfig({
     })
   ],
   worker: { format: 'es' },
+  // Bundle these up front, so the dev server never reloads the page when the voice loads.
+  optimizeDeps: { include: ['onnxruntime-web/wasm'] },
   build: {
     target: 'es2022',
     sourcemap: true,

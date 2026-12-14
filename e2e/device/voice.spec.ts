@@ -7,7 +7,17 @@ import { tmpdir } from 'node:os';
 const STORIES = (process.env.DEVICE_STORIES ?? '01-caffe-di-marco,02-una-nuova-casa').split(',');
 
 test('Paola runs on the device and speaks the first stories', async ({ page, browserName }) => {
+  // Warm up: the dev server may reload the page once while it prepares the voice's modules.
   await page.goto('/');
+  await page
+    .evaluate(async () => {
+      const dvPath = '/src/core/voice/deviceVoice.ts';
+      await import(/* @vite-ignore */ dvPath);
+    })
+    .catch(() => undefined);
+  await page.waitForLoadState('networkidle');
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
   const result = await page.evaluate(async (stories) => {
     // The dev server serves the source modules; the paths are strings so TypeScript leaves them alone.
     const dvPath = '/src/core/voice/deviceVoice.ts';
