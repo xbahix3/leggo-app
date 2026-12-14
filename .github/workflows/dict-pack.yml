@@ -1,0 +1,51 @@
+name: Dictionary pack
+
+# Builds public/packs/dict-it-v1.json from Wiktionary (Kaikki.org extract) and a frequency list,
+# then pushes it to the leggo/dict-pack branch for review before it is added to the app.
+on:
+  workflow_dispatch:
+  push:
+    branches: [leggo/rebuild]
+    paths: [scripts/build-dict-pack.mjs, .github/workflows/dict-pack.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download the sources
+        run: |
+          set -e
+          mkdir -p /tmp/src && cd /tmp/src
+          curl -fsSL -o it_50k.txt https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/it/it_50k.txt
+          if curl -fsSL -o italian.jsonl https://kaikki.org/dictionary/Italian/kaikki.org-dictionary-Italian.jsonl; then
+            echo "Using the Italian extract"
+          else
+            echo "Italian extract unavailable; filtering the full English Wiktionary extract"
+            curl -fsSL https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz | gunzip | grep -F '"lang_code": "it"' > italian.jsonl
+          fi
+          ls -la
+      - name: Build the pack
+        run: node scripts/build-dict-pack.mjs /tmp/src/italian.jsonl /tmp/src/it_50k.txt /tmp/out/dict-it-v1.json 15000
+      - name: Summary
+        run: |
+          ls -la /tmp/out
+          gzip -9 -k /tmp/out/dict-it-v1.json && ls -la /tmp/out
+          node -e "const p=require('/tmp/out/dict-it-v1.json');console.log(p.lemmas.slice(0,60).map(l=>l.join(' | ')).join('\n'))"
+      - name: Push to the leggo/dict-pack branch
+        run: |
+          set -e
+          cd /tmp/out && rm -f *.gz
+          git init -q -b leggo/dict-pack
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Dictionary pack for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" leggo/dict-pack
