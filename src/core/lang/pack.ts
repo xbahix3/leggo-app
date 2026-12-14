@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type { Dictionary, Lemma, Pos } from './dictionary';
 import { getDictionary } from './load';
+import arabic from '../../content/dict/ar-common.txt?raw';
 
 /** The Wiktionary-based dictionary pack built by scripts/build-dict-pack.mjs. */
 export interface DictPack {
@@ -54,6 +55,24 @@ export function mergePack(dict: Dictionary, pack: DictPack): number {
   return added;
 }
 
+/** Adds Leggo's fusha meanings (src/content/dict/ar-common.txt) to pack words that have none. */
+export function applyArabic(dict: Dictionary, src: string): number {
+  const byText = new Map<string, Lemma>();
+  for (const l of dict.lemmas.values()) if (l.source === 'wiktionary') byText.set(`${l.lemma.toLowerCase()}|${l.pos}`, l);
+  let n = 0;
+  for (const raw of src.split('\n')) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const [lemma = '', pos = '', ar = ''] = line.split('|');
+    const entry = byText.get(`${lemma.toLowerCase()}|${pos}`);
+    if (entry && !entry.ar && ar) {
+      entry.ar = ar;
+      n++;
+    }
+  }
+  return n;
+}
+
 interface PackState {
   status: 'idle' | 'loading' | 'ready' | 'missing';
   lemmas: number;
@@ -69,7 +88,9 @@ export async function loadDictionaryPack(): Promise<void> {
   try {
     const res = await fetch(`${import.meta.env.BASE_URL}${PACK_FILE}`);
     if (!res.ok) throw new Error(String(res.status));
-    const added = mergePack(getDictionary(), (await res.json()) as DictPack);
+    const dict = getDictionary();
+    const added = mergePack(dict, (await res.json()) as DictPack);
+    applyArabic(dict, arabic);
     usePack.setState({ status: 'ready', lemmas: added });
   } catch {
     usePack.setState({ status: 'missing' });

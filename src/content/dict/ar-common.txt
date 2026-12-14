@@ -1,0 +1,425 @@
+# Fusha meanings for common words that come from the Wiktionary pack (lemma|pos|Arabic).
+# Written for Leggo by Claude; a fusha reader should check them before release.
+me|pron|إيّاي، لي
+te|pron|إيّاك، لك
+era|n|عصر، حقبة
+fatto|adj|مصنوع، منجَز
+fatto|n|واقعة، حدث، أمر
+detto|adj|المسمّى، المذكور
+detto|n|قول مأثور، مَثَل
+stato|n|حالة؛ دولة
+tutti|pron|الجميع، كلّ الناس
+sia|conj|سواءٌ… أم…
+niente|pron|لا شيء
+niente|adv|إطلاقًا، أبدًا
+niente|n|العدم، لا شيء
+qualcosa|pron|شيءٌ ما
+davvero|adv|حقًّا، فعلًا
+fa|adv|منذ (تأتي بعد المدّة: due anni fa)
+vero|adj|صحيح، حقيقيّ
+vero|n|الحقيقة
+quindi|adv|لذلك، إذن
+quindi|conj|إذن، فـ
+loro|pron|هم، هنّ
+loro|det|ـهم، خاصّتهم
+forse|adv|ربّما، لعلّ
+li|pron|إيّاهم (للمذكّر)
+proprio|adj|خاصّ، ذاتيّ
+proprio|adv|تمامًا، فعلًا، بالضبط
+vi|pron|إيّاكم، لكم
+vi|adv|هناك، هنا
+credo|n|عقيدة، قانون الإيمان
+cui|det|الذي… (بعد حرف جرّ)، الذي له
+visto|n|تأشيرة
+qualcuno|pron|أحدٌ ما، شخصٌ ما
+voi|pron|أنتم، أنتنّ
+dio|n|إله
+padre|n|أب، والد
+bisogno|n|حاجة
+amico|n|صديق
+amico|adj|ودود، صديق
+posto|n|مكان، موضع
+via|n|شارع، طريق
+via|adv|بعيدًا، إلى الخارج
+signore|n|سيّد؛ الربّ
+modo|n|طريقة، أسلوب؛ صيغة (في النحو)
+qualche|det|بعض، بضعة
+già|adv|بالفعل، قد… من قبل
+troppo|det|كثير جدًّا، أكثر من اللازم
+troppo|pron|الكثير جدًّا
+troppo|adv|أكثر من اللازم، جدًّا
+ce|adv|هناك (قبل lo وla وne)
+male|adv|بشكلٍ سيّئ، خطأً
+male|n|شرّ؛ ألم؛ مرض
+favore|n|معروف، جميل
+successo|n|نجاح
+momento|n|لحظة
+nostro|det|ـنا، خاصّتنا
+nostro|pron|ما لنا
+tipo|n|نوع؛ شخص، رجل
+tipo|adv|مثل، نحو (في الكلام العامّيّ)
+prego|n|صلاة، دعاء
+grande|n|البالغ؛ العظيم
+appena|adv|بالكاد؛ للتوّ
+soldi|n|مال، نقود
+questi|pron|هذا (الشخص المذكور)
+idea|n|فكرة
+accordo|n|اتّفاق
+sicuro|adj|آمن؛ متأكّد
+sicuro|adv|بالتأكيد
+forza|n|قوّة
+mondo|n|عالَم، دنيا
+preso|adj|مشغول؛ مأخوذ
+nulla|pron|لا شيء
+nulla|n|العدم
+faccia|n|وجه
+ragazza|n|فتاة؛ صديقة
+famiglia|n|أسرة، عائلة
+notte|n|ليل، ليلة
+testa|n|رأس
+tesoro|n|كنز؛ يا عزيزي
+dato|n|معطًى، بيان
+bella|n|حسناء؛ يا جميلة
+moglie|n|زوجة
+storia|n|تاريخ؛ قصّة
+morto|adj|ميّت
+morto|n|ميّت، جثّة
+pronto|adj|جاهز، مستعدّ
+meno|adv|أقلّ
+dovuto|adj|مستحَقّ، واجب
+avanti|adv|إلى الأمام
+secondo|adj|ثانٍ
+secondo|n|ثانية (من الوقت)
+secondo|prep|وفقًا لـ، حسب
+polizia|n|شرطة
+mentre|conj|بينما، في حين
+letto|n|سرير
+aiuto|n|مساعدة، عون
+paura|n|خوف
+abbastanza|adv|بما يكفي؛ إلى حدٍّ ما
+capo|n|رئيس، قائد
+amore|n|حبّ
+macchina|n|آلة؛ سيّارة
+comunque|adv|على أيّ حال
+comunque|conj|مهما، ومع ذلك
+bambino|n|طفل
+vostro|det|ـكم، خاصّتكم
+vostro|pron|ما لكم
+neanche|adv|ولا حتّى
+giro|n|جولة؛ دورة
+morte|n|موت
+qua|adv|هنا
+diavolo|n|شيطان
+piacere|v|أعجبَ (mi piace: يعجبني)
+piacere|n|متعة، سرور
+contro|prep|ضدّ
+felice|adj|سعيد
+colpa|n|ذنب، خطأ
+andata|n|ذهاب
+quale|det|أيّ؟
+quale|pron|أيّ؟ الذي
+invece|adv|بدلًا من ذلك، بينما
+finito|adj|منتهٍ
+papa|n|بابا الفاتيكان
+almeno|adv|على الأقلّ
+passato|adj|ماضٍ، سابق
+passato|n|الماضي
+magari|adv|ربّما؛ يا ليت
+importante|adj|مهمّ
+settimana|n|أسبوع
+perso|adj|ضائع، مفقود
+uscire|v|خرجَ
+papà|n|بابا، أبي
+possibile|adj|ممكن
+scuola|n|مدرسة
+indietro|adv|إلى الوراء
+sangue|n|دم
+traduzione|n|ترجمة
+cuore|n|قلب
+marito|n|زوج
+difficile|adj|صعب
+ciò|pron|ذلك، هذا
+fantastico|adj|رائع؛ خياليّ
+numero|n|رقم، عدد
+veramente|adv|حقًّا، فعلًا
+serio|adj|جادّ، جدّيّ
+entrare|v|دخلَ
+qualsiasi|det|أيّ… كان
+acqua|n|ماء
+roba|n|أغراض، أشياء
+agente|n|وكيل؛ شرطيّ
+dietro|adv|خلفًا، وراءً
+dietro|prep|خلف، وراء
+corpo|n|جسم، جسد
+foto|n|صورة
+sacco|n|كيس
+capire|v|فهمَ
+cinque|num|خمسة
+strano|adj|غريب
+festa|n|حفلة؛ عيد
+senso|n|معنى؛ حاسّة؛ شعور
+genere|n|نوع؛ جنس (في النحو)
+quattro|num|أربعة
+attimo|n|لحظة
+sorella|n|أخت
+pure|adv|أيضًا
+probabilmente|adv|على الأرجح
+film|n|فيلم
+ufficio|n|مكتب
+verso|prep|نحو، باتّجاه
+verso|n|بيت شعر
+domanda|n|سؤال؛ طلب
+guerra|n|حرب
+dottore|n|طبيب؛ دكتور
+vista|n|بصر؛ منظر
+prova|n|تجربة، اختبار؛ دليل
+ricordo|n|ذكرى
+divertente|adj|مسلٍّ، ممتع
+paio|n|زوج (من الأشياء)
+conto|n|حساب؛ فاتورة
+unico|adj|وحيد؛ فريد
+esattamente|adv|بالضبط
+squadra|n|فريق
+esatto|adj|صحيح، دقيق
+sopra|prep|فوق
+sopra|adv|في الأعلى
+motivo|n|سبب، دافع
+cavolo|n|ملفوف
+capitano|n|قائد، نقيب
+gioco|n|لعبة
+perfetto|adj|كامل، مثاليّ
+mente|n|عقل، ذهن
+mangiare|v|أكلَ
+resto|n|الباقي؛ الفكّة
+credere|v|اعتقدَ، صدّقَ، آمنَ
+fortuna|n|حظّ؛ ثروة
+là|adv|هناك
+entrambi|det|كلا، كلتا
+entrambi|pron|كلاهما
+cena|n|عشاء
+controllo|n|مراقبة، فحص
+affari|n|أعمال، تجارة
+facile|adj|سهل
+tizio|n|شخصٌ ما، فلان
+sicurezza|n|أمان؛ يقين
+matrimonio|n|زواج؛ حفل زفاف
+fuoco|n|نار
+pistola|n|مسدّس
+re|n|ملك
+inizio|n|بداية
+causa|n|سبب؛ دعوى قضائيّة
+voglia|n|رغبة
+uccidere|v|قتلَ
+però|conj|لكنّ، غير أنّ
+vivo|adj|حيّ
+presidente|n|رئيس
+città|n|مدينة
+ospedale|n|مستشفى
+scritto|adj|مكتوب
+scritto|n|نصّ، كتابة
+attenzione|n|انتباه
+situazione|n|وضع، حالة
+omicidio|n|جريمة قتل
+ottimo|adj|ممتاز
+cura|n|عناية؛ علاج
+durante|prep|خلال، أثناء
+parole|n|كلمات
+lasciare|v|تركَ؛ سمحَ
+chiunque|pron|أيّ شخص، كلّ من
+pace|n|سلام
+musica|n|موسيقى
+diventare|v|أصبحَ، صارَ
+sbagliato|adj|خاطئ
+scelta|n|اختيار
+assolutamente|adv|تمامًا، قطعًا
+prigione|n|سجن
+giornata|n|يوم (بطوله)، نهار
+piuttosto|adv|إلى حدٍّ ما؛ بالأحرى
+buono|adj|جيّد؛ طيّب
+buono|n|قسيمة؛ الطيّب
+avvocato|n|محامٍ
+deciso|adj|حازم، عازم
+dormire|v|نامَ
+stupido|adj|غبيّ
+cielo|n|سماء
+aria|n|هواء؛ مظهر
+giù|adv|إلى الأسفل
+cane|n|كلب
+luce|n|ضوء، نور
+qualunque|det|أيّ… كان
+giovane|adj|شابّ، صغير السنّ
+giovane|n|شابّ
+fra|prep|بين؛ بعد (مدّة)
+provare|v|جرّبَ، حاولَ؛ شعرَ بـ
+lontano|adj|بعيد
+lontano|adv|بعيدًا
+gruppo|n|مجموعة
+arrivo|n|وصول
+passo|n|خطوة
+insomma|adv|باختصار، خلاصة القول
+onore|n|شرف
+aiutare|v|ساعدَ
+verità|n|حقيقة
+alto|adj|عالٍ، طويل
+futuro|n|المستقبل
+futuro|adj|مستقبليّ، قادم
+cibo|n|طعام
+odio|n|كراهية
+solito|adj|معتاد
+incidente|n|حادث
+intenzione|n|نيّة
+speciale|adj|خاصّ، مميّز
+cambiare|v|غيّرَ؛ تبدّلَ
+oltre|prep|ما وراء؛ أكثر من
+semplice|adj|بسيط
+riguardo|n|اعتبار، مراعاة
+aspetto|n|مظهر؛ جانب
+chiaro|adj|واضح؛ فاتح
+chiamata|n|مكالمة
+bocca|n|فم
+permesso|n|إذن، تصريح
+giocare|v|لعبَ
+ordine|n|أمر؛ ترتيب
+circa|adv|تقريبًا، نحو
+ovviamente|adv|بالطبع، بديهيًّا
+natale|n|ميلاد؛ عيد الميلاد
+sistema|n|نظام
+fondo|n|قاع، نهاية؛ صندوق ماليّ
+prossimo|adj|القادم، التالي
+prossimo|n|القريب، الغير
+fermo|adj|ثابت، ساكن
+mese|n|شهر
+controllare|v|راقبَ، تحقّقَ من
+appuntamento|n|موعد
+nave|n|سفينة
+grado|n|درجة
+libero|adj|حرّ؛ شاغر
+pezzo|n|قطعة
+segreto|n|سرّ
+segreto|adj|سرّيّ
+colpo|n|ضربة
+porto|n|ميناء
+oppure|conj|أو، وإلّا
+completamente|adv|تمامًا، كلّيًّا
+lista|n|قائمة
+veloce|adj|سريع
+assassino|n|قاتل
+finché|conj|طالما؛ حتّى
+ormai|adv|الآن وقد…، لم يعد…
+generale|adj|عامّ
+generale|n|جنرال، لواء
+tenere|v|أمسكَ؛ احتفظَ بـ
+pazzo|adj|مجنون
+vittima|n|ضحيّة
+consiglio|n|نصيحة؛ مجلس
+semplicemente|adv|ببساطة
+zio|n|عمّ، خال
+centro|n|مركز، وسط
+specie|n|نوع؛ فصيلة
+mille|num|ألف
+sogno|n|حلم
+carino|adj|لطيف، ظريف
+brutto|adj|قبيح؛ سيّئ
+incredibile|adj|لا يُصدَّق
+legge|n|قانون
+spesso|adv|غالبًا، كثيرًا
+spesso|adj|سميك
+scena|n|مشهد؛ خشبة المسرح
+gentile|adj|لطيف، مهذّب
+rispetto|n|احترام
+zitto|adj|صامت، ساكت
+incontro|n|لقاء؛ مباراة
+rapporto|n|تقرير؛ علاقة
+errore|n|خطأ
+sorpresa|n|مفاجأة
+occhiata|n|نظرة، لمحة
+risposta|n|جواب، ردّ
+servizio|n|خدمة
+medico|n|طبيب
+medico|adj|طبّيّ
+usato|adj|مستعمَل
+dolore|n|ألم؛ حزن
+personale|adj|شخصيّ
+personale|n|الموظّفون
+peggio|adv|أسوأ
+addio|n|وداع
+diverso|adj|مختلف
+realtà|n|واقع
+normale|adj|عاديّ، طبيعيّ
+fame|n|جوع
+programma|n|برنامج
+posizione|n|موقع، وضع
+compagnia|n|صحبة؛ شركة
+chiuso|adj|مغلق
+terribile|adj|فظيع
+attento|adj|منتبه، حذر
+impossibile|adj|مستحيل
+cioè|adv|أي، يعني
+studio|n|دراسة؛ مكتب
+arma|n|سلاح
+uscita|n|مخرج
+intorno|adv|حول، حوالَي
+video|n|فيديو
+grosso|adj|كبير، ضخم
+dolce|adj|حلو؛ لطيف
+dolce|n|حلوى
+cervello|n|دماغ
+interessante|adj|مثير للاهتمام
+peccato|n|خطيئة؛ يا للأسف
+questione|n|مسألة، قضيّة
+aereo|n|طائرة
+sala|n|قاعة، صالة
+base|n|أساس؛ قاعدة
+compleanno|n|عيد ميلاد
+relazione|n|علاقة؛ تقرير
+cliente|n|زبون، عميل
+spalle|n|كتفان؛ ظهر
+diritto|n|حقّ؛ قانون
+diritto|adj|مستقيم
+sicuramente|adv|بالتأكيد
+appartamento|n|شقّة
+denaro|n|مال
+serata|n|سهرة، أمسية
+nero|adj|أسود
+vestito|n|ثوب، فستان، بدلة
+vestito|adj|مرتدٍ ثيابه
+carta|n|ورق؛ خريطة؛ بطاقة
+iniziare|v|بدأَ
+conosciuto|adj|معروف
+zona|n|منطقة
+partita|n|مباراة
+spazio|n|فضاء؛ مكان، مساحة
+notizia|n|خبر
+linea|n|خطّ
+poliziotto|n|شرطيّ
+scappare|v|هربَ
+fronte|n|جبهة
+tranquillo|adj|هادئ، مطمئنّ
+simile|adj|مشابه
+calma|n|هدوء
+santo|adj|مقدّس
+santo|n|قدّيس
+ricerca|n|بحث
+pena|n|ألم، أسى؛ عقوبة
+scoprire|v|اكتشفَ؛ كشفَ
+altrimenti|adv|وإلّا
+luogo|n|مكان
+salvare|v|أنقذَ؛ حفظَ
+canzone|n|أغنية
+pubblico|adj|عامّ، عموميّ
+pubblico|n|الجمهور
+corso|n|دورة، مقرّر؛ مجرى؛ شارع رئيس
+regalo|n|هديّة
+né|conj|ولا
+missione|n|مهمّة
+salute|n|صحّة
+scelto|adj|مختار
+computer|n|حاسوب
+contatto|n|اتّصال
+pericolo|n|خطر
+entro|prep|في غضون، قبل
+freddo|adj|بارد
+freddo|n|البرد
+esercito|n|جيش
+dunque|conj|إذن
+infatti|adv|في الواقع، بالفعل
