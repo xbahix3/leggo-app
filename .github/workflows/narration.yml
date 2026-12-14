@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [leggo/rebuild]
-    paths: [scripts/render-narration.mjs, scripts/check-narration.mjs, .github/workflows/narration.yml, src/content/stories/**]
+    paths: [scripts/render-narration.mjs, scripts/piper-say.py, scripts/check-narration.mjs, .github/workflows/narration.yml, src/content/stories/**]
 
 permissions:
   contents: write
@@ -21,24 +21,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Get Piper, the voice and ffmpeg
         run: |
           set -e
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          # Paola's model card asks for Piper 1.5 or newer: its phonemizer matches her training.
+          pip install -q piper-tts==1.9.1
           mkdir -p /tmp/piper && cd /tmp/piper
-          curl -fsSL https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz | tar -xz
           V=https://huggingface.co/rhasspy/piper-voices/resolve/main/it/it_IT/paola/medium
           curl -fsSL -o it_IT-paola-medium.onnx "$V/it_IT-paola-medium.onnx"
           curl -fsSL -o it_IT-paola-medium.onnx.json "$V/it_IT-paola-medium.onnx.json"
           curl -fsSL -o MODEL_CARD "$V/MODEL_CARD" || true
-          cat MODEL_CARD || true
-          # Paola was trained with a newer Piper whose phoneme map also lists a few two-letter
-          # phonemes. The standalone Piper program only takes one-letter phonemes and never makes
-          # the others, so leave them out of the map it reads.
-          node -e "const f='it_IT-paola-medium.onnx.json',fs=require('fs'),c=JSON.parse(fs.readFileSync(f));const m=c.phoneme_id_map;for(const k of Object.keys(m))if([...k].length!==1){console.log('dropping',k);delete m[k]}fs.writeFileSync(f,JSON.stringify(c))"
-          ls -la /tmp/piper /tmp/piper/piper
+          python3 -c "import importlib.metadata as m; print('piper-tts', m.version('piper-tts'))"
       - name: Render
-        run: node scripts/render-narration.mjs /tmp/piper/piper/piper /tmp/piper/it_IT-paola-medium.onnx /tmp/out 1.05
+        run: node scripts/render-narration.mjs scripts/piper-say.py /tmp/piper/it_IT-paola-medium.onnx /tmp/out 1.05
       - name: Get whisper.cpp and the small multilingual model
         run: |
           set -e

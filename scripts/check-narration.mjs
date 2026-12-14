@@ -12,6 +12,9 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
+// The app's own speech normaliser (Node 22.18+ reads TypeScript): numbers become words on both
+// sides, so Whisper writing "28" for "ventotto" is not counted as a mistake.
+import { normaliseForSpeech } from '../src/core/lang/normalise.ts';
 
 const [whisper, model, outDir, partial] = process.argv.slice(2);
 if (!whisper || !model || !outDir) {
@@ -21,9 +24,9 @@ if (!whisper || !model || !outDir) {
 const work = join(tmpdir(), 'leggo-narration');
 const LIMIT = 0.05;
 
-/** Lower case, no punctuation, apostrophes split (l'orologio → l orologio), accents kept. */
+/** Lower case, numbers as words, no punctuation, apostrophes split (l'orologio → l orologio). */
 export function words(text) {
-  return text
+  return normaliseForSpeech(text)
     .toLowerCase()
     .replace(/[’']/g, ' ')
     .replace(/[^\p{L}\p{N}\s]/gu, ' ')

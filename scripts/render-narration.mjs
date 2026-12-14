@@ -4,7 +4,7 @@
  * where each sentence starts and ends. Runs in the `narration` workflow with the Piper command-line
  * program and an open Italian voice; nothing here runs in the app.
  *
- * Usage: node scripts/render-narration.mjs <piper binary> <voice .onnx> <out dir> [length scale]
+ * Usage: node scripts/render-narration.mjs <piper binary or scripts/piper-say.py> <voice .onnx> <out dir> [length scale]
  * Needs ffmpeg on the PATH. Writes <out>/<storyId>/<chapter>.m4a and <out>/manifest.json.
  */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
@@ -79,7 +79,10 @@ function trimSilence(samples, rate) {
 }
 
 function render(text, wavPath) {
-  const r = spawnSync(piper, ['--model', model, '--length_scale', lengthScale, '--output_file', wavPath], { input: text, encoding: 'utf8' });
+  // A .py "piper" is scripts/piper-say.py, for Piper 1.5+; otherwise the standalone program.
+  const r = piper.endsWith('.py')
+    ? spawnSync('python3', [piper, model, wavPath, lengthScale, join(outDir, 'piper-phonemes.tsv')], { input: text, encoding: 'utf8' })
+    : spawnSync(piper, ['--model', model, '--length_scale', lengthScale, '--output_file', wavPath], { input: text, encoding: 'utf8' });
   if (r.status !== 0) throw new Error(`Piper failed on "${text}": ${r.stderr}`);
 }
 
