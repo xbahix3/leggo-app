@@ -38,6 +38,10 @@
 .sent.active {
   background: var(--highlight);
 }
+.sent.listening {
+  background: var(--highlight);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
 .sent.hl-yellow { background: color-mix(in srgb, #f2d35b 38%, transparent); }
 .sent.hl-green { background: color-mix(in srgb, #7cc48a 34%, transparent); }
 .sent.hl-blue { background: color-mix(in srgb, #7aa9e0 34%, transparent); }

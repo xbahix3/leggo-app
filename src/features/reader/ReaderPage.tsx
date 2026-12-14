@@ -17,6 +17,7 @@ import { useSettings } from '../../app/settings';
 import { LookupSheet } from './LookupSheet';
 import { SearchSheet } from './SearchSheet';
 import { LayoutControl } from './LayoutControl';
+import { usePlayer } from '../player/playerStore';
 import './reader.css';
 
 interface Selection {
@@ -41,6 +42,8 @@ export function ReaderPage() {
   const paramChapter = params.get('c');
   const paramSentence = params.get('s');
   const chapterIdx = paramChapter !== null ? Number(paramChapter) : saved ? parseSentenceId(saved.sentenceId).chapter : saved === undefined ? 0 : 0;
+  // Read-along: the sentence the player is on, when it plays this chapter.
+  const listeningSid = usePlayer((s) => (s.bookId === bookId && s.chapter === chapterIdx && s.playing ? s.sentences[s.index]?.id : undefined));
 
   const data = useLiveQuery(async () => {
     const [book, chapter, sentences, chapterCount] = await Promise.all([
@@ -348,7 +351,7 @@ export function ReaderPage() {
                 <p>
                   {ss.map((s, si) => (
                     <span key={s.id}>
-                      <SentenceView s={s} colour={marks?.hl.get(s.id)} saved={marks?.savedLemmas} dict={dict} selected={sel?.sentence.id === s.id ? sel.token : undefined} />
+                      <SentenceView s={s} colour={marks?.hl.get(s.id)} saved={marks?.savedLemmas} dict={dict} selected={sel?.sentence.id === s.id ? sel.token : undefined} listening={listeningSid === s.id} />
                       {marks?.bm.has(s.id) || marks?.notes.has(s.id) ? <span className="marker" aria-hidden="true" /> : null}
                       {si < ss.length - 1 ? ' ' : ''}
                     </span>
@@ -424,13 +427,15 @@ function SentenceView({
   colour,
   saved,
   dict,
-  selected
+  selected,
+  listening
 }: {
   s: Sentence;
   colour: string | undefined;
   saved: Set<string | undefined> | undefined;
   dict: ReturnType<typeof getDictionary>;
   selected: Token | null | undefined;
+  listening?: boolean;
 }) {
   const tokens = useMemo(() => tokenize(s.text), [s.text]);
   const savedWords = useMemo(() => {
@@ -441,7 +446,7 @@ function SentenceView({
     });
     return out;
   }, [tokens, saved, dict]);
-  const cls = ['sent', colour ? `hl-${colour}` : '', selected !== undefined ? 'active' : ''].filter(Boolean).join(' ');
+  const cls = ['sent', colour ? `hl-${colour}` : '', selected !== undefined ? 'active' : '', listening ? 'listening' : ''].filter(Boolean).join(' ');
   return (
     <span className={cls} data-sid={s.id} tabIndex={0}>
       {tokens.map((tk, i) =>

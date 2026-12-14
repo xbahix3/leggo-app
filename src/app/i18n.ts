@@ -117,9 +117,20 @@ const STRINGS = {
   sleepTimer: { en: 'Sleep timer', ar: 'مؤقّت الإيقاف' },
   off: { en: 'Off', ar: 'إيقاف' },
   lockNote: {
-    en: 'This early version reads with your phone’s own voice, so it pauses when the screen locks. Listening with the screen locked comes with prepared audio.',
-    ar: 'تقرأ هذه النسخة المبكّرة بصوت هاتفك، لذا تتوقّف عند قفل الشاشة. الاستماع مع قفل الشاشة يأتي مع الصوت المُعَدّ مسبقًا.'
-  }
+    en: 'This book has no prepared audio yet, so your phone’s own voice reads it, and it pauses when the screen locks.',
+    ar: 'لا صوتَ مُعَدًّا لهذا الكتاب بعد، فيقرؤه صوت هاتفك، ويتوقّف عند قفل الشاشة.'
+  },
+  lockReady: {
+    en: 'Ready for locked listening: this book is on your phone and keeps playing with the screen locked.',
+    ar: 'جاهزٌ للاستماع مع قفل الشاشة: هذا الكتاب على هاتفك ويستمرّ في التشغيل والشاشة مقفلة.'
+  },
+  lockPreparing: { en: 'Getting this book ready for locked listening…', ar: 'جارٍ تجهيز هذا الكتاب للاستماع مع قفل الشاشة…' },
+  lockOnline: {
+    en: 'Plays with the screen locked, but this book isn’t saved for offline listening yet.',
+    ar: 'يعمل والشاشة مقفلة، لكنّ هذا الكتاب لم يُحفَظ للاستماع دون اتّصال بعد.'
+  },
+  audioError: { en: 'This chapter’s audio couldn’t be played.', ar: 'تعذّر تشغيل صوت هذا الفصل.' },
+  readFromHere: { en: 'Read from here', ar: 'اقرأ من هنا' }
 } satisfies Record<string, Record<UiLang, string>>;
 
 export type StringKey = keyof typeof STRINGS;

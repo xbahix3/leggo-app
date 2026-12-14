@@ -86,3 +86,11 @@
   text-align: center;
   margin-top: 12px;
 }
+
+.read-here {
+  margin: 14px auto 0;
+  display: flex;
+}
+.player-note.ok {
+  color: var(--accent-text);
+}

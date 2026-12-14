@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../core/store/db';
 import { parseSentenceId } from '../../core/doc/model';
@@ -16,14 +16,15 @@ import './player.css';
 const SPEEDS = [0.75, 0.9, 1, 1.15];
 
 /**
- * Full-screen player. This version speaks with the system voice, sentence by sentence.
- * Locked listening needs prepared audio files, which arrive with M3 and M4.
+ * Full-screen player. Books with prepared narration play from files (locked listening); others
+ * are read by the system voice, sentence by sentence, while the app is open.
  */
 export function PlayerPage() {
   const { bookId = '' } = useParams();
   const t = useT();
   const lang = useSettings((s) => s.uiLang);
   const toast = useToast((s) => s.show);
+  const navigate = useNavigate();
   const p = usePlayer();
   const [sleepAt, setSleepAt] = useState<number | null>(null);
   const [sleepMin, setSleepMin] = useState<number | null>(null);
@@ -45,22 +46,9 @@ export function PlayerPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data?.book, bookId]);
 
-  // Lock-screen and headphone controls: previous = Cosa?, next = Segna.
-  useEffect(() => {
-    if (!('mediaSession' in navigator) || !data?.book) return;
-    navigator.mediaSession.metadata = new MediaMetadata({ title: data.book.title, artist: 'Leggo', album: data.title });
-    const ms = navigator.mediaSession;
-    ms.setActionHandler('play', () => usePlayer.getState().play());
-    ms.setActionHandler('pause', () => usePlayer.getState().pause());
-    ms.setActionHandler('previoustrack', () => usePlayer.getState().cosa());
-    ms.setActionHandler('nexttrack', () => void usePlayer.getState().segna());
-    return () => {
-      for (const a of ['play', 'pause', 'previoustrack', 'nexttrack'] as MediaSessionAction[]) ms.setActionHandler(a, null);
-    };
-  }, [data?.book, data?.title]);
-
   useEffect(() => {
     if (p.error === 'noVoice') toast(t('noVoice'));
+    if (p.error === 'audio') toast(t('audioError'));
   }, [p.error, toast, t]);
 
   useEffect(() => {
@@ -101,7 +89,7 @@ export function PlayerPage() {
 
         <div className="player-controls">
           <button className="icon-btn big flip-rtl" aria-label={t('prevSentence')} onClick={p.prev}><Icon name="prev" filled size={26} /></button>
-          <button className="play-btn" aria-label={p.playing ? 'Pause' : t('listen')} onClick={() => (hasSystemVoice() ? p.toggle() : toast(t('noVoice')))}>
+          <button className="play-btn" aria-label={p.playing ? 'Pause' : t('listen')} onClick={() => (p.engine === 'file' || hasSystemVoice() ? p.toggle() : toast(t('noVoice')))}>
             <Icon name={p.playing ? 'pause' : 'play'} filled size={34} />
           </button>
           <button className="icon-btn big flip-rtl" aria-label={t('nextSentence')} onClick={p.next}><Icon name="next" filled size={26} /></button>
@@ -132,7 +120,12 @@ export function PlayerPage() {
             setSleepMin(null);
           }}>{t('off')}</button> : null}
         </div>
-        <p className="caption player-note">{t('lockNote')}</p>
+        <button className="btn read-here" onClick={() => s && void navigate(`/read/${bookId}?c=${p.chapter}&s=${encodeURIComponent(s.id)}`)}>
+          <Icon name="library" size={18} /> {t('readFromHere')}
+        </button>
+        <p className={`caption player-note${p.engine === 'file' && p.ready === 'ready' ? ' ok' : ''}`} role="status">
+          {p.engine === 'voice' ? t('lockNote') : p.ready === 'ready' ? t('lockReady') : p.ready === 'preparing' ? t('lockPreparing') : t('lockOnline')}
+        </p>
       </main>
     </>
   );

@@ -32,6 +32,10 @@ jobs:
           curl -fsSL -o it_IT-paola-medium.onnx.json "$V/it_IT-paola-medium.onnx.json"
           curl -fsSL -o MODEL_CARD "$V/MODEL_CARD" || true
           cat MODEL_CARD || true
+          # Paola was trained with a newer Piper whose phoneme map also lists a few two-letter
+          # phonemes. The standalone Piper program only takes one-letter phonemes and never makes
+          # the others, so leave them out of the map it reads.
+          node -e "const f='it_IT-paola-medium.onnx.json',fs=require('fs'),c=JSON.parse(fs.readFileSync(f));const m=c.phoneme_id_map;for(const k of Object.keys(m))if([...k].length!==1){console.log('dropping',k);delete m[k]}fs.writeFileSync(f,JSON.stringify(c))"
           ls -la /tmp/piper /tmp/piper/piper
       - name: Render
         run: node scripts/render-narration.mjs /tmp/piper/piper/piper /tmp/piper/it_IT-paola-medium.onnx /tmp/out 1.05

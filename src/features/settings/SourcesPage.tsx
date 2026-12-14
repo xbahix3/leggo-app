@@ -11,6 +11,7 @@ const ENTRIES: { name: string; what: { en: string; ar: string }; licence: string
   { name: 'ts-fsrs', what: { en: 'Review scheduling (FSRS).', ar: 'جدولة المراجعة (FSRS).' }, licence: 'MIT' },
   { name: 'Dexie', what: { en: 'Storage on your device (IndexedDB).', ar: 'التخزين على جهازك (IndexedDB).' }, licence: 'Apache-2.0' },
   { name: 'React, React Router, Zustand, fflate, MiniSearch, Workbox', what: { en: 'App framework, backup files and offline support.', ar: 'إطار التطبيق وملفّات النسخ الاحتياطيّ والعمل دون اتّصال.' }, licence: 'MIT' },
+  { name: 'Piper with the voice Paola (it_IT, medium)', what: { en: 'Narration of the starter stories, made in advance on a build computer. Piper’s phonemizer (eSpeak NG) ran only there and isn’t part of the app.', ar: 'قراءة قصص البداية، أُعدّت مسبقًا على حاسوب البناء. محلّل النطق في Piper ‏(eSpeak NG) عمل هناك فقط وليس جزءًا من التطبيق.' }, licence: 'Voice: CC0 1.0. Piper: MIT' },
   { name: 'System voice', what: { en: 'Your device’s own Italian voice, used for instant playback. Nothing is sent anywhere.', ar: 'صوت جهازك الإيطاليّ، يُستخدم للتشغيل الفوريّ. لا يُرسَل شيءٌ إلى أيّ مكان.' }, licence: 'Provided by your device' }
 ];
 
