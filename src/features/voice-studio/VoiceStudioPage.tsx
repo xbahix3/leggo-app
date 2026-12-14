@@ -169,7 +169,7 @@ export function VoiceStudioPage() {
 
         <section className="settings-group">
           <h2>{t('trySentence')}</h2>
-          <textarea className="field sample" lang="it" rows={2} value={text} onChange={(e) => setText(e.target.value)} aria-label={t('trySentence')} />
+          <textarea className="field sample" lang="it" dir="ltr" rows={2} value={text} onChange={(e) => setText(e.target.value)} aria-label={t('trySentence')} />
         </section>
 
         <section className="settings-group">
@@ -244,7 +244,7 @@ export function VoiceStudioPage() {
           <div className="list">
             <div className="list-row">
               <span className="grow">{t('voiceFiles')}</span>
-              <span className="caption">{storage ? `${MB(storage.voiceBytes)} MB` : '…'}</span>
+              <span className="caption" dir="ltr">{storage ? `${MB(storage.voiceBytes)} MB` : '…'}</span>
               {installed ? (
                 <button className="btn btn-small" onClick={() => void remove()}>
                   {t('remove')}
@@ -253,7 +253,7 @@ export function VoiceStudioPage() {
             </div>
             <div className="list-row">
               <span className="grow">{t('madeChapters')}</span>
-              <span className="caption">{storage ? `${storage.renders} · ${MB(storage.renderBytes)} MB` : '…'}</span>
+              <span className="caption" dir="ltr">{storage ? `${storage.renders} · ${MB(storage.renderBytes)} MB` : '…'}</span>
               {storage?.renders ? (
                 <button className="btn btn-small" onClick={() => void deleteChapters()}>
                   {t('remove')}

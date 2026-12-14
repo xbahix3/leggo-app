@@ -138,13 +138,13 @@ const STRINGS = {
   },
   trySentence: { en: 'Try a sentence', ar: 'جرّب جملة' },
   voiceStudioNarration: { en: 'Prepared narration', ar: 'القراءة المُعَدّة' },
-  voiceStudioNarrationSub: { en: 'Paola, prepared in advance for the starter stories. Plays a line from Il caffè di Marco.', ar: 'باولا، أُعِدّت مسبقًا لقصص البداية. تُسمِعك سطرًا من «Il caffè di Marco».' },
+  voiceStudioNarrationSub: { en: 'Paola, prepared in advance for the starter stories. Plays a line from Il caffè di Marco.', ar: 'باولا، أُعِدّت مسبقًا لقصص البداية. تُسمِعك سطرًا من «\u2066Il caffè di Marco\u2069».' },
   voicePhone: { en: 'Your phone’s voice', ar: 'صوت هاتفك' },
   voicePhoneSub: { en: 'Instant, but only while Leggo is open on screen.', ar: 'فوريّ، لكنّه يعمل فقط وليغّو ظاهرٌ على الشاشة.' },
   voiceDevice: { en: 'Paola on this phone', ar: 'باولا على هذا الهاتف' },
   voiceDeviceSub: {
     en: 'Reads your own books, also with the screen locked. A one-time download of about {mb} MB from Hugging Face; your books never leave your phone.',
-    ar: 'تقرأ كتبك، حتّى والشاشة مقفلة. تنزيلٌ لمرّةٍ واحدة بنحو {mb} ميغابايت من Hugging Face، ولا تغادر كتبك هاتفك أبدًا.'
+    ar: 'تقرأ كتبك، حتّى والشاشة مقفلة. تنزيلٌ لمرّةٍ واحدة بنحو {mb} ميغابايت من \u2066Hugging Face\u2069، ولا تغادر كتبك هاتفك أبدًا.'
   },
   voiceDeviceReady: { en: 'On this phone. Works offline.', ar: 'على هذا الهاتف، ويعمل دون اتّصال.' },
   download: { en: 'Download', ar: 'نزِّل' },
