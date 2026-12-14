@@ -251,7 +251,7 @@
 }
 .reader-wrap.paged .pager {
   overflow: hidden;
-  padding: 0 22px;
+  padding: 0;
   column-fill: auto;
 }
 .reader-wrap.paged .chapter-head {

@@ -44,6 +44,17 @@ test('pages layout turns pages and keeps the page after a reload', async ({ page
   await expect(bar).toContainText(/Page 1 of [2-9]/);
   await page.getByRole('button', { name: 'Next page' }).click();
   await expect(bar).toContainText('Page 2 of');
+  // The second page lines up with the first: its text starts at the same margin.
+  const margin = await page.evaluate(() => {
+    const wrap = document.querySelector('.reader-wrap')!.getBoundingClientRect();
+    const lefts = [...document.querySelectorAll('[data-sid]')]
+      .flatMap((el) => [...el.getClientRects()])
+      .map((r) => r.left - wrap.left)
+      .filter((x) => x >= 0 && x < wrap.width);
+    return Math.min(...lefts);
+  });
+  expect(margin).toBeGreaterThan(18);
+  expect(margin).toBeLessThan(26);
   await page.waitForTimeout(300);
   await page.reload();
   await expect(page.getByRole('navigation', { name: 'Pages' })).toContainText('Page 2 of');

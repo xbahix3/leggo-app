@@ -102,9 +102,9 @@ export function ReaderPage() {
       const el = target ? document.querySelector<HTMLElement>(`[data-sid="${CSS.escape(target)}"]`) : null;
       if (paged) {
         const pager = pagerRef.current;
-        if (pager && pager.clientWidth) setPageCount(Math.max(1, Math.round(pager.scrollWidth / pager.clientWidth)));
+        if (pager) setPageCount(countPages(pager, box.w));
         anchor.current = el ? target : null;
-        setPage(el ? pageOf(el, pager) : 0);
+        setPage(el ? pageOf(el, pager, box.w) : 0);
         if (el && paramSentence) {
           el.classList.add('active');
           setTimeout(() => el.classList.remove('active'), 1600);
@@ -170,9 +170,9 @@ export function ReaderPage() {
     const pager = pagerRef.current;
     if (!paged || !pager || !box.w) return;
     const count = () => {
-      setPageCount(Math.max(1, Math.round(pager.scrollWidth / box.w)));
+      setPageCount(countPages(pager, box.w));
       const el = anchor.current ? pager.querySelector<HTMLElement>(`[data-sid="${CSS.escape(anchor.current)}"]`) : null;
-      if (el) setPage(pageOf(el, pager));
+      if (el) setPage(pageOf(el, pager, box.w));
     };
     count();
     // Columns are laid out after the fonts arrive, and resizing the article box does not always
@@ -192,7 +192,7 @@ export function ReaderPage() {
     const pager = pagerRef.current;
     if (!paged || !pager || !box.w || !data?.chapter) return;
     pager.scrollTo({ left: page * box.w, behavior: 'instant' });
-    const onPage = [...pager.querySelectorAll<HTMLElement>('[data-sid]')].filter((el) => pageOf(el, pager) === page);
+    const onPage = [...pager.querySelectorAll<HTMLElement>('[data-sid]')].filter((el) => pageOf(el, pager, box.w) === page);
     for (const el of onPage) {
       const id = el.dataset.sid;
       if (id && !seen.current.has(id)) {
@@ -329,7 +329,11 @@ export function ReaderPage() {
           ref={pagerRef}
           dir="ltr"
           onClick={paged ? onTap : undefined}
-          style={paged && box.w ? { width: box.w, height: box.h, columnWidth: box.w - 44, columnGap: 44 } : undefined}
+          style={
+            paged && box.w
+              ? { width: box.w - 2 * GUTTER, height: box.h, marginInline: GUTTER, columnWidth: box.w - 2 * GUTTER, columnGap: 2 * GUTTER }
+              : undefined
+          }
         >
         <header className="chapter-head">
           <p className="eyebrow" dir={lang === 'ar' ? 'rtl' : 'ltr'}>{t('chapter')} {chapter.idx + 1}</p>
@@ -457,11 +461,22 @@ function SentenceView({
   );
 }
 
+/**
+ * Pages are CSS columns in a scroller as wide as one column, with a gap of two margins, so one page
+ * plus its gap is exactly the reading box's width. Margins sit outside the scroller: padding on a
+ * multi-column scroller pushes later pages sideways in WebKit.
+ */
+const GUTTER = 22;
+
+function countPages(pager: HTMLElement, pitch: number): number {
+  return Math.max(1, Math.round((pager.scrollWidth + 2 * GUTTER) / pitch));
+}
+
 /** Which page of a column-paged chapter an element sits on. */
-function pageOf(el: HTMLElement, pager: HTMLElement | null): number {
-  if (!pager || !pager.clientWidth) return 0;
+function pageOf(el: HTMLElement, pager: HTMLElement | null, pitch: number): number {
+  if (!pager || !pitch) return 0;
   // A sentence can run across two columns: its first line box says where it starts.
   const rect = el.getClientRects()[0] ?? el.getBoundingClientRect();
   const x = rect.left - pager.getBoundingClientRect().left + pager.scrollLeft;
-  return Math.max(0, Math.floor((x + 2) / pager.clientWidth));
+  return Math.max(0, Math.floor((x + 2) / pitch));
 }
