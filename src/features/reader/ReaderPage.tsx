@@ -80,6 +80,10 @@ export function ReaderPage() {
   const touch = useRef<{ x: number; y: number } | null>(null);
   const seen = useRef(new Set<string>());
   const restored = useRef('');
+  // Pages: the sentence you are reading. The page is worked out from it whenever the layout changes,
+  // so late fonts, a new text size or a resize keep your place.
+  const anchor = useRef<string | null>(null);
+  const userTurned = useRef(false);
 
   // Switching between scroll and pages keeps your place: restore again in the new layout.
   useEffect(() => {
@@ -99,6 +103,7 @@ export function ReaderPage() {
       if (paged) {
         const pager = pagerRef.current;
         if (pager && pager.clientWidth) setPageCount(Math.max(1, Math.round(pager.scrollWidth / pager.clientWidth)));
+        anchor.current = el ? target : null;
         setPage(el ? pageOf(el, pager) : 0);
         if (el && paramSentence) {
           el.classList.add('active');
@@ -164,7 +169,11 @@ export function ReaderPage() {
   useEffect(() => {
     const pager = pagerRef.current;
     if (!paged || !pager || !box.w) return;
-    const count = () => setPageCount(Math.max(1, Math.round(pager.scrollWidth / box.w)));
+    const count = () => {
+      setPageCount(Math.max(1, Math.round(pager.scrollWidth / box.w)));
+      const el = anchor.current ? pager.querySelector<HTMLElement>(`[data-sid="${CSS.escape(anchor.current)}"]`) : null;
+      if (el) setPage(pageOf(el, pager));
+    };
     count();
     // Columns are laid out after the fonts arrive, and resizing the article box does not always
     // change its size in a multi-column flow, so count again on the next frame and after fonts load.
@@ -182,12 +191,8 @@ export function ReaderPage() {
   useEffect(() => {
     const pager = pagerRef.current;
     if (!paged || !pager || !box.w || !data?.chapter) return;
-    pager.scrollTo({ left: page * box.w });
-    const left = pager.getBoundingClientRect().left;
-    const onPage = [...pager.querySelectorAll<HTMLElement>('[data-sid]')].filter((el) => {
-      const x = el.getBoundingClientRect().left - left;
-      return x >= -2 && x < box.w - 2;
-    });
+    pager.scrollTo({ left: page * box.w, behavior: 'instant' });
+    const onPage = [...pager.querySelectorAll<HTMLElement>('[data-sid]')].filter((el) => pageOf(el, pager) === page);
     for (const el of onPage) {
       const id = el.dataset.sid;
       if (id && !seen.current.has(id)) {
@@ -196,11 +201,15 @@ export function ReaderPage() {
       }
     }
     const first = onPage[0]?.dataset.sid;
-    if (first && restored.current) void db.positions.put({ bookId, mode: 'read', sentenceId: first, at: nowIso() });
+    if (!first || !userTurned.current) return;
+    userTurned.current = false;
+    anchor.current = first;
+    void db.positions.put({ bookId, mode: 'read', sentenceId: first, at: nowIso() });
   }, [paged, page, box, data?.chapter, bookId]);
 
   const turn = useCallback(
     (dir: 1 | -1) => {
+      userTurned.current = true;
       setPage((p) => Math.min(Math.max(0, p + dir), pageCount - 1));
     },
     [pageCount]
@@ -274,6 +283,7 @@ export function ReaderPage() {
   }
   const goChapter = (c: number) => {
     restored.current = '';
+    anchor.current = null;
     setPage(0);
     void navigate(`/read/${bookId}?c=${c}`, { replace: true });
     window.scrollTo(0, 0);
@@ -450,6 +460,8 @@ function SentenceView({
 /** Which page of a column-paged chapter an element sits on. */
 function pageOf(el: HTMLElement, pager: HTMLElement | null): number {
   if (!pager || !pager.clientWidth) return 0;
-  const x = el.getBoundingClientRect().left - pager.getBoundingClientRect().left + pager.scrollLeft;
+  // A sentence can run across two columns: its first line box says where it starts.
+  const rect = el.getClientRects()[0] ?? el.getBoundingClientRect();
+  const x = rect.left - pager.getBoundingClientRect().left + pager.scrollLeft;
   return Math.max(0, Math.floor((x + 2) / pager.clientWidth));
 }
