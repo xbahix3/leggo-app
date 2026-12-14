@@ -6,9 +6,9 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 
 | Milestone | State |
 | --- | --- |
-| M0 Proof on your iPhone | Test page built (`proof/`, in the build as `dist/proof/`); waiting on your yes to host it, and your iPhone |
+| M0 Proof on your iPhone | Test page built (`proof/`, in the build as `dist/proof/`); hosting on hold at your request ("Not yet") |
 | M1 Foundation | Done in code; device checks pending (see below) |
-| M2 The reader | Started: word sheet, sentence sheet, highlights, notes, bookmarks, search and position restore are in |
+| M2 The reader | Done in code: pages layout, dictionary pack v1, structure view and Arabic pass added; device checks pending |
 | M3 to M9 | Not started (M3 instant player and M5 review exist in a first form) |
 
 ## Current state (M1)
@@ -26,6 +26,14 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 - Words and review: saved items make FSRS cards (ts-fsrs): meaning, cloze and listening.
 - Player (instant mode): the system voice reads sentence by sentence, with Cosa? (replay slower) and Segna (save), speed, sleep timer and Media Session controls.
 
+## M2 additions
+
+- Pages layout (Settings or the text sheet: Scroll or Pages). Pages are CSS columns; turn by tapping the outer fifth of the page, swiping, the page bar or arrow keys. The page follows the sentence you are reading when fonts load or the text size changes, and the place is kept after a reload.
+- Dictionary pack v1 (`public/packs/dict-it-v1.json`, 1.5 MB, 15,000 lemmas and about 27,700 forms): English glosses from Wiktionary through Kaikki, ranked with the FrequencyWords Italian list. Built by `scripts/build-dict-pack.mjs` in the `dict-pack` workflow (it downloads the sources there; nothing is sent from the app). Loads in the background after start, is cached for offline use, and Leggo's own dictionary entries always win.
+- 420 fusha meanings for the most common pack words (`src/content/dict/ar-common.txt`). Other pack words show the English meaning with a note that the Arabic isn't ready yet.
+- Structure view in the sentence sheet: each word with its lemma, part of speech, form and meaning.
+- Sources page credits Wiktionary (CC BY-SA 4.0, GFDL) and FrequencyWords (CC BY-SA 4.0).
+
 ## Decisions
 
 - Sentence hash: cyrb53 instead of xxhash64 (no dependency; only used for re-anchoring). DATA_MODEL.md updated.
@@ -41,6 +49,8 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 - M0: test page hosting (your yes), locked listening proof, voice bake-off (model files must be downloaded on a machine that can reach Hugging Face).
 - Fusha translations, glosses and notes were written by Claude and need a check by a fusha reader.
 - Code splitting: the main bundle is 195 KB gzipped; split by route in M9.
+- Dictionary pack: forms of lemmas outside the top 15,000 or outside the frequency list don't resolve (for example `camminò`); a bigger pack or a second tier comes later.
+- Arabic meanings exist for about 875 lemmas (starter plus pack); the rest show English.
 
 ## Known issues
 
@@ -53,16 +63,18 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 | --- | --- |
 | Typecheck | Pass |
 | Lint (0 warnings) | Pass |
-| Unit tests | 34 pass (stories resolve in the dictionary, lemmatizer and inflection, backup round-trip and failure cases) |
+| Unit tests | 37 pass (stories resolve in the dictionary, lemmatizer and inflection, backup round-trip and failure cases, pack merge and the real pack) |
 | Production build | Pass |
-| E2E (CI, WebKit at 320/375/390/393/430/440 px, Chromium at 390 px) | Pass: first use under 60 s, save a word, position restore, Arabic right-to-left, offline (Chromium), axe on every theme |
-| Screenshots | 12 screens at 6 widths, branch `leggo/screenshots`, folder `preview-screenshots/m1/` |
+| E2E (CI, WebKit at 320/375/390/393/430/440 px, Chromium at 390 px) | 64 pass: first use under 60 s, save a word, position restore, pages (turn, margins line up, place kept after reload), structure view, Arabic right-to-left, offline (Chromium), axe on every theme |
+| Screenshots | 15 screens at 6 widths, branch `leggo/screenshots`, folder `preview-screenshots/m2/` (page 2 is taken only where the chapter needs two pages) |
 
 ### Real iPhone verification
 
 None yet. Waiting on M0 hosting.
 
 Fixed after reading the screenshots: an ordinary word that matched a dictionary entry exactly was labelled "name"; Italian sentences inside the Arabic interface now stay left-to-right so their punctuation sits in the right place.
+
+Fixed in M2 from CI and screenshots: later pages sat 22 px to the right in WebKit (margins moved outside the column scroller); the page was lost after a reload when settings loaded before the chapter.
 
 CI runs on GitHub Actions in this private repository, which uses the free monthly minutes of your GitHub account (no charge within the free allowance).
 
@@ -72,6 +84,6 @@ CI runs on GitHub Actions in this private repository, which uses the free monthl
 
 ## Next steps
 
-1. Host the M0 test page on a free static host (after your yes) and run it on your iPhone.
+1. M3: the player with prepared audio files, so listening continues with the screen locked.
 2. Voice bake-off: render samples for blind listening; measure in-browser speed.
-3. M2: paged mode, dictionary pack v1 (Wiktionary glosses), structure view, Arabic interface pass.
+3. M0 test page hosting, when you say so.
