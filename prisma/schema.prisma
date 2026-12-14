@@ -1,0 +1,125 @@
+// Leggo data model. See ARCHITECTURE.md §3.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Book {
+  id          Int       @id @default(autoincrement())
+  slug        String    @unique
+  title       String
+  titleEn     String
+  titleAr     String
+  author      String
+  level       String // "A1" | "A2" | "B1"
+  description String
+  coverEmoji  String
+  coverColor  String
+  order       Int       @default(0)
+  chapters    Chapter[]
+
+  @@index([level, order])
+}
+
+model Chapter {
+  id        Int            @id @default(autoincrement())
+  bookId    Int
+  number    Int
+  title     String
+  titleEn   String
+  summaryEn String
+  book      Book           @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  sentences Sentence[]
+  questions QuizQuestion[]
+  progress  UserProgress?
+
+  @@unique([bookId, number])
+}
+
+model Sentence {
+  id        Int               @id @default(autoincrement())
+  chapterId Int
+  index     Int
+  it        String
+  en        String
+  ar        String
+  note      String?
+  chapter   Chapter           @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  saved     SavedVocabulary[]
+
+  @@unique([chapterId, index])
+}
+
+model WordAnnotation {
+  id          Int              @id @default(autoincrement())
+  form        String           @unique // normalised surface form, the lookup key
+  lemma       String
+  pos         String
+  en          String
+  ar          String
+  gender      String? // "m" | "f"
+  number      String? // "sg" | "pl"
+  cognate     String?
+  grammarNote String
+  falseFriend String?
+  syllables   String? // override, e.g. "pic-co-lo"
+  stress      Int? // override, 0-based syllable index
+  saved       SavedVocabulary?
+}
+
+model SavedVocabulary {
+  id             Int            @id @default(autoincrement())
+  annotationId   Int            @unique
+  sentenceId     Int
+  ease           Float          @default(2.5)
+  intervalDays   Float          @default(0)
+  repetitions    Int            @default(0)
+  lapses         Int            @default(0)
+  status         String         @default("new") // new | learning | review | mastered
+  dueAt          DateTime       @default(now())
+  lastReviewedAt DateTime?
+  createdAt      DateTime       @default(now())
+  annotation     WordAnnotation @relation(fields: [annotationId], references: [id], onDelete: Cascade)
+  sentence       Sentence       @relation(fields: [sentenceId], references: [id], onDelete: Cascade)
+
+  @@index([dueAt])
+}
+
+model QuizQuestion {
+  id            Int     @id @default(autoincrement())
+  chapterId     Int
+  index         Int
+  kind          String // "choice" | "cloze" | "translate"
+  prompt        String
+  promptEn      String?
+  options       String // JSON array of strings
+  answer        String
+  explanation   String
+  explanationAr String?
+  chapter       Chapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  @@unique([chapterId, index])
+}
+
+model UserProgress {
+  id          Int       @id @default(autoincrement())
+  chapterId   Int       @unique
+  readAt      DateTime?
+  quizScore   Int?
+  quizTotal   Int?
+  completedAt DateTime?
+  chapter     Chapter   @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+}
+
+model ActivityDay {
+  day          String @id // YYYY-MM-DD
+  wordsSaved   Int    @default(0)
+  reviews      Int    @default(0)
+  chaptersRead Int    @default(0)
+  quizzes      Int    @default(0)
+}

@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #faf6ef;
+  --color-card: #ffffff;
+  --color-ink: #1d1a16;
+  --color-muted: #6b6257;
+  --color-line: #e7ded1;
+  --color-accent: #b4441b;
+  --color-accent-dark: #8f3313;
+  --color-accent-soft: #fbe9df;
+  --color-olive: #3f6b3a;
+  --color-olive-soft: #e5efe2;
+  --color-sky: #1f4e79;
+  --color-sky-soft: #e3edf7;
+  --color-gold: #b7791f;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "New York", "Iowan Old Style", "Palatino", Georgia, "Times New Roman", serif;
+  --font-arabic: "Geeza Pro", "SF Arabic", "Noto Naskh Arabic", "Noto Sans Arabic", "Arial", sans-serif;
+
+  --animate-sheet-in: sheet-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fade-in: fade-in 180ms ease-out;
+  @keyframes sheet-in {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --nav-height: 64px;
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--color-paper);
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* Arabic is always isolated so it never flips the surrounding LTR layout. */
+.arabic {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  unicode-bidi: isolate;
+  text-align: start;
+  line-height: 1.9;
+  font-size: 1.0625rem;
+}
+
+.reading {
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.8;
+}
+
+.word-btn {
+  border-radius: 6px;
+  padding: 0.05em 0.08em;
+  margin: 0 -0.08em;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+  touch-action: manipulation;
+}
+.word-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+.word-btn[data-saved="true"] {
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.word-btn[data-active="true"] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+}
+
+.safe-x {
+  padding-left: max(1rem, var(--safe-left));
+  padding-right: max(1rem, var(--safe-right));
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #eee6da 0%, #f6f0e7 50%, #eee6da 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite linear;
+  border-radius: 10px;
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.card-scene { perspective: 1200px; }
+.card-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
