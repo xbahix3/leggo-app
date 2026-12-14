@@ -70,4 +70,15 @@ test('milestone screens', async ({ page, browserName }, info) => {
     await page.waitForTimeout(300);
     await shot('14-reader-pages-2');
   }
+
+  // M2: sentence structure
+  await page.goto('./#/settings');
+  await page.getByRole('radio', { name: 'Scroll' }).click();
+  await page.goto('./#/read/starter-caffe-di-marco');
+  await page.locator('[data-sid]').first().focus();
+  await page.keyboard.press('Enter');
+  await page.getByRole('dialog').getByRole('button', { name: 'Structure' }).click();
+  await page.locator('.structure').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  await shot('15-structure');
 });

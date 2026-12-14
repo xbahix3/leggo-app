@@ -16,6 +16,7 @@ import { saveSentence, saveWord } from '../../core/memory/items';
 import { recordEncounter } from '../../core/memory/encounters';
 import { saveNote, setHighlight, toggleBookmark } from '../../core/memory/annotations';
 import { useToast } from '../../ui/toastStore';
+import { Structure } from './Structure';
 
 const COLOURS: Highlight['colour'][] = ['yellow', 'green', 'blue', 'pink'];
 
@@ -30,6 +31,7 @@ export function LookupSheet({ sentence, token, onClose }: { sentence: Sentence |
   const toast = useToast((s) => s.show);
   const [editingNote, setEditingNote] = useState(false);
   const [noteDraft, setNoteDraft] = useState('');
+  const [showStructure, setShowStructure] = useState(false);
 
   const packStatus = usePack((s) => s.status);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- re-run once the dictionary pack has been added
@@ -150,6 +152,10 @@ export function LookupSheet({ sentence, token, onClose }: { sentence: Sentence |
             <div style={{ marginTop: 6 }}><SourceChip kind="checked" label={t('translation')} /></div>
           </div>
         ) : null}
+        <button className="btn btn-small" style={{ marginTop: 10 }} aria-expanded={showStructure} onClick={() => setShowStructure((v) => !v)}>
+          {t('structure')}
+        </button>
+        {showStructure ? <Structure sentence={sentence} lang={lang} /> : null}
         {extra?.leggoNote ? (
           <div className="lk-note">
             <div className="lk-label"><Icon name="lightbulb" size={16} /><SourceChip kind="leggo" label={t('source_leggo')} /></div>

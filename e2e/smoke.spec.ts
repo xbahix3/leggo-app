@@ -53,6 +53,17 @@ test('pages layout turns pages and keeps the page after a reload', async ({ page
   await expect(page.getByRole('dialog')).toContainText('to live');
 });
 
+test('the structure view explains each word of a sentence', async ({ page }) => {
+  await onboard(page);
+  await page.locator('[data-sid]').first().focus();
+  await page.keyboard.press('Enter');
+  await page.getByRole('dialog').getByRole('button', { name: 'Structure' }).click();
+  const rows = page.locator('.structure li');
+  await expect(rows).toHaveCount(4);
+  await expect(rows.nth(1)).toContainText('abitare');
+  await expect(rows.nth(1)).toContainText('to live');
+});
+
 test('Arabic interface is right to left', async ({ page }) => {
   await onboard(page, { lang: 'العربيّة الفصحى' });
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
