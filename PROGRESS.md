@@ -10,7 +10,8 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 | M1 Foundation | Done in code; device checks pending (see below) |
 | M2 The reader | Done in code: pages layout, dictionary pack v1, structure view and Arabic pass added; device checks pending |
 | M3 The player | Done in code: prepared chapter files, read-along, locked-listening status; the real-iPhone gate (checklist items 1 to 4) is pending |
-| M4 to M9 | Not started (M5 review exists in a first form) |
+| M4 Voices on the phone | Done in code: Paola runs on the phone (ONNX Runtime Web), chapters of your own books are prepared for locked listening, Voice Studio; checked in WebKit and Chromium in CI; the real-iPhone check is pending |
+| M5 to M9 | Not started (M5 review exists in a first form) |
 
 ## Current state (M1)
 
@@ -44,6 +45,15 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 - Books without narration still use the system voice, which stops when the screen locks.
 - Fixed: a word saved while Words or Today was open didn't show its cards as due until a reload.
 
+## M4 additions
+
+- Paola on the phone: a one-time download of about 79 MB (the voice from Hugging Face, the ONNX Runtime engine from Leggo itself), only when you press Download in Voice Studio. It runs in a background worker; your books never leave the phone.
+- Pronunciation: a word list of 27,700 Italian words made in CI with Piper 1.9's own phonemizer (the one Paola was trained with), plus spelling rules for other words. Only the list ships; no eSpeak code is in the app.
+- Chapters of your own books are prepared on the phone while you listen (this chapter and the next two), kept on the device, and then play with the screen locked like the starter stories.
+- Voice Studio (Settings → Voice Studio): try a sentence with each voice, choose which reads your books, teach a word ("Cremona → Cremòna"), remove downloaded voices.
+- Starter narration re-rendered with Piper 1.9, as Paola's model card asks.
+- Checks by transcribing the speech back with Whisper (small model), word error rate: prepared narration 15.4% (was 18.7% with the older Piper); Paola on the phone 11.9% in WebKit and 12.4% in Chromium on the first two stories, rendering 3 to 4 times faster than real time on a CI computer. Many of the remaining "errors" are Whisper mishearing short sentences and names; a listen by you is still the real test. The 5% target in TEST_STRATEGY.md isn't met by this measure.
+
 ## Decisions
 
 - Sentence hash: cyrb53 instead of xxhash64 (no dependency; only used for re-anchoring). DATA_MODEL.md updated.
@@ -62,7 +72,10 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 - Dictionary pack: forms of lemmas outside the top 15,000 or outside the frequency list don't resolve (for example `camminò`); a bigger pack or a second tier comes later.
 - Arabic meanings exist for about 875 lemmas (starter plus pack); the rest show English.
 - M3 gate: locked listening, chapter-to-chapter play and lock-screen controls need your iPhone (TEST_STRATEGY.md §2, items 1 to 4).
-- Narration quality needs a listen; a word-error-rate check comes with the voice work in M4.
+- Narration quality needs a listen. Word error rates are 12 to 15% by Whisper small (see M4).
+- M4 gate: preparing a chapter on your iPhone and listening with the screen locked.
+- The voice download is pinned to the `main` branch of the Hugging Face repository, not a fixed revision.
+- Prepared chapters of your own books are kept as WAV (about 2.6 MB per minute).
 
 ## Known issues
 
@@ -75,10 +88,11 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 | --- | --- |
 | Typecheck | Pass |
 | Lint (0 warnings) | Pass |
-| Unit tests | 41 pass (stories resolve in the dictionary, lemmatizer and inflection, backup round-trip and failure cases, pack merge and the real pack, narration timing maps) |
+| Unit tests | 114 pass (adds the Italian spelling rules and sentence phonemes, Piper ids, trimming and chapter joining, speech normaliser) |
 | Production build | Pass |
-| E2E (CI, WebKit at 320/375/390/393/430/440 px, Chromium at 390 px) | 64 pass: first use under 60 s, save a word, position restore, pages (turn, margins line up, place kept after reload), structure view, Arabic right-to-left, offline (Chromium), axe on every theme |
-| Screenshots | 15 screens at 6 widths, branch `leggo/screenshots`, folder `preview-screenshots/m2/` (page 2 is taken only where the chapter needs two pages) |
+| E2E (CI, WebKit at 320/375/390/393/430/440 px, Chromium at 390 px) | 78 pass: first use under 60 s, Voice Studio (pronunciation entry kept after reload), save a word, position restore, pages (turn, margins line up, place kept after reload), structure view, Arabic right-to-left, offline (Chromium), axe on every theme |
+| Screenshots | 19 screens at 6 widths, branch `leggo/screenshots`, folder `preview-screenshots/m4/` |
+| Device voice (CI, WebKit and Chromium) | Paola downloads, speaks 32 sentences, transcribed back at 12% word error rate |
 
 ### Real iPhone verification
 
@@ -96,5 +110,5 @@ CI runs on GitHub Actions in this private repository, which uses the free monthl
 
 ## Next steps
 
-1. M4: voices made on the phone for your own books, with the bake-off and word-error-rate checks.
-2. M0 and M3 checks on your iPhone, once you want the test page hosted.
+1. M5: review (spaced repetition) in full.
+2. M0, M3 and M4 checks on your iPhone, once you want the test page hosted.
