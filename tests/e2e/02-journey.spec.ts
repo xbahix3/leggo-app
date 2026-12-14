@@ -21,6 +21,9 @@ test.describe("a learner's first chapter", () => {
       await page.getByTestId("chapter-1").click();
       await expect(page.getByRole("heading", { level: 1, name: chapter1.title })).toBeVisible();
       await expect(page.getByTestId("reader-text")).toBeVisible();
+      // Punctuation stays attached to its word, so a full stop never wraps onto a line alone.
+      await expect(page.getByTestId("sentence-4").locator("span.whitespace-nowrap", { hasText: /^Sofia\.$/ })).toHaveCount(1);
+      await expect(page.getByTestId("sentence-4").locator("span.whitespace-nowrap", { hasText: /^«Ciao,$/ })).toHaveCount(1);
       await expectNoHorizontalOverflow(page);
       await expectTouchTargets(page);
     });

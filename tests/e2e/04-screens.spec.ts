@@ -8,9 +8,20 @@ import { expect, expectNoHorizontalOverflow, test } from "./fixtures";
 const book = books[0]!;
 
 test("capture iPhone screenshots of every screen", async ({ page }, info) => {
+  const dir = `test-results/screens/${info.project.name}`;
+  // What the phone shows: the top of the screen, plus the bottom when the page scrolls.
+  // (Full-page captures misplace the fixed bottom bar, so they are not used.)
   const shot = async (name: string) => {
     await expectNoHorizontalOverflow(page);
-    await page.screenshot({ path: `test-results/screens/${info.project.name}/${name}.png`, fullPage: true });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: `${dir}/${name}.png` });
+    const scrolls = await page.evaluate(() => document.documentElement.scrollHeight > window.innerHeight + 8);
+    if (scrolls) {
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await page.waitForTimeout(150);
+      await page.screenshot({ path: `${dir}/${name}-end.png` });
+      await page.evaluate(() => window.scrollTo(0, 0));
+    }
   };
 
   await page.goto("/");
@@ -29,7 +40,7 @@ test("capture iPhone screenshots of every screen", async ({ page }, info) => {
   const wordSheet = page.getByRole("dialog", { name: "Word details" });
   await expect(wordSheet).toBeVisible();
   await page.waitForTimeout(400); // let the sheet animation settle
-  await page.screenshot({ path: `test-results/screens/${info.project.name}/04-word-sheet.png` });
+  await page.screenshot({ path: `${dir}/04-word-sheet.png` });
   const save = wordSheet.getByTestId("save-word");
   if (await save.isVisible()) await save.click();
   await expect(wordSheet.getByTestId("word-saved")).toBeVisible();
@@ -38,7 +49,7 @@ test("capture iPhone screenshots of every screen", async ({ page }, info) => {
   await page.getByTestId("translate-4").click();
   await expect(page.getByRole("dialog", { name: "Sentence translation" })).toBeVisible();
   await page.waitForTimeout(400);
-  await page.screenshot({ path: `test-results/screens/${info.project.name}/05-sentence-sheet.png` });
+  await page.screenshot({ path: `${dir}/05-sentence-sheet.png` });
   await page.keyboard.press("Escape");
 
   await page.goto("/vocab");

@@ -209,22 +209,31 @@ function SentenceRow({
       data-testid={`sentence-${sentence.index}`}
     >
       <p lang="it" className="reading min-w-0 flex-1 py-1">
-        {sentence.tokens.map((t) => {
-          if (t.kind !== "word" || !t.norm || !annotated[t.norm]) return <span key={t.index}>{t.text}</span>;
-          return (
-            <button
-              key={t.index}
-              type="button"
-              className="word-btn"
-              data-form={t.norm}
-              data-saved={saved.has(t.norm)}
-              data-active={activeForm === t.norm}
-              onClick={() => onWord(t.norm!, t.text, sentence.id)}
-            >
-              {t.text}
-            </button>
-          );
-        })}
+        {groupTokens(sentence.tokens).map((group) =>
+          group.kind === "space" ? (
+            <span key={group.key}>{group.tokens[0]!.text}</span>
+          ) : (
+            // Words and their punctuation stay on one line ("Sofia." never wraps the full stop alone).
+            <span key={group.key} className="whitespace-nowrap">
+              {group.tokens.map((t) => {
+                if (t.kind !== "word" || !t.norm || !annotated[t.norm]) return <span key={t.index}>{t.text}</span>;
+                return (
+                  <button
+                    key={t.index}
+                    type="button"
+                    className="word-btn"
+                    data-form={t.norm}
+                    data-saved={saved.has(t.norm)}
+                    data-active={activeForm === t.norm}
+                    onClick={() => onWord(t.norm!, t.text, sentence.id)}
+                  >
+                    {t.text}
+                  </button>
+                );
+              })}
+            </span>
+          ),
+        )}
       </p>
       <button
         type="button"
@@ -237,6 +246,20 @@ function SentenceRow({
       </button>
     </div>
   );
+}
+
+type TokenGroup = { kind: "space" | "text"; key: number; tokens: SentenceDTO["tokens"] };
+
+/** Split tokens at spaces so each word keeps its attached punctuation and elisions. */
+function groupTokens(tokens: SentenceDTO["tokens"]): TokenGroup[] {
+  const groups: TokenGroup[] = [];
+  for (const t of tokens) {
+    const last = groups.at(-1);
+    if (t.kind === "space") groups.push({ kind: "space", key: t.index, tokens: [t] });
+    else if (last && last.kind === "text") last.tokens.push(t);
+    else groups.push({ kind: "text", key: t.index, tokens: [t] });
+  }
+  return groups;
 }
 
 function SentenceDetails({ s }: { s: SentenceDTO }) {
