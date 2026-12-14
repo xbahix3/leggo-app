@@ -21,6 +21,9 @@ jobs:
     # Browsers and their system libraries come with the image, so no install step is needed.
     # Keep the tag in step with @playwright/test in package-lock.json.
     container: mcr.microsoft.com/playwright:v1.66.0-noble
+    defaults:
+      run:
+        shell: bash
     env:
       MILESTONE: m2
     steps:
@@ -40,7 +43,7 @@ jobs:
       - name: Start the preview server
         run: |
           nohup npm run preview > preview.log 2>&1 &
-          node -e "const go=async()=>{for(let i=0;i<60;i++){try{if((await fetch('http://localhost:4173/')).ok)return}catch{}await new Promise(r=>setTimeout(r,500))}process.exit(1)};go()"
+          node -e "const go=async()=>{for(let i=0;i<60;i++){try{if((await fetch('http://127.0.0.1:4173/')).ok)return}catch{}await new Promise(r=>setTimeout(r,500))}process.exit(1)};go()" || (cat preview.log; exit 1)
       - name: End-to-end tests (automated browsers, not a real iPhone)
         run: npx playwright test e2e/smoke.spec.ts
       - name: Preview screenshots
