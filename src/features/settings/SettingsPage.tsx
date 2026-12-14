@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { TopBar } from '../../ui/TopBar';
+import { LayoutControl } from '../reader/LayoutControl';
 import { Toggle } from '../../ui/Toggle';
 import { Icon } from '../../ui/Icon';
 import { useT } from '../../app/i18n';
@@ -94,6 +95,7 @@ export function SettingsPage() {
               <span className="caption" style={{ width: 92 }}>{t('lineSpacing')}</span>
               <input type="range" min={1.3} max={2.1} step={0.1} value={s.readerLeading} onChange={(e) => s.set('readerLeading', Number(e.target.value))} />
             </label>
+            <LayoutControl />
             <div className="list-row">
               <span className="grow">{t('showTranslation')}</span>
               <Toggle checked={s.showTranslationsByDefault} onChange={(v) => s.set('showTranslationsByDefault', v)} label={t('showTranslation')} />

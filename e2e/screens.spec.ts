@@ -54,4 +54,20 @@ test('milestone screens', async ({ page, browserName }, info) => {
   await tapWord(page, 'sera');
   await page.waitForTimeout(400);
   await shot('12-word-sheet-arabic');
+  await page.keyboard.press('Escape');
+
+  // M2: pages layout
+  await page.goto('./#/settings');
+  await page.getByRole('radio', { name: 'English' }).click();
+  await page.getByRole('radio', { name: 'Carta' }).click();
+  await page.getByRole('radio', { name: 'Pages' }).click();
+  await page.goto('./#/read/starter-la-lettera-nel-cassetto');
+  await page.waitForTimeout(500);
+  await shot('13-reader-pages');
+  const next = page.getByRole('button', { name: 'Next page' });
+  if (await next.isEnabled()) {
+    await next.click();
+    await page.waitForTimeout(300);
+    await shot('14-reader-pages-2');
+  }
 });

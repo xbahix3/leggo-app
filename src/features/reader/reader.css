@@ -242,3 +242,44 @@
   background: var(--highlight);
   color: inherit;
 }
+
+/* Pages layout: the chapter flows into columns one screen wide, turned by tap, swipe or keys. */
+.reader-wrap.paged {
+  height: calc(100dvh - var(--safe-top) - 60px - var(--safe-bottom) - 56px);
+  padding: 0;
+  overflow: hidden;
+}
+.reader-wrap.paged .pager {
+  overflow: hidden;
+  padding: 0 22px;
+  column-fill: auto;
+}
+.reader-wrap.paged .chapter-head {
+  break-inside: avoid-column;
+}
+.reader-wrap.paged .reading p {
+  break-inside: auto;
+  orphans: 2;
+  widows: 2;
+}
+.reader-wrap.paged .chapter-end {
+  break-inside: avoid-column;
+  padding-bottom: 12px;
+}
+.page-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: calc(56px + var(--safe-bottom));
+  padding: 0 calc(var(--safe-right) + 12px) var(--safe-bottom) calc(var(--safe-left) + 12px);
+  background: var(--surface);
+  border-top: 1px solid var(--hairline);
+}
+.page-bar .icon-btn:disabled {
+  opacity: 0.35;
+}

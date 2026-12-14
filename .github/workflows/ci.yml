@@ -18,7 +18,14 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    # Browsers and their system libraries come with the image, so no install step is needed.
+    # Keep the tag in step with @playwright/test in package-lock.json.
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    env:
+      MILESTONE: m2
     steps:
+      - name: Git for checkout and the screenshot branch
+        run: command -v git || (apt-get update -qq && apt-get install -y -qq git)
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -29,12 +36,6 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
-      - name: Cache Playwright browsers
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: pw-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      - run: npx playwright install --with-deps webkit chromium
       - name: End-to-end tests (automated browsers, not a real iPhone)
         run: npx playwright test e2e/smoke.spec.ts
       - name: Preview screenshots

@@ -33,6 +33,26 @@ test('reading position is restored after a reload', async ({ page }) => {
   await expect(page.getByRole('link', { name: /La lettera nel cassetto/ }).first()).toBeVisible();
 });
 
+test('pages layout turns pages and keeps the page after a reload', async ({ page }) => {
+  await onboard(page);
+  await page.getByRole('button', { name: 'Reading text' }).click();
+  await page.getByRole('radio', { name: 'Pages' }).click();
+  await page.getByLabel('Text size').fill('30');
+  await page.getByRole('switch', { name: /Show translations/ }).click();
+  await page.keyboard.press('Escape');
+  const bar = page.getByRole('navigation', { name: 'Pages' });
+  await expect(bar).toContainText(/Page 1 of [2-9]/);
+  await page.getByRole('button', { name: 'Next page' }).click();
+  await expect(bar).toContainText('Page 2 of');
+  await page.waitForTimeout(300);
+  await page.reload();
+  await expect(page.getByRole('navigation', { name: 'Pages' })).toContainText('Page 2 of');
+  await page.getByRole('button', { name: 'Previous page' }).click();
+  await expect(page.getByRole('navigation', { name: 'Pages' })).toContainText('Page 1 of');
+  await page.locator('.w', { hasText: /^abita$/ }).first().click();
+  await expect(page.getByRole('dialog')).toContainText('to live');
+});
+
 test('Arabic interface is right to left', async ({ page }) => {
   await onboard(page, { lang: 'العربيّة الفصحى' });
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');

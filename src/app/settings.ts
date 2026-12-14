@@ -10,6 +10,7 @@ export interface Settings {
   autoDark: boolean;
   readerSize: number;
   readerLeading: number;
+  readerMode: 'scroll' | 'paged';
   speed: number;
   nextAction: 'next' | 'mark';
   onboarded: boolean;
@@ -23,6 +24,7 @@ export const DEFAULT_SETTINGS: Settings = {
   autoDark: true,
   readerSize: 19,
   readerLeading: 1.6,
+  readerMode: 'scroll',
   speed: 1,
   nextAction: 'next',
   onboarded: false,

@@ -16,6 +16,7 @@ import { useT } from '../../app/i18n';
 import { useSettings } from '../../app/settings';
 import { LookupSheet } from './LookupSheet';
 import { SearchSheet } from './SearchSheet';
+import { LayoutControl } from './LayoutControl';
 import './reader.css';
 
 interface Selection {
@@ -33,6 +34,7 @@ export function ReaderPage() {
   const setSetting = useSettings((s) => s.set);
   const readerSize = useSettings((s) => s.readerSize);
   const readerLeading = useSettings((s) => s.readerLeading);
+  const paged = useSettings((s) => s.readerMode) === 'paged';
 
   const saved = useLiveQuery(() => db.positions.get([bookId, 'read']), [bookId]);
   const paramChapter = params.get('c');
@@ -69,6 +71,12 @@ export function ReaderPage() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [textOpen, setTextOpen] = useState(false);
   const articleRef = useRef<HTMLElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const pagerRef = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState({ w: 0, h: 0 });
+  const [page, setPage] = useState(0);
+  const [pageCount, setPageCount] = useState(1);
+  const touch = useRef<{ x: number; y: number } | null>(null);
   const seen = useRef(new Set<string>());
   const restored = useRef('');
 
@@ -76,11 +84,20 @@ export function ReaderPage() {
   useEffect(() => {
     if (!data?.chapter || saved === undefined) return;
     const key = `${bookId}:${chapterIdx}`;
+    if (paged && !box.w) return;
     if (restored.current === key) return;
     restored.current = key;
     const target = paramSentence ?? (saved && parseSentenceId(saved.sentenceId).chapter === chapterIdx ? saved.sentenceId : null);
     requestAnimationFrame(() => {
       const el = target ? document.querySelector<HTMLElement>(`[data-sid="${CSS.escape(target)}"]`) : null;
+      if (paged) {
+        setPage(el ? pageOf(el, pagerRef.current) : 0);
+        if (el && paramSentence) {
+          el.classList.add('active');
+          setTimeout(() => el.classList.remove('active'), 1600);
+        }
+        return;
+      }
       if (el) {
         el.scrollIntoView({ block: 'center' });
         if (paramSentence) {
@@ -89,12 +106,12 @@ export function ReaderPage() {
         }
       } else window.scrollTo(0, 0);
     });
-  }, [data?.chapter, saved, bookId, chapterIdx, paramSentence]);
+  }, [data?.chapter, saved, bookId, chapterIdx, paramSentence, paged, box.w]);
 
   // Track the reading position and the sentences you have seen.
   useEffect(() => {
     const root = articleRef.current;
-    if (!root || !data?.chapter) return;
+    if (!root || !data?.chapter || paged) return;
     let pending: string | null = null;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const io = new IntersectionObserver(
@@ -122,11 +139,77 @@ export function ReaderPage() {
       io.disconnect();
       clearTimeout(timer);
     };
-  }, [data?.chapter, bookId]);
+  }, [data?.chapter, bookId, paged]);
+
+  // Pages: measure the reading box, count pages, and keep them in step with text settings.
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    if (!paged || !wrap) return;
+    const measure = () => setBox({ w: wrap.clientWidth, h: wrap.clientHeight });
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(wrap);
+    return () => ro.disconnect();
+  }, [paged]);
+
+  useEffect(() => {
+    const pager = pagerRef.current;
+    if (!paged || !pager || !box.w) return;
+    const count = () => setPageCount(Math.max(1, Math.round(pager.scrollWidth / box.w)));
+    count();
+    const ro = new ResizeObserver(count);
+    if (articleRef.current) ro.observe(articleRef.current);
+    return () => ro.disconnect();
+  }, [paged, box, data?.chapter, readerSize, readerLeading, showTr]);
+
+  // Pages: show the current page, and save the position and the sentences on it.
+  useEffect(() => {
+    const pager = pagerRef.current;
+    if (!paged || !pager || !box.w || !data?.chapter) return;
+    pager.scrollTo({ left: page * box.w });
+    const left = pager.getBoundingClientRect().left;
+    const onPage = [...pager.querySelectorAll<HTMLElement>('[data-sid]')].filter((el) => {
+      const x = el.getBoundingClientRect().left - left;
+      return x >= -2 && x < box.w - 2;
+    });
+    for (const el of onPage) {
+      const id = el.dataset.sid;
+      if (id && !seen.current.has(id)) {
+        seen.current.add(id);
+        void recordEncounter({ sentenceId: id, bookId, kind: 'seen', mode: 'read' });
+      }
+    }
+    const first = onPage[0]?.dataset.sid;
+    if (first && restored.current) void db.positions.put({ bookId, mode: 'read', sentenceId: first, at: nowIso() });
+  }, [paged, page, box, data?.chapter, bookId]);
+
+  const turn = useCallback(
+    (dir: 1 | -1) => {
+      setPage((p) => Math.min(Math.max(0, p + dir), pageCount - 1));
+    },
+    [pageCount]
+  );
+
+  useEffect(() => {
+    if (!paged) return;
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement).closest('input, textarea, [role="dialog"]')) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') turn(1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') turn(-1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [paged, turn]);
 
   const onTap = useCallback(
     (e: React.MouseEvent) => {
       const target = e.target as HTMLElement;
+      if (paged && !target.closest('[data-w]') && pagerRef.current) {
+        const r = pagerRef.current.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        if (x < r.width * 0.2) return turn(-1);
+        if (x > r.width * 0.8) return turn(1);
+      }
       const sentEl = target.closest<HTMLElement>('[data-sid]');
       if (!sentEl || !data) return;
       const sentence = data.sentences.get(sentEl.dataset.sid ?? '');
@@ -135,7 +218,7 @@ export function ReaderPage() {
       const token = wEl ? (tokenize(sentence.text)[Number(wEl.dataset.w)] ?? null) : null;
       setSel({ sentence, token });
     },
-    [data]
+    [data, paged, turn]
   );
 
   const onKey = useCallback(
@@ -153,13 +236,13 @@ export function ReaderPage() {
 
   // Keep the tapped line visible above the sheet.
   useEffect(() => {
-    if (!sel) return;
+    if (!sel || paged) return;
     const el = document.querySelector<HTMLElement>(`[data-sid="${CSS.escape(sel.sentence.id)}"]`);
     if (!el) return;
     const r = el.getBoundingClientRect();
     const sheetTop = window.innerHeight * 0.38;
     if (r.bottom > sheetTop) window.scrollBy({ top: r.bottom - sheetTop + 24, behavior: 'smooth' });
-  }, [sel]);
+  }, [sel, paged]);
 
   const dict = useMemo(() => getDictionary(), []);
 
@@ -175,6 +258,7 @@ export function ReaderPage() {
   }
   const goChapter = (c: number) => {
     restored.current = '';
+    setPage(0);
     void navigate(`/read/${bookId}?c=${c}`, { replace: true });
     window.scrollTo(0, 0);
   };
@@ -198,13 +282,35 @@ export function ReaderPage() {
           </>
         }
       />
-      <div className="reader-wrap">
+      <div
+        className={paged ? 'reader-wrap paged' : 'reader-wrap'}
+        ref={wrapRef}
+        onTouchStart={(e) => {
+          const p = e.touches[0];
+          touch.current = paged && p ? { x: p.clientX, y: p.clientY } : null;
+        }}
+        onTouchEnd={(e) => {
+          const p = e.changedTouches[0];
+          const start = touch.current;
+          touch.current = null;
+          if (!start || !p) return;
+          const dx = p.clientX - start.x;
+          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(p.clientY - start.y)) turn(dx < 0 ? 1 : -1);
+        }}
+      >
+        <div
+          className="pager"
+          ref={pagerRef}
+          dir="ltr"
+          onClick={paged ? onTap : undefined}
+          style={paged && box.w ? { width: box.w, height: box.h, columnWidth: box.w - 44, columnGap: 44 } : undefined}
+        >
         <header className="chapter-head">
-          <p className="eyebrow">{t('chapter')} {chapter.idx + 1}</p>
+          <p className="eyebrow" dir={lang === 'ar' ? 'rtl' : 'ltr'}>{t('chapter')} {chapter.idx + 1}</p>
           <h1 lang="it" dir="ltr">{chapter.title}</h1>
         </header>
         {firstVisit ? <p className="hint-bubble">{t('tryTapping')}</p> : null}
-        <article className="reading" lang="it" dir="ltr" ref={articleRef} onClick={onTap} onKeyDown={onKey}>
+        <article className="reading" lang="it" dir="ltr" ref={articleRef} onClick={paged ? undefined : onTap} onKeyDown={onKey}>
           {chapter.blocks.map((block, bi) => {
             const ss = block.sentenceIds.map((id) => sentences.get(id)).filter((s): s is Sentence => Boolean(s));
             return (
@@ -242,7 +348,21 @@ export function ReaderPage() {
             <button className="btn btn-small" onClick={() => goChapter(chapter.idx - 1)}>{t('prevChapter')}</button>
           ) : null}
         </div>
+        </div>
       </div>
+      {paged ? (
+        <nav className="page-bar" aria-label={t('layoutPages')}>
+          <button className="icon-btn" aria-label={t('prevPage')} disabled={page === 0} onClick={() => turn(-1)}>
+            <Icon name="back" />
+          </button>
+          <span className="caption" aria-live="polite">
+            {t('pageOf').replace('{n}', String(page + 1)).replace('{total}', String(pageCount))}
+          </span>
+          <button className="icon-btn" aria-label={t('nextPage')} disabled={page >= pageCount - 1} onClick={() => turn(1)}>
+            <Icon name="forward" />
+          </button>
+        </nav>
+      ) : null}
 
       <LookupSheet key={sel ? `${sel.sentence.id}:${sel.token?.start ?? 's'}` : 'none'} sentence={sel?.sentence ?? null} token={sel?.token ?? null} onClose={() => setSel(null)} />
       <SearchSheet open={searchOpen} bookId={bookId} onClose={() => setSearchOpen(false)} />
@@ -258,6 +378,7 @@ export function ReaderPage() {
             <span className="caption" style={{ width: 92 }}>{t('lineSpacing')}</span>
             <input type="range" min={1.3} max={2.1} step={0.1} value={readerLeading} onChange={(e) => setSetting('readerLeading', Number(e.target.value))} />
           </label>
+          <LayoutControl />
           <div className="list-row">
             <span className="grow">{t('showTranslation')}</span>
             <Toggle checked={showTr} onChange={(v) => setSetting('showTranslationsByDefault', v)} label={t('showTranslation')} />
@@ -308,4 +429,11 @@ function SentenceView({
       )}
     </span>
   );
+}
+
+/** Which page of a column-paged chapter an element sits on. */
+function pageOf(el: HTMLElement, pager: HTMLElement | null): number {
+  if (!pager || !pager.clientWidth) return 0;
+  const x = el.getBoundingClientRect().left - pager.getBoundingClientRect().left + pager.scrollLeft;
+  return Math.max(0, Math.floor((x + 2) / pager.clientWidth));
 }
