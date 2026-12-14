@@ -171,13 +171,18 @@ for await (const line of lines) {
   }
 }
 
-// Rank each lemma by its most frequent form, keep the most useful ones, and drop forms that point nowhere.
+// Rank each lemma by how often its own base form is used. A lemma met only through an inflected
+// form ("anche" is also the plural of "anca", hip) goes after every lemma with a known base rank,
+// so homographs do not crowd out common words.
+const bestInflected = new Map();
 for (const [form, list] of forms) {
   const r = rank.get(form) ?? Infinity;
-  for (const { key } of list) {
-    const l = lemmas.get(key);
-    if (l && r < l.rank) l.rank = r;
-  }
+  for (const { key } of list) if (r < (bestInflected.get(key) ?? Infinity)) bestInflected.set(key, r);
+}
+for (const [key, l] of lemmas) {
+  const base = rank.get(l.lemma.toLowerCase());
+  const inflected = bestInflected.get(key);
+  l.rank = base !== undefined ? base : inflected !== undefined ? 50000 + inflected : Infinity;
 }
 const kept = [...lemmas.entries()].filter(([, l]) => Number.isFinite(l.rank)).sort((a, b) => a[1].rank - b[1].rank).slice(0, MAX_LEMMAS);
 const index = new Map(kept.map(([key], i) => [key, i]));
@@ -191,6 +196,9 @@ const outForms = {};
 let formCount = 0;
 for (const [form, list] of [...forms.entries()].sort((a, b) => (rank.get(a[0]) ?? 0) - (rank.get(b[0]) ?? 0))) {
   let present = list.filter((x) => index.has(x.key));
+  // Drop far rarer readings of a common form ("sai" as the plural of "saio", a monk's habit).
+  const best = Math.min(...present.map((x) => lemmas.get(x.key)?.rank ?? Infinity));
+  present = present.filter((x) => (lemmas.get(x.key)?.rank ?? Infinity) <= Math.max(5000, best * 20));
   // A lower-case word that is also a common word ("era", "cosa") should not open a name; names
   // still resolve by their capitalised spelling at lookup time.
   if (present.some((x) => lemmas.get(x.key)?.pos !== 'name')) present = present.filter((x) => lemmas.get(x.key)?.pos !== 'name');
