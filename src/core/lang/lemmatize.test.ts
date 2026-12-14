@@ -47,6 +47,12 @@ describe('lemmatizer', () => {
     expect(lemmaOf('Venezia')).toContain('Venezia');
   });
 
+  it('does not tag an ordinary word as a name', () => {
+    const tags = analyse(dict, 'sera').candidates.map((c) => c.tag);
+    expect(tags).not.toContain('name');
+    expect(tags.length).toBeGreaterThan(0);
+  });
+
   it('keeps ambiguity visible (sei = six / you are)', () => {
     const l = lemmaOf('sei');
     expect(l).toContain('sei');

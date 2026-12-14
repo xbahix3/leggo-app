@@ -131,7 +131,7 @@ export function LookupSheet({ sentence, token, onClose }: { sentence: Sentence |
         <div className="lk-label">
           <span className="eyebrow">{t('inContext')}</span>
         </div>
-        <p className="it" lang="it">{marked}</p>
+        <p className="it" lang="it" dir="ltr">{marked}</p>
         {translation ? (
           <div className="lk-tr">
             <p lang={lang}>{translation}</p>

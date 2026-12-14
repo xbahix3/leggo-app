@@ -56,7 +56,8 @@ function cliticStemForms(stem: string, clitics: string[]): string[] {
 export function analyse(dict: Dictionary, surface: string): Analysis {
   const word = normalise(surface);
   const direct = lookup(dict, word);
-  const nameHit = dict.lemmas.get(surface) ? [{ lemma: dict.lemmas.get(surface)!, tag: 'name' }] : [];
+  const exact = dict.lemmas.get(surface);
+  const nameHit = exact && exact.pos === 'name' && !direct.some((c) => c.lemma === exact) ? [{ lemma: exact, tag: 'name' }] : [];
   if (direct.length || nameHit.length) return { surface, key: word, candidates: [...nameHit, ...direct], parts: [] };
 
   // Elision: l'acqua → l' + acqua ; dell'arancia ; c'è ; mezz'ora
@@ -85,7 +86,7 @@ export function analyse(dict: Dictionary, surface: string): Analysis {
   // Capitalised word at sentence start that is a name in the dictionary (e.g. "Pepe")
   const cap = surface.charAt(0).toUpperCase() + surface.slice(1).toLowerCase();
   const capHit = dict.lemmas.get(cap);
-  if (capHit) return { surface, key: cap, candidates: [{ lemma: capHit, tag: 'name' }], parts: [] };
+  if (capHit && capHit.pos === 'name') return { surface, key: cap, candidates: [{ lemma: capHit, tag: 'name' }], parts: [] };
 
   return { surface, key: word, candidates: [], parts: [] };
 }

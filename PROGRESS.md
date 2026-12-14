@@ -6,7 +6,7 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 
 | Milestone | State |
 | --- | --- |
-| M0 Proof on your iPhone | Waiting: needs your yes on where to host the test page, and your iPhone |
+| M0 Proof on your iPhone | Test page built (`proof/`, in the build as `dist/proof/`); waiting on your yes to host it, and your iPhone |
 | M1 Foundation | Done in code; device checks pending (see below) |
 | M2 The reader | Started: word sheet, sentence sheet, highlights, notes, bookmarks, search and position restore are in |
 | M3 to M9 | Not started (M3 instant player and M5 review exist in a first form) |
@@ -53,16 +53,25 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 | --- | --- |
 | Typecheck | Pass |
 | Lint (0 warnings) | Pass |
-| Unit tests | 33 pass (stories resolve in the dictionary, lemmatizer and inflection, backup round-trip and failure cases) |
+| Unit tests | 34 pass (stories resolve in the dictionary, lemmatizer and inflection, backup round-trip and failure cases) |
 | Production build | Pass |
-| E2E and screenshots (CI, WebKit and Chromium) | See the latest CI run |
+| E2E (CI, WebKit at 320/375/390/393/430/440 px, Chromium at 390 px) | Pass: first use under 60 s, save a word, position restore, Arabic right-to-left, offline (Chromium), axe on every theme |
+| Screenshots | 12 screens at 6 widths, branch `leggo/screenshots`, folder `preview-screenshots/m1/` |
 
 ### Real iPhone verification
 
 None yet. Waiting on M0 hosting.
 
+Fixed after reading the screenshots: an ordinary word that matched a dictionary entry exactly was labelled "name"; Italian sentences inside the Arabic interface now stay left-to-right so their punctuation sits in the right place.
+
+CI runs on GitHub Actions in this private repository, which uses the free monthly minutes of your GitHub account (no charge within the free allowance).
+
+## M0 test page
+
+`proof/index.html` checks, on your iPhone: Home Screen mode, persistent storage, OPFS, Media Session, which audio formats can be made on the device, and Italian system voices. It prepares 3 test chapters (1, 5 or 10 minutes of beeps) as files and plays them in order with the screen locked, using lock-screen controls, and keeps a log you can copy.
+
 ## Next steps
 
-1. Push M1, confirm CI is green and the screenshots are published.
-2. M0 proof page and bake-off harness (hosting after your yes).
+1. Host the M0 test page on a free static host (after your yes) and run it on your iPhone.
+2. Voice bake-off: render samples for blind listening; measure in-browser speed.
 3. M2: paged mode, dictionary pack v1 (Wiktionary glosses), structure view, Arabic interface pass.

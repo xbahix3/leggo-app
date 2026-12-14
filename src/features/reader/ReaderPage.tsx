@@ -201,10 +201,10 @@ export function ReaderPage() {
       <div className="reader-wrap">
         <header className="chapter-head">
           <p className="eyebrow">{t('chapter')} {chapter.idx + 1}</p>
-          <h1 lang="it">{chapter.title}</h1>
+          <h1 lang="it" dir="ltr">{chapter.title}</h1>
         </header>
         {firstVisit ? <p className="hint-bubble">{t('tryTapping')}</p> : null}
-        <article className="reading" lang="it" ref={articleRef} onClick={onTap} onKeyDown={onKey}>
+        <article className="reading" lang="it" dir="ltr" ref={articleRef} onClick={onTap} onKeyDown={onKey}>
           {chapter.blocks.map((block, bi) => {
             const ss = block.sentenceIds.map((id) => sentences.get(id)).filter((s): s is Sentence => Boolean(s));
             return (
