@@ -1,25 +1,24 @@
 #!/usr/bin/env node
 /**
- * Builds the word list that Leggo's on-device voice reads its pronunciations from. eSpeak NG runs
- * here, in the `voice-lexicon` workflow, and only its output (plain text) ships with the app; the
- * app never runs eSpeak. For each word in the dictionary pack and the starter stories it writes the
+ * Builds the word list that Leggo's on-device voice reads its pronunciations from. Piper's own
+ * phonemizer (eSpeak NG inside the piper-tts package, the one the voice was trained with) runs here,
+ * in the `voice-lexicon` workflow, and only its output (plain text) ships with the app; the app
+ * never runs eSpeak. For each word in the dictionary pack and the starter stories it writes the
  * pronunciation on its own and inside a short carrier phrase, and for each story sentence the
  * pronunciation of the whole sentence, so rules for unknown words can be checked against it.
  *
- * Usage: node scripts/build-voice-lexicon.mjs <out dir>   (needs espeak-ng on the PATH)
+ * Usage: node scripts/build-voice-lexicon.mjs <out dir> <voice.onnx>   (needs piper-tts for python3)
  */
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { spawn, spawnSync } from 'node:child_process';
-import { cpus } from 'node:os';
+import { spawnSync } from 'node:child_process';
 
-const outDir = process.argv[2];
-if (!outDir) {
-  console.error('Usage: build-voice-lexicon.mjs <out dir>');
+const [outDir, voice] = process.argv.slice(2);
+if (!outDir || !voice) {
+  console.error('Usage: build-voice-lexicon.mjs <out dir> <voice.onnx>');
   process.exit(2);
 }
 mkdirSync(outDir, { recursive: true });
-console.log(spawnSync('espeak-ng', ['--version'], { encoding: 'utf8' }).stdout.trim());
 
 const WORD = /^[a-zàáèéìíîòóùú]+$/;
 const words = new Set();
@@ -42,42 +41,48 @@ for (const file of readdirSync('src/content/stories').filter((f) => f.endsWith('
   );
 }
 
-function espeak(text) {
-  return new Promise((resolve) => {
-    const p = spawn('espeak-ng', ['-v', 'it', '-q', '--ipa', text]);
-    let out = '';
-    p.stdout.on('data', (d) => (out += d));
-    p.on('close', () => resolve(out.trim().replace(/\s*\n\s*/g, ' | ')));
-  });
-}
-
-async function pool(items, fn, n = cpus().length * 2) {
-  const results = new Array(items.length);
-  let next = 0;
-  await Promise.all(
-    Array.from({ length: n }, async () => {
-      while (next < items.length) {
-        const i = next++;
-        results[i] = await fn(items[i]);
-      }
-    })
-  );
-  return results;
-}
-
 const list = [...words].sort();
 console.log(`${list.length} words, ${sentences.length} sentences`);
-const alone = await pool(list, (w) => espeak(w));
-const carried = await pool(list, (w) => espeak(`${w} pane`));
+// Each word alone, inside a short carrier phrase (small words lose their stress there, as in a
+// sentence), and each story sentence whole.
+const texts = [...list, ...list.map((w) => `${w} pane`), ...sentences.map(([, text]) => text)];
+writeFileSync(join(outDir, 'texts.txt'), texts.join('\n') + '\n');
+const run = spawnSync('python3', ['scripts/piper-phonemize.py', voice, join(outDir, 'texts.txt'), join(outDir, 'phonemes.jsonl')], {
+  stdio: 'inherit'
+});
+if (run.status !== 0) process.exit(run.status ?? 1);
+const results = readFileSync(join(outDir, 'phonemes.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+rmSync(join(outDir, 'texts.txt'));
+rmSync(join(outDir, 'phonemes.jsonl'));
+
+/** Tokens of one text as a string; tokens of more than one letter are kept in ⟨ ⟩ so they stay one. */
+const multi = new Set();
+const say = (r) =>
+  r.tokens
+    .map((sentence) =>
+      sentence
+        .map((t) => {
+          if ([...t].length === 1) return t;
+          multi.add(t);
+          return `⟨${t}⟩`;
+        })
+        .join('')
+        .trim()
+    )
+    .join(' | ');
+const n = list.length;
 writeFileSync(
   join(outDir, 'it-words.tsv'),
-  list.map((w, i) => `${w}\t${alone[i]}\t${carried[i].replace(/\s*pˈaːne$/, '')}`).join('\n') + '\n'
+  list.map((w, i) => `${w}\t${say(results[i])}\t${say(results[n + i]).replace(/\s*pˈaː?ne[.]?$/, '')}`).join('\n') + '\n'
 );
-const said = await pool(sentences, ([, text]) => espeak(text));
-writeFileSync(join(outDir, 'it-sentences.tsv'), sentences.map(([id, text], i) => `${id}\t${text}\t${said[i]}`).join('\n') + '\n');
+writeFileSync(
+  join(outDir, 'it-sentences.tsv'),
+  sentences.map(([id, text], i) => `${id}\t${text}\t${say(results[2 * n + i])}`).join('\n') + '\n'
+);
+console.log('Tokens of more than one letter:', [...multi].join(' ') || 'none');
 console.log('Samples:');
-for (const w of ['casa', 'mattina', 'caffè', 'gli', 'il', 'perché', 'zio', 'pizza', 'sciarpa', 'chiesa', 'figlio', 'giorno']) {
+for (const w of ['casa', 'mattina', 'caffè', 'gli', 'il', 'perché', 'zio', 'pizza', 'sciarpa', 'chiesa', 'figlio', 'giorno', 'mai']) {
   const i = list.indexOf(w);
-  if (i >= 0) console.log(`  ${w}\t${alone[i]}\t${carried[i]}`);
+  if (i >= 0) console.log(`  ${w}\t${say(results[i])}\t${say(results[n + i])}`);
 }
-for (let i = 0; i < 3; i++) console.log(`  ${sentences[i][1]}\n    ${said[i]}`);
+for (let i = 0; i < 3; i++) console.log(`  ${sentences[i][1]}\n    ${say(results[2 * n + i])}`);

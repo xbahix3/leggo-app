@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [leggo/rebuild]
-    paths: [scripts/build-voice-lexicon.mjs, .github/workflows/voice-lexicon.yml, public/packs/**, src/content/stories/**]
+    paths: [scripts/build-voice-lexicon.mjs, scripts/piper-phonemize.py, .github/workflows/voice-lexicon.yml, public/packs/**, src/content/stories/**]
 
 permissions:
   contents: write
@@ -18,10 +18,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Get eSpeak NG
-        run: sudo apt-get update -q && sudo apt-get install -y -q espeak-ng
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Get Piper and the voice
+        run: |
+          set -e
+          pip install -q piper-tts==1.9.1
+          V=https://huggingface.co/rhasspy/piper-voices/resolve/main/it/it_IT/paola/medium
+          curl -fsSL -o /tmp/paola.onnx "$V/it_IT-paola-medium.onnx"
+          curl -fsSL -o /tmp/paola.onnx.json "$V/it_IT-paola-medium.onnx.json"
       - name: Build the word list
-        run: node scripts/build-voice-lexicon.mjs /tmp/out
+        run: node scripts/build-voice-lexicon.mjs /tmp/out /tmp/paola.onnx
       - name: Push to the leggo/voice-lexicon branch
         run: |
           set -e
