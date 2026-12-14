@@ -94,6 +94,7 @@ export function glossOf(senses) {
     // "Used as a copula. to be" → "to be"; "Indicates the indirect object. to" → "to"
     const usage = /^(Used|Indicates|Denotes|Expresses|Introduces)\b[^.]*\.\s+(\S.*)$/.exec(text);
     if (usage?.[2]) text = usage[2];
+    else if (/^(Used|Indicates|Denotes|Expresses|Introduces)\b/.test(text)) continue;
     if (text.length > 60) text = text.slice(0, 57).replace(/[ ,;:]+\S*$/, '') + '…';
     if (!out.includes(text)) out.push(text);
     if (out.length === 2) break;
@@ -140,13 +141,17 @@ for await (const line of lines) {
   if (e.lang_code && e.lang_code !== 'it') continue;
   const pos = POS[e.pos];
   if (!pos || !e.word || /\s/.test(e.word)) continue;
+  // Capitalised common words ("Cosa", what's-her-name) are rare uses that crowd out the real ones.
+  if (pos !== 'name' && e.word[0] !== e.word[0].toLowerCase()) continue;
 
   // Inflected forms: "abita" → abitare, with the grammar from the sense's tags.
   const formOf = (e.senses ?? []).filter((s) => s.form_of?.length);
   for (const s of formOf) {
     for (const f of s.form_of) {
-      if (!f.word || /\s/.test(f.word)) continue;
-      addForm(e.word, `${f.word}|${pos}`, tagFor(s.tags ?? [], pos));
+      // Wiktionary sometimes writes "avere and (obsolete) havere": take the first word.
+      const target = (f.word ?? '').replace(/\s+(and|or)$/, '').split(/\s+/)[0];
+      if (!target) continue;
+      addForm(e.word, `${target}|${pos}`, tagFor(s.tags ?? [], pos));
     }
   }
 
