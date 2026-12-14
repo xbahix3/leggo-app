@@ -13,6 +13,7 @@ import { WordsPage } from '../features/words/WordsPage';
 import { ReviewPage } from '../features/words/ReviewPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { SourcesPage } from '../features/settings/SourcesPage';
+import { VoiceStudioPage } from '../features/voice-studio/VoiceStudioPage';
 import { WelcomePage } from '../features/onboarding/WelcomePage';
 import { PlayerPage } from '../features/player/PlayerPage';
 import { UpdateBanner } from './UpdateBanner';
@@ -44,6 +45,7 @@ const router = createHashRouter([
       { path: '/review', element: <ReviewPage /> },
       { path: '/settings', element: <SettingsPage /> },
       { path: '/settings/sources', element: <SourcesPage /> },
+      { path: '/voices', element: <VoiceStudioPage /> },
       { path: '*', element: <Navigate to="/" replace /> }
     ]
   }

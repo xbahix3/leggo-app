@@ -16,6 +16,8 @@ export interface Settings {
   onboarded: boolean;
   level: 'A1' | 'A2' | 'B1' | 'B2';
   showTranslationsByDefault: boolean;
+  /** Which voice reads books without prepared narration, when Paola is on the phone. */
+  ownVoice: 'device' | 'system';
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -29,7 +31,8 @@ export const DEFAULT_SETTINGS: Settings = {
   nextAction: 'next',
   onboarded: false,
   level: 'A2',
-  showTranslationsByDefault: false
+  showTranslationsByDefault: false,
+  ownVoice: 'device'
 };
 
 interface SettingsState extends Settings {

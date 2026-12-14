@@ -5,6 +5,10 @@ import { speak, stopSpeaking } from '../../core/audio/speech';
 import { chapterNarration, isBookReady, markAt, narrationBlob, prepareBook, type ChapterNarration } from '../../core/audio/narration';
 import { recordEncounter } from '../../core/memory/encounters';
 import { saveSentence } from '../../core/memory/items';
+import { normaliseForSpeech } from '../../core/lang/normalise';
+import { lexiconFor } from '../../core/lang/lexicon';
+import { isVoiceInstalled, onChapterRendered, useRenderQueue } from '../../core/voice/deviceVoice';
+import { useSettings } from '../../app/settings';
 
 /**
  * Listening state, with two engines:
@@ -25,6 +29,10 @@ interface PlayerState {
   engine: Engine;
   /** Whether the whole book is on the device for locked, offline listening. */
   ready: Readiness;
+  /** Where the chapter's file came from: shipped with Leggo or made on this phone. */
+  source?: 'studio' | 'device';
+  /** Whether Paola is on this phone, to make files for books without prepared narration. */
+  deviceVoice: boolean;
   error?: string;
   open: (bookId: string, chapter: number, startSentenceId?: string) => Promise<void>;
   play: () => void;
@@ -137,7 +145,7 @@ export const usePlayer = create<PlayerState>((set, get) => {
     if (!bookId) return;
     const last = sentences[index];
     if (last) void recordEncounter({ sentenceId: last.id, bookId, kind: 'seen', mode: 'listen' });
-    const following = await chapterNarration(bookId, chapter + 1);
+    const following = await db.chapters.get([bookId, chapter + 1]);
     if (!following) {
       set({ playing: false });
       return;
@@ -157,7 +165,9 @@ export const usePlayer = create<PlayerState>((set, get) => {
     set({ index, playing: true, error: undefined });
     void savePosition(bookId, s.id);
     try {
-      await speak(s.text, { rate: rateOverride ?? get().rate });
+      const text = normaliseForSpeech(s.text, await lexiconFor(bookId));
+      if (my !== token) return;
+      await speak(text, { rate: rateOverride ?? get().rate });
     } catch {
       if (my === token) set({ playing: false, error: 'noVoice' });
       return;
@@ -189,6 +199,7 @@ export const usePlayer = create<PlayerState>((set, get) => {
     rate: 1,
     engine: 'voice',
     ready: 'none',
+    deviceVoice: false,
     open: async (bookId, chapter, startSentenceId) => {
       token++;
       stopSpeaking();
@@ -201,8 +212,16 @@ export const usePlayer = create<PlayerState>((set, get) => {
       // Use the file only when its timing map matches the chapter on this device.
       const usable = n && n.marks.length === sentences.length && n.marks.every((m, k) => m[0] === sentences[k]!.id) ? n : undefined;
       narration = usable;
-      set({ bookId, chapter, sentences, index: i, playing: false, error: undefined, engine: usable ? 'file' : 'voice' });
+      set({ bookId, chapter, sentences, index: i, playing: false, error: undefined, engine: usable ? 'file' : 'voice', source: usable?.source });
       void describe(bookId, chapter);
+      const deviceVoice = await isVoiceInstalled();
+      set({ deviceVoice });
+      // Books without prepared narration: Paola makes this chapter and the next two on the phone.
+      if (deviceVoice && n?.source !== 'studio' && useSettings.getState().ownVoice === 'device') {
+        const count = await db.chapters.where('bookId').equals(bookId).count();
+        const wanted = [chapter, chapter + 1, chapter + 2].filter((c) => c < count);
+        useRenderQueue.getState().enqueue(bookId, usable ? wanted.slice(1) : wanted, true);
+      }
       if (!usable) {
         set({ ready: 'none' });
         return;
@@ -212,6 +231,10 @@ export const usePlayer = create<PlayerState>((set, get) => {
       } catch {
         narration = undefined;
         set({ engine: 'voice', ready: 'none' });
+        return;
+      }
+      if (usable.source === 'device') {
+        set({ ready: 'ready' });
         return;
       }
       if (sameBook && get().ready === 'ready') return;
@@ -295,7 +318,14 @@ export const usePlayer = create<PlayerState>((set, get) => {
       if (objectUrl) URL.revokeObjectURL(objectUrl);
       objectUrl = null;
       narration = undefined;
-      set({ bookId: undefined, sentences: [], index: 0, playing: false, engine: 'voice', ready: 'none' });
+      set({ bookId: undefined, sentences: [], index: 0, playing: false, engine: 'voice', ready: 'none', source: undefined });
     }
   };
+});
+
+// When Paola finishes the chapter on screen and nothing is playing, switch to her file.
+onChapterRendered((bookId, chapter) => {
+  const p = usePlayer.getState();
+  if (p.bookId !== bookId || p.chapter !== chapter || p.engine === 'file' || p.playing) return;
+  void p.open(bookId, chapter, p.sentences[p.index]?.id);
 });

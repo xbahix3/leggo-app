@@ -4,7 +4,8 @@
  * comparing it with the text: the word error rate. Runs in the `narration` workflow after
  * render-narration.mjs, on the sentence files it left in the work folder.
  *
- * Usage: node scripts/check-narration.mjs <whisper-cli> <ggml model> <out dir>
+ * Usage: node scripts/check-narration.mjs <whisper-cli> <ggml model> <out dir> [partial]
+ * With "partial", chapters without files are skipped (the device-voice check renders only some).
  * Needs ffmpeg on the PATH. Writes <out>/wer-report.json and prints a summary.
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
@@ -12,7 +13,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 
-const [whisper, model, outDir] = process.argv.slice(2);
+const [whisper, model, outDir, partial] = process.argv.slice(2);
 if (!whisper || !model || !outDir) {
   console.error('Usage: check-narration.mjs <whisper-cli> <model> <out dir>');
   process.exit(2);
@@ -58,6 +59,7 @@ let refWords = 0;
 for (const file of readdirSync(storiesDir).filter((f) => f.endsWith('.json')).sort()) {
   const story = JSON.parse(readFileSync(join(storiesDir, file), 'utf8'));
   story.chapters.forEach((chapter, ci) => {
+    if (partial && !existsSync(join(work, `${story.id}-${ci}-0-0.wav`))) return;
     let chErr = 0;
     let chWords = 0;
     chapter.paragraphs.forEach((para, bi) =>

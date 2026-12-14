@@ -142,6 +142,10 @@ export function SettingsPage() {
         <section className="settings-group">
           <h2>{t('about')}</h2>
           <div className="list">
+            <Link to="/voices" className="list-row">
+              <span className="grow">{t('voiceStudio')}</span>
+              <span className="chev flip-rtl"><Icon name="forward" size={18} /></span>
+            </Link>
             <Link to="/settings/sources" className="list-row">
               <span className="grow">{t('sources')}</span>
               <span className="chev flip-rtl"><Icon name="forward" size={18} /></span>

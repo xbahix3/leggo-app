@@ -130,7 +130,42 @@ const STRINGS = {
     ar: 'يعمل والشاشة مقفلة، لكنّ هذا الكتاب لم يُحفَظ للاستماع دون اتّصال بعد.'
   },
   audioError: { en: 'This chapter’s audio couldn’t be played.', ar: 'تعذّر تشغيل صوت هذا الفصل.' },
-  readFromHere: { en: 'Read from here', ar: 'اقرأ من هنا' }
+  readFromHere: { en: 'Read from here', ar: 'اقرأ من هنا' },
+  voiceStudio: { en: 'Voice Studio', ar: 'استوديو الأصوات' },
+  voiceStudioIntro: {
+    en: 'Listen to each voice and choose which one reads your own books. Everything here runs on your phone.',
+    ar: 'استمع إلى كلّ صوتٍ واختر الصوت الذي يقرأ كتبك. كلّ ما هنا يعمل على هاتفك.'
+  },
+  trySentence: { en: 'Try a sentence', ar: 'جرّب جملة' },
+  voiceStudioNarration: { en: 'Prepared narration', ar: 'القراءة المُعَدّة' },
+  voiceStudioNarrationSub: { en: 'Paola, prepared in advance for the starter stories. Plays a line from Il caffè di Marco.', ar: 'باولا، أُعِدّت مسبقًا لقصص البداية. تُسمِعك سطرًا من «Il caffè di Marco».' },
+  voicePhone: { en: 'Your phone’s voice', ar: 'صوت هاتفك' },
+  voicePhoneSub: { en: 'Instant, but only while Leggo is open on screen.', ar: 'فوريّ، لكنّه يعمل فقط وليغّو ظاهرٌ على الشاشة.' },
+  voiceDevice: { en: 'Paola on this phone', ar: 'باولا على هذا الهاتف' },
+  voiceDeviceSub: {
+    en: 'Reads your own books, also with the screen locked. A one-time download of about {mb} MB from Hugging Face; your books never leave your phone.',
+    ar: 'تقرأ كتبك، حتّى والشاشة مقفلة. تنزيلٌ لمرّةٍ واحدة بنحو {mb} ميغابايت من Hugging Face، ولا تغادر كتبك هاتفك أبدًا.'
+  },
+  voiceDeviceReady: { en: 'On this phone. Works offline.', ar: 'على هذا الهاتف، ويعمل دون اتّصال.' },
+  download: { en: 'Download', ar: 'نزِّل' },
+  downloading: { en: 'Downloading… {pct}%', ar: 'جارٍ التنزيل… {pct}٪' },
+  remove: { en: 'Remove', ar: 'احذف' },
+  voiceSpeed: { en: 'Makes one second of speech in {s} seconds on this phone.', ar: 'تُنتج ثانيةً من الكلام في {s} ثانية على هذا الهاتف.' },
+  ownBooksVoice: { en: 'Your own books are read by', ar: 'تُقرأ كتبك بصوت' },
+  pronunciation: { en: 'Pronunciation', ar: 'النطق' },
+  pronunciationHelp: { en: 'Teach the voices a word: write it the way it should sound.', ar: 'علِّم الأصوات كلمة: اكتبها كما ينبغي أن تُلفَظ.' },
+  term: { en: 'Word', ar: 'الكلمة' },
+  spokenAs: { en: 'Say it as', ar: 'انطقها هكذا' },
+  add: { en: 'Add', ar: 'أضِف' },
+  noPronunciations: { en: 'No words yet.', ar: 'لا كلمات بعد.' },
+  voiceFiles: { en: 'Voice files', ar: 'ملفّات الصوت' },
+  madeChapters: { en: 'Chapters made on this phone', ar: 'فصولٌ أُعِدّت على هذا الهاتف' },
+  deleteChapters: { en: 'Delete made chapters', ar: 'احذف الفصول المُعَدّة' },
+  voiceError: { en: 'The voice couldn’t start on this device.', ar: 'تعذّر تشغيل الصوت على هذا الجهاز.' },
+  preparingChapter: { en: 'Paola is preparing this chapter on your phone: {done} of {total} sentences.', ar: 'تُعِدّ باولا هذا الفصل على هاتفك: {done} من {total} جملة.' },
+  lockDeviceReady: { en: 'Made on your phone by Paola. Plays offline and with the screen locked.', ar: 'أعدّته باولا على هاتفك، ويعمل دون اتّصال والشاشة مقفلة.' },
+  getPaola: { en: 'Get Paola for locked listening', ar: 'احصل على باولا للاستماع مع قفل الشاشة' },
+  playing: { en: 'Playing…', ar: 'جارٍ التشغيل…' }
 } satisfies Record<string, Record<UiLang, string>>;
 
 export type StringKey = keyof typeof STRINGS;

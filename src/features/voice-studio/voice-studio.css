@@ -1,0 +1,42 @@
+.voice-studio .field {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.voice-studio .sample {
+  resize: vertical;
+  font-family: var(--font-reading, inherit);
+  font-size: 17px;
+  line-height: 1.45;
+}
+.voice-row .voice-name {
+  font-weight: 600;
+}
+.voice-row .caption {
+  margin-top: 2px;
+}
+.listen-btn {
+  flex: none;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.voice-progress {
+  width: 100%;
+  margin-top: 10px;
+  accent-color: var(--accent);
+}
+.lexicon-add {
+  gap: 8px;
+}
+.lexicon-add .field {
+  flex: 1;
+  padding: 8px 10px;
+}
+.lexicon-add .btn {
+  flex: none;
+}

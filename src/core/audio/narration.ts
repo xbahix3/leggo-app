@@ -2,8 +2,9 @@
  * Prepared narration: one audio file per chapter, with a timing map that says where each sentence
  * starts and ends. Files play through an audio element, so listening carries on with the screen
  * locked. The starter library's files ship with the app (rendered by scripts/render-narration.mjs);
- * voices made on the phone add their own files later (M4).
+ * the on-device voice makes files for other books (src/core/voice/deviceVoice.ts).
  */
+import { deviceRender } from '../voice/deviceVoice';
 
 export type Mark = [sentenceId: string, startMs: number, endMs: number];
 
@@ -11,6 +12,10 @@ export interface ChapterNarration {
   file: string;
   durationMs: number;
   marks: Mark[];
+  /** Where the file came from: shipped with Leggo, or made on this phone. */
+  source?: 'studio' | 'device';
+  /** A file made on this phone. */
+  blob?: Blob;
 }
 
 export interface NarrationManifest {
@@ -38,9 +43,14 @@ export function resetNarration(): void {
   manifest = null;
 }
 
+/** The studio file for a chapter if Leggo ships one, otherwise one this phone made, if any. */
 export async function chapterNarration(bookId: string, chapter: number): Promise<ChapterNarration | undefined> {
   const m = await loadNarrationManifest();
-  return m?.books[bookId]?.chapters[String(chapter)];
+  const studio = m?.books[bookId]?.chapters[String(chapter)];
+  if (studio) return { ...studio, source: 'studio' };
+  const made = await deviceRender(bookId, chapter);
+  if (!made?.blob) return undefined;
+  return { file: '', durationMs: made.durationMs, marks: made.timings, source: 'device', blob: made.blob };
 }
 
 export async function bookNarration(bookId: string): Promise<ChapterNarration[]> {
@@ -84,6 +94,7 @@ async function openCache(): Promise<Cache | null> {
  * avoids the range requests Safari makes for media, which a service worker cache doesn't answer.
  */
 export async function narrationBlob(n: ChapterNarration): Promise<Blob> {
+  if (n.blob) return n.blob;
   const url = narrationUrl(n);
   const cache = await openCache();
   const hit = await cache?.match(url);

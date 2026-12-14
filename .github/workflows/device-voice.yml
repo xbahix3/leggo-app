@@ -1,0 +1,62 @@
+name: Device voice check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [leggo/rebuild]
+    paths: [src/core/voice/**, public/voice/**, e2e/device/**, playwright.device.config.ts, .github/workflows/device-voice.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: device-voice
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Get the browsers and ffmpeg
+        run: |
+          npx playwright install --with-deps chromium webkit
+          sudo apt-get install -y -q ffmpeg
+      - name: Get whisper.cpp and the small multilingual model
+        run: |
+          set -e
+          git clone -q --depth 1 https://github.com/ggml-org/whisper.cpp /tmp/whisper
+          cmake -S /tmp/whisper -B /tmp/whisper/build -DCMAKE_BUILD_TYPE=Release -DWHISPER_BUILD_TESTS=OFF > /dev/null
+          cmake --build /tmp/whisper/build -j 4 --config Release --target whisper-cli > /dev/null
+          curl -fsSL -o /tmp/whisper/ggml-small.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin
+      - name: Speak the first stories in WebKit (closest to iPhone Safari)
+        run: npx playwright test -c playwright.device.config.ts --project=webkit
+      - name: Check WebKit's speech by transcribing it back
+        run: |
+          mkdir -p /tmp/report/webkit
+          node scripts/check-narration.mjs /tmp/whisper/build/bin/whisper-cli /tmp/whisper/ggml-small.bin /tmp/report/webkit partial | tee /tmp/report/webkit/summary.txt
+          rm -rf /tmp/leggo-narration
+      - name: Speak the first stories in Chromium
+        run: npx playwright test -c playwright.device.config.ts --project=chromium
+      - name: Check Chromium's speech by transcribing it back
+        run: |
+          mkdir -p /tmp/report/chromium
+          node scripts/check-narration.mjs /tmp/whisper/build/bin/whisper-cli /tmp/whisper/ggml-small.bin /tmp/report/chromium partial | tee /tmp/report/chromium/summary.txt
+      - name: Push the report to the leggo/device-voice branch
+        if: always()
+        run: |
+          set -e
+          cp /tmp/device-voice/*.json /tmp/report/ 2>/dev/null || true
+          cd /tmp/report
+          git init -q -b leggo/device-voice
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Device voice check for ${GITHUB_SHA::7}" --allow-empty
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" leggo/device-voice

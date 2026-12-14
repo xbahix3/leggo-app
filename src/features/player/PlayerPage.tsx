@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../core/store/db';
 import { parseSentenceId } from '../../core/doc/model';
@@ -11,6 +11,7 @@ import { useT } from '../../app/i18n';
 import { useSettings } from '../../app/settings';
 import { useToast } from '../../ui/toastStore';
 import { usePlayer } from './playerStore';
+import { useRenderQueue } from '../../core/voice/deviceVoice';
 import './player.css';
 
 const SPEEDS = [0.75, 0.9, 1, 1.15];
@@ -26,6 +27,8 @@ export function PlayerPage() {
   const toast = useToast((s) => s.show);
   const navigate = useNavigate();
   const p = usePlayer();
+  const queue = useRenderQueue((q) => q.current);
+  const making = queue && queue.bookId === p.bookId && queue.chapter === p.chapter ? queue : undefined;
   const [sleepAt, setSleepAt] = useState<number | null>(null);
   const [sleepMin, setSleepMin] = useState<number | null>(null);
 
@@ -124,8 +127,23 @@ export function PlayerPage() {
           <Icon name="library" size={18} /> {t('readFromHere')}
         </button>
         <p className={`caption player-note${p.engine === 'file' && p.ready === 'ready' ? ' ok' : ''}`} role="status">
-          {p.engine === 'voice' ? t('lockNote') : p.ready === 'ready' ? t('lockReady') : p.ready === 'preparing' ? t('lockPreparing') : t('lockOnline')}
+          {making && making.total > 0
+            ? t('preparingChapter').replace('{done}', String(making.done)).replace('{total}', String(making.total))
+            : p.engine === 'voice'
+              ? t('lockNote')
+              : p.source === 'device'
+                ? t('lockDeviceReady')
+                : p.ready === 'ready'
+                  ? t('lockReady')
+                  : p.ready === 'preparing'
+                    ? t('lockPreparing')
+                    : t('lockOnline')}
         </p>
+        {p.engine === 'voice' && !p.deviceVoice ? (
+          <Link to="/voices" className="btn get-paola">
+            <Icon name="download" size={18} /> {t('getPaola')}
+          </Link>
+        ) : null}
       </main>
     </>
   );
