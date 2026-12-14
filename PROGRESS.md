@@ -9,7 +9,8 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 | M0 Proof on your iPhone | Test page built (`proof/`, in the build as `dist/proof/`); hosting on hold at your request ("Not yet") |
 | M1 Foundation | Done in code; device checks pending (see below) |
 | M2 The reader | Done in code: pages layout, dictionary pack v1, structure view and Arabic pass added; device checks pending |
-| M3 to M9 | Not started (M3 instant player and M5 review exist in a first form) |
+| M3 The player | Done in code: prepared chapter files, read-along, locked-listening status; the real-iPhone gate (checklist items 1 to 4) is pending |
+| M4 to M9 | Not started (M5 review exists in a first form) |
 
 ## Current state (M1)
 
@@ -34,6 +35,15 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 - Structure view in the sentence sheet: each word with its lemma, part of speech, form and meaning.
 - Sources page credits Wiktionary (CC BY-SA 4.0, GFDL) and FrequencyWords (CC BY-SA 4.0).
 
+## M3 additions
+
+- Starter narration: 13 chapter files, 7 minutes, 2.5 MB of AAC in `public/audio/starter/`, voice Paola (Piper, it_IT medium). Rendered in the `narration` workflow with a timing map per sentence; the voice's two-letter phonemes are dropped from its map because the standalone Piper program is older than the voice (its card asks for Piper 1.5). Not yet checked by ear.
+- File engine in the player: the chapter plays from a file in an audio element, follows the timing map for the current sentence, carries on to the next chapter, and keeps its own listening position. Cosa? replays the last sentence at 80% speed, Segna saves it, speed and sleep timer apply. Lock-screen controls are set once for the app (previous = Cosa?, next = Segna).
+- Files are kept on the device after the first play (Cache Storage, played as a blob, because Safari's range requests for media don't work through a service worker cache). The player says "Ready for locked listening" once the whole book is on the phone.
+- Read-along: the reader marks the sentence being heard, and the player has "Read from here".
+- Books without narration still use the system voice, which stops when the screen locks.
+- Fixed: a word saved while Words or Today was open didn't show its cards as due until a reload.
+
 ## Decisions
 
 - Sentence hash: cyrb53 instead of xxhash64 (no dependency; only used for re-anchoring). DATA_MODEL.md updated.
@@ -51,6 +61,8 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 - Code splitting: the main bundle is 195 KB gzipped; split by route in M9.
 - Dictionary pack: forms of lemmas outside the top 15,000 or outside the frequency list don't resolve (for example `camminò`); a bigger pack or a second tier comes later.
 - Arabic meanings exist for about 875 lemmas (starter plus pack); the rest show English.
+- M3 gate: locked listening, chapter-to-chapter play and lock-screen controls need your iPhone (TEST_STRATEGY.md §2, items 1 to 4).
+- Narration quality needs a listen; a word-error-rate check comes with the voice work in M4.
 
 ## Known issues
 
@@ -63,7 +75,7 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 | --- | --- |
 | Typecheck | Pass |
 | Lint (0 warnings) | Pass |
-| Unit tests | 37 pass (stories resolve in the dictionary, lemmatizer and inflection, backup round-trip and failure cases, pack merge and the real pack) |
+| Unit tests | 41 pass (stories resolve in the dictionary, lemmatizer and inflection, backup round-trip and failure cases, pack merge and the real pack, narration timing maps) |
 | Production build | Pass |
 | E2E (CI, WebKit at 320/375/390/393/430/440 px, Chromium at 390 px) | 64 pass: first use under 60 s, save a word, position restore, pages (turn, margins line up, place kept after reload), structure view, Arabic right-to-left, offline (Chromium), axe on every theme |
 | Screenshots | 15 screens at 6 widths, branch `leggo/screenshots`, folder `preview-screenshots/m2/` (page 2 is taken only where the chapter needs two pages) |
@@ -84,6 +96,5 @@ CI runs on GitHub Actions in this private repository, which uses the free monthl
 
 ## Next steps
 
-1. M3: the player with prepared audio files, so listening continues with the screen locked.
-2. Voice bake-off: render samples for blind listening; measure in-browser speed.
-3. M0 test page hosting, when you say so.
+1. M4: voices made on the phone for your own books, with the bake-off and word-error-rate checks.
+2. M0 and M3 checks on your iPhone, once you want the test page hosted.
