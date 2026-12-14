@@ -130,14 +130,27 @@ export interface AudioAsset {
   /** [sentenceId, startMs, endMs][] */
   timings: [string, number, number][];
   createdAt: string;
+  /** The rendered chapter file, for voices made on this device. */
+  blob?: Blob;
 }
 
-export const SCHEMA_VERSION = 1;
+/** How a word should be read aloud: everywhere, or in one book only. */
+export interface LexiconEntry {
+  /** 'global' or a book id. */
+  scope: string;
+  /** The written word or phrase, as it appears in the text. */
+  term: string;
+  /** What the voice should read instead, in Italian spelling (stress with an accent: àncora). */
+  spoken: string;
+  updatedAt: string;
+}
+
+export const SCHEMA_VERSION = 2;
 
 /** Stores the user owns: these go into a backup. */
 export const USER_STORES = [
   'books', 'chapters', 'sentences', 'leggoNotes', 'items', 'cards', 'reviewLogs', 'encounters', 'knowledge',
-  'highlights', 'notes', 'bookmarks', 'positions', 'sessions', 'settings'
+  'highlights', 'notes', 'bookmarks', 'positions', 'sessions', 'settings', 'lexicon'
 ] as const;
 
 export class LeggoDB extends Dexie {
@@ -158,6 +171,7 @@ export class LeggoDB extends Dexie {
   settings!: Table<SettingRow, string>;
   meta!: Table<MetaRow, string>;
   audio!: Table<AudioAsset, string>;
+  lexicon!: Table<LexiconEntry, [string, string]>;
 
   constructor(name = 'leggo') {
     super(name);
@@ -179,6 +193,9 @@ export class LeggoDB extends Dexie {
       settings: 'key',
       meta: 'key',
       audio: 'key, bookId'
+    });
+    this.version(2).stores({
+      lexicon: '[scope+term], scope'
     });
   }
 }
