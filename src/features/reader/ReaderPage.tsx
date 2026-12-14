@@ -158,7 +158,8 @@ export function ReaderPage() {
     const ro = new ResizeObserver(measure);
     ro.observe(wrap);
     return () => ro.disconnect();
-  }, [paged]);
+    // The wrap only exists once the chapter has loaded, which can come after the settings on a reload.
+  }, [paged, data?.chapter]);
 
   useEffect(() => {
     const pager = pagerRef.current;
