@@ -32,6 +32,12 @@ jobs:
             curl -fsSL https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz | gunzip | grep -F '"lang_code": "it"' > italian.jsonl
           fi
           ls -la
+      - name: Sample of the source (for checking the builder)
+        run: |
+          cd /tmp/src
+          grep -m2 -F '"word": "ho"' italian.jsonl | cut -c1-1500 || true
+          grep -m1 -F '"word": "avere", "lang_code": "it"' italian.jsonl | grep -o '"form": "h[oa][^"]*", "tags": \[[^]]*\]' | head || true
+          grep -m1 -F '"word": "avere"' italian.jsonl | cut -c1-600 || true
       - name: Build the pack
         run: node scripts/build-dict-pack.mjs /tmp/src/italian.jsonl /tmp/src/it_50k.txt /tmp/out/dict-it-v1.json 15000
       - name: Summary

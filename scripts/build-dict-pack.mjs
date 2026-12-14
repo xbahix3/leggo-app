@@ -80,15 +80,20 @@ export function tagFor(tags, pos) {
   return 'listed form';
 }
 
+const NOT_A_MEANING = /^(The name of the Latin script letter|See Category|compound of |(alternative|obsolete|archaic|apocopic|elided|plural|feminine) (form|spelling) of)/i;
+
 /** A short English gloss: the first two current senses, each at most 60 characters. */
-function glossOf(senses) {
+export function glossOf(senses) {
   const out = [];
   for (const s of senses ?? []) {
     if (s.form_of || s.alt_of) continue;
     if ((s.tags ?? []).some((x) => SKIP_SENSE.has(x))) continue;
     const g = (s.glosses ?? []).at(-1);
-    if (!g) continue;
+    if (!g || NOT_A_MEANING.test(g)) continue;
     let text = g.replace(/\s+/g, ' ').trim();
+    // "Used as a copula. to be" → "to be"; "Indicates the indirect object. to" → "to"
+    const usage = /^(Used|Indicates|Denotes|Expresses|Introduces)\b[^.]*\.\s+(\S.*)$/.exec(text);
+    if (usage?.[2]) text = usage[2];
     if (text.length > 60) text = text.slice(0, 57).replace(/[ ,;:]+\S*$/, '') + '…';
     if (!out.includes(text)) out.push(text);
     if (out.length === 2) break;
@@ -180,7 +185,12 @@ const tagIndex = (tag) => {
 const outForms = {};
 let formCount = 0;
 for (const [form, list] of [...forms.entries()].sort((a, b) => (rank.get(a[0]) ?? 0) - (rank.get(b[0]) ?? 0))) {
-  const refs = list.filter((x) => index.has(x.key)).map((x) => [index.get(x.key), tagIndex(x.tag)]);
+  let present = list.filter((x) => index.has(x.key));
+  // A lower-case word that is also a common word ("era", "cosa") should not open a name; names
+  // still resolve by their capitalised spelling at lookup time.
+  if (present.some((x) => lemmas.get(x.key)?.pos !== 'name')) present = present.filter((x) => lemmas.get(x.key)?.pos !== 'name');
+  // The more frequent lemma first: "era" → essere before era (the noun).
+  const refs = present.map((x) => [index.get(x.key), tagIndex(x.tag)]).sort((a, b) => a[0] - b[0]);
   if (!refs.length) continue;
   outForms[form] = refs;
   formCount++;
