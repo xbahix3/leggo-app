@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [leggo/rebuild]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps webkit chromium
+      - name: End-to-end tests (automated browsers, not a real iPhone)
+        run: npx playwright test e2e/smoke.spec.ts
+      - name: Preview screenshots
+        if: github.event_name != 'pull_request'
+        run: SCREENSHOTS=1 npx playwright test e2e/screens.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
+      - name: Publish screenshots to the leggo/screenshots branch
+        if: github.event_name != 'pull_request'
+        run: |
+          set -e
+          mkdir -p /tmp/shots && cp -r preview-screenshots /tmp/shots/
+          cd /tmp/shots
+          git init -q -b leggo/screenshots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Preview screenshots for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" leggo/screenshots

@@ -1,0 +1,57 @@
+import { test, expect } from '@playwright/test';
+import { onboard, tapWord } from './helpers';
+
+/**
+ * Preview screenshots for the milestone report (brief §32): preview-screenshots/<milestone>/<width>/<screen>.png.
+ * Runs only with SCREENSHOTS=1, in the WebKit projects.
+ */
+const MILESTONE = process.env.MILESTONE ?? 'm1';
+test.skip(!process.env.SCREENSHOTS, 'screenshots only on request');
+
+test('milestone screens', async ({ page, browserName }, info) => {
+  test.skip(browserName !== 'webkit', 'screenshots come from WebKit');
+  const width = info.project.name.replace('webkit-', '');
+  const shot = (name: string) => page.screenshot({ path: `preview-screenshots/${MILESTONE}/${width}/${name}.png` });
+
+  await page.goto('./');
+  await expect(page.getByRole('radiogroup')).toBeVisible();
+  await shot('01-welcome');
+  await onboard(page);
+  await shot('02-reader-carta');
+  await tapWord(page, 'abita');
+  await page.waitForTimeout(400);
+  await shot('03-word-sheet');
+  await page.getByRole('dialog').getByRole('button', { name: /Save$/ }).first().click();
+  await page.keyboard.press('Escape');
+  await page.goto('./#/');
+  await page.waitForTimeout(300);
+  await shot('04-today');
+  await page.goto('./#/library');
+  await page.waitForTimeout(300);
+  await shot('05-library');
+  await page.goto('./#/book/starter-il-violino-di-cremona');
+  await page.waitForTimeout(300);
+  await shot('06-book');
+  await page.goto('./#/words');
+  await page.waitForTimeout(300);
+  await shot('07-words');
+  await page.goto('./#/listen/starter-caffe-di-marco');
+  await page.waitForTimeout(500);
+  await shot('08-player');
+  await page.goto('./#/settings');
+  await page.getByRole('radio', { name: 'Piazza' }).click();
+  await page.waitForTimeout(200);
+  await shot('09-settings-piazza');
+  await page.goto('./#/read/starter-al-mercato-di-palermo');
+  await page.waitForTimeout(300);
+  await shot('10-reader-piazza');
+  await page.goto('./#/settings');
+  await page.getByRole('radio', { name: 'Notturno' }).click();
+  await page.getByRole('radio', { name: 'العربيّة' }).click();
+  await page.goto('./#/read/starter-una-sera-a-venezia');
+  await page.waitForTimeout(300);
+  await shot('11-reader-notturno-arabic');
+  await tapWord(page, 'sera');
+  await page.waitForTimeout(400);
+  await shot('12-word-sheet-arabic');
+});
