@@ -1,0 +1,17 @@
+:root { color-scheme: light dark; font-family: system-ui, -apple-system, sans-serif; }
+body { margin: 0; background: #f7f3ea; color: #1d1b18; }
+@media (prefers-color-scheme: dark) { body { background: #1f1c18; color: #e9e2d4; } }
+main { max-width: 640px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 40px); }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 18px; margin: 0 0 8px; }
+section { margin-top: 22px; padding: 16px; border-radius: 16px; background: rgba(127, 127, 127, 0.08); }
+.muted { opacity: 0.7; font-size: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+button, select { font: inherit; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid rgba(127, 127, 127, 0.4); background: #7a1f2b; color: #fff; }
+select { background: transparent; color: inherit; margin-inline-start: 8px; }
+button:disabled { opacity: 0.4; }
+.now { font-weight: 600; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; }
+dt { opacity: 0.7; }
+dd { margin: 0; overflow-wrap: anywhere; }
+pre { white-space: pre-wrap; font-size: 12px; max-height: 50vh; overflow: auto; }

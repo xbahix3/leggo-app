@@ -33,7 +33,11 @@ export default defineConfig({
       }
     })
   ],
-  build: { target: 'es2022', sourcemap: true },
+  build: {
+    target: 'es2022',
+    sourcemap: true,
+    rollupOptions: { input: { main: 'index.html', proof: 'proof/index.html' } }
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
