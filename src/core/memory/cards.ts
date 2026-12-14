@@ -46,6 +46,16 @@ export async function dueCards(now = new Date(), limit = 50): Promise<CardRow[]>
   return db.cards.where('due').belowOrEqual(now.toISOString()).limit(limit).toArray();
 }
 
+/**
+ * How many cards are due, for live views. It also reads the card count, so a live query runs
+ * again when a card is added: a new card is due at a moment after the earlier query's "now",
+ * which that query's range alone would not notice.
+ */
+export async function dueCount(now = new Date(), limit = 500): Promise<number> {
+  await db.cards.count();
+  return (await dueCards(now, limit)).length;
+}
+
 export const GRADES = { again: Rating.Again, hard: Rating.Hard, good: Rating.Good, easy: Rating.Easy } as const;
 
 export async function gradeCard(row: CardRow, grade: Grade, durationMs: number, now = new Date()): Promise<CardRow> {

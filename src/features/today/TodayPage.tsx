@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../core/store/db';
 import { lastPosition } from '../../core/memory/position';
 import { weekStats } from '../../core/memory/stats';
-import { dueCards } from '../../core/memory/cards';
+import { dueCount } from '../../core/memory/cards';
 import { Cover } from '../../ui/Cover';
 import { Icon } from '../../ui/Icon';
 import { useT } from '../../app/i18n';
@@ -34,7 +34,7 @@ export function TodayPage() {
     return fresh[0] ?? null;
   }, [level]);
   const stats = useLiveQuery(() => weekStats(), []);
-  const due = useLiveQuery(async () => (await dueCards(new Date(), 500)).length, []);
+  const due = useLiveQuery(() => dueCount(new Date(), 500), []);
 
   const hour = new Date().getHours();
   const greeting = hour >= 17 || hour < 4 ? t('buonasera') : t('goodMorning');

@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../core/store/db';
-import { dueCards } from '../../core/memory/cards';
+import { dueCount } from '../../core/memory/cards';
 import { deleteItem } from '../../core/memory/items';
 import { getDictionary } from '../../core/lang/load';
 import { Icon } from '../../ui/Icon';
@@ -16,7 +16,7 @@ export function WordsPage() {
   const lang = useSettings((s) => s.uiLang);
   const hasMini = usePlayer((s) => Boolean(s.bookId));
   const items = useLiveQuery(() => db.items.orderBy('createdAt').reverse().filter((i) => !i.deletedAt).toArray(), []);
-  const due = useLiveQuery(async () => (await dueCards(new Date(), 500)).length, []);
+  const due = useLiveQuery(() => dueCount(new Date(), 500), []);
   const dict = getDictionary();
   const words = (items ?? []).filter((i) => i.type === 'word');
   const sentences = (items ?? []).filter((i) => i.type !== 'word');
