@@ -26,7 +26,7 @@ test('saving a word puts it in Words and makes review cards', async ({ page }) =
 test('reading position is restored after a reload', async ({ page }) => {
   await onboard(page);
   await page.goto('./#/read/starter-la-lettera-nel-cassetto?c=1');
-  await page.mouse.wheel(0, 900);
+  await page.evaluate(() => window.scrollTo(0, 900));
   await page.waitForTimeout(800);
   await page.goto('./#/');
   await expect(page.getByText('Pick up where you left off')).toBeVisible();

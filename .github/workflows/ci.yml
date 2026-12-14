@@ -29,11 +29,16 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - run: npx playwright install --with-deps webkit chromium
       - name: End-to-end tests (automated browsers, not a real iPhone)
         run: npx playwright test e2e/smoke.spec.ts
       - name: Preview screenshots
-        if: github.event_name != 'pull_request'
+        if: always() && github.event_name != 'pull_request'
         run: SCREENSHOTS=1 npx playwright test e2e/screens.spec.ts
       - uses: actions/upload-artifact@v4
         if: always()
@@ -42,7 +47,7 @@ jobs:
           path: playwright-report
           retention-days: 7
       - name: Publish screenshots to the leggo/screenshots branch
-        if: github.event_name != 'pull_request'
+        if: always() && github.event_name != 'pull_request' && hashFiles('preview-screenshots/**') != ''
         run: |
           set -e
           mkdir -p /tmp/shots && cp -r preview-screenshots /tmp/shots/
