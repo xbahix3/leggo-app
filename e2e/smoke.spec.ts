@@ -117,3 +117,24 @@ for (const theme of ['Carta', 'Piazza', 'Notturno'] as const) {
     expect(serious.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });
 }
+
+test('Voice Studio lists the voices, offers Paola with her size, and keeps taught words', async ({ page }) => {
+  await onboard(page);
+  await page.goto('./#/settings');
+  await page.getByRole('link', { name: 'Voice Studio' }).click();
+  await expect(page.getByText('Prepared narration')).toBeVisible();
+  await expect(page.getByText('Paola on this phone')).toBeVisible();
+  await expect(page.getByText(/about 79 MB/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Download' })).toBeEnabled();
+  await page.getByLabel('Word', { exact: true }).fill('Cremona');
+  await page.getByLabel('Say it as').fill('Cremòna');
+  await page.getByRole('button', { name: 'Add' }).click();
+  await expect(page.getByText('→ Cremòna')).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('→ Cremòna')).toBeVisible();
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+  const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+  expect(serious.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+  await page.getByRole('button', { name: 'Remove: Cremona' }).click();
+  await expect(page.getByText('No words yet.')).toBeVisible();
+});

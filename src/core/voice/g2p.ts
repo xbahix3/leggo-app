@@ -2,8 +2,9 @@
  * Italian text to phonemes, in the form the Piper voices were trained on (eSpeak NG's IPA output).
  * Words in the pronunciation list (built from eSpeak NG in CI, see scripts/build-voice-lexicon.mjs)
  * are read from it; any other word goes through the spelling rules below, which follow the same
- * conventions: the stress mark sits just before the stressed vowel, a stressed vowel in an open
- * syllable before the last one is long, and double consonants are written twice.
+ * conventions: the stress mark sits just before the stressed vowel, doubled stops take the length
+ * mark (tː) and other doubled consonants are written twice (ll, ss), an unstressed u is ʊ and a
+ * final unstressed i is ɪ.
  */
 
 export type PhonemeLexicon = ReadonlyMap<string, string>;
@@ -24,18 +25,24 @@ const ACCENTED: Record<string, [letter: string, quality: string]> = {
 const VOWELS = new Set(['a', 'e', 'i', 'o', 'u']);
 const FRONT = new Set(['e', 'i']);
 const VOICED_AFTER_S = new Set(['b', 'd', 'g', 'l', 'm', 'n', 'r', 'v']);
-const ONSET_FIRST = new Set(['p', 'b', 't', 'd', 'k', 'ɡ', 'f', 'v']);
+/** Doubled, these take the length mark (tː); other consonants are written twice (ll, ss). */
+const LENGTHENED = new Set(['p', 'b', 't', 'd', 'k', 'ɡ']);
 
 interface Seg {
   p: string;
   vowel?: boolean;
-  /** For i and u: may become a glide before another vowel. */
-  glideable?: boolean;
   quality?: string;
   accented?: boolean;
+  /** An unstressed i before another vowel: it doesn't count for stress and may be a glide. */
+  glide?: boolean;
 }
 
-/** Splits a lowercase word into sounds. */
+/**
+ * Splits a lowercase word into sounds, following eSpeak NG's Italian conventions: c and g soften
+ * before e and i, gn and gl(i) are palatal, s is voiced between vowels and before voiced
+ * consonants, z is ts (dz at the start), and an i before another vowel is a glide only right
+ * after the word's first consonants (piede, chiuso), a u only at the start (uomo) or after q and g.
+ */
 function segments(word: string): Seg[] {
   const letters: { c: string; acc?: string }[] = [...word].map((ch) => {
     const a = ACCENTED[ch];
@@ -43,45 +50,58 @@ function segments(word: string): Seg[] {
   });
   const at = (i: number) => letters[i]?.c ?? '';
   const isV = (i: number) => VOWELS.has(at(i));
+  const plainI = (i: number) => at(i) === 'i' && !letters[i]!.acc;
   const out: Seg[] = [];
   const push = (p: string) => out.push({ p });
+  const seenVowel = () => out.some((x) => x.vowel);
 
   for (let i = 0; i < letters.length; i++) {
     const c = at(i);
     const n = at(i + 1);
-    const doubled = n === c && !VOWELS.has(c);
-    if (doubled && c !== 'c' && c !== 'g' && c !== 'z' && c !== 's') {
-      push(c === 'q' ? 'k' : c);
-      continue; // the second letter is written on its own
-    }
     if (VOWELS.has(c)) {
       const acc = letters[i]!.acc;
-      out.push({
-        p: c,
-        vowel: true,
-        glideable: (c === 'i' || c === 'u') && !acc,
-        quality: acc ?? (c === 'e' ? 'e' : c === 'o' ? 'o' : c),
-        accented: !!acc
-      });
+      // i or u before a vowel in the first syllable: a glide (piede, schiena; uomo).
+      // Not in a two-vowel ending like zio, mia, via, where the i carries the stress.
+      if (!acc && isV(i + 1) && i + 2 < letters.length && !seenVowel() && ((c === 'i' && out.length > 0) || (c === 'u' && out.length === 0))) {
+        push(c === 'i' ? 'j' : 'w');
+        continue;
+      }
+      out.push({ p: c, vowel: true, quality: acc ?? c, accented: !!acc, glide: c === 'i' && !acc && isV(i + 1) });
+      continue;
+    }
+    if (n === c && c !== 'c' && c !== 'g' && c !== 'z' && c !== 'q') {
+      // A doubled consonant.
+      const sound = c === 'h' ? '' : c === 'j' ? 'j' : c === 'x' ? 'ks' : c;
+      if (LENGTHENED.has(sound)) push(`${sound}ː`);
+      else if (sound === 'r') push('rɾ');
+      else if (sound) push(sound + sound);
+      i += 1;
       continue;
     }
     switch (c) {
       case 'h':
         break;
       case 'c': {
-        const gem = n === 'c';
+        const gem = n === 'c' || n === 'q';
         const j = gem ? i + 1 : i;
         const after = at(j + 1);
-        if (after === 'h') {
-          push(gem ? 'kk' : 'k');
+        if (n === 'q') {
+          push('kː');
+          i = j;
+          if (at(i + 1) === 'u') {
+            push('w');
+            i += 1;
+          }
+        } else if (after === 'h') {
+          push(gem ? 'kː' : 'k');
           i = j + 1;
         } else if (FRONT.has(after)) {
-          push(gem ? 'ttʃ' : 'tʃ');
+          push(gem ? 'tʃː' : 'tʃ');
           // "cia", "cio", "ciu": the i only marks the soft c.
-          if (after === 'i' && !letters[j + 1]!.acc && isV(j + 2)) i = j + 1;
+          if (plainI(j + 1) && isV(j + 2)) i = j + 1;
           else i = j;
         } else {
-          push(gem ? 'kk' : 'k');
+          push(gem ? 'kː' : 'k');
           i = j;
         }
         break;
@@ -91,37 +111,38 @@ function segments(word: string): Seg[] {
         const j = gem ? i + 1 : i;
         const after = at(j + 1);
         if (!gem && after === 'n') {
-          push('ɲɲ');
+          push(i === 0 ? 'ɲ' : 'ɲɲ');
           i = j + 1;
         } else if (!gem && after === 'l' && at(j + 2) === 'i') {
-          push('ʎʎ');
-          if (isV(j + 3) && !letters[j + 2]!.acc) i = j + 2;
+          push('ʎ');
+          if (plainI(j + 2) && isV(j + 3)) i = j + 2;
           else i = j + 1; // "gli": the i is the vowel
         } else if (after === 'h') {
-          push(gem ? 'ɡɡ' : 'ɡ');
+          push(gem ? 'ɡː' : 'ɡ');
           i = j + 1;
         } else if (FRONT.has(after)) {
-          push(gem ? 'ddʒ' : 'dʒ');
-          if (after === 'i' && !letters[j + 1]!.acc && isV(j + 2)) i = j + 1;
+          push(gem ? 'dʒː' : 'dʒ');
+          if (plainI(j + 1) && isV(j + 2)) i = j + 1;
           else i = j;
         } else if (!gem && after === 'u' && isV(j + 2)) {
           push('ɡ');
-          out.push({ p: 'w' });
+          push('w');
           i = j + 1;
         } else {
-          push(gem ? 'ɡɡ' : 'ɡ');
+          push(gem ? 'ɡː' : 'ɡ');
           i = j;
         }
         break;
       }
       case 's': {
         if (n === 'c' && FRONT.has(at(i + 2))) {
-          push(i === 0 ? 'ʃ' : 'ʃʃ');
-          if (at(i + 2) === 'i' && !letters[i + 2]!.acc && isV(i + 3)) i += 2;
+          push('ʃ');
+          if (plainI(i + 2) && isV(i + 3)) i += 2;
           else i += 1;
-        } else if (n === 's') {
-          push('ss');
-          i += 1;
+        } else if (n === 'c' && at(i + 2) === 'h') {
+          push('s');
+          push('k');
+          i += 2;
         } else if (i > 0 && isV(i - 1) && isV(i + 1)) {
           push('z');
         } else if (VOICED_AFTER_S.has(n)) {
@@ -133,14 +154,15 @@ function segments(word: string): Seg[] {
       }
       case 'z':
         if (n === 'z') {
-          push('tts');
+          push('tsː');
           i += 1;
         } else push(i === 0 ? 'dz' : 'ts');
         break;
       case 'q':
-        push('k');
-        if (n === 'u') {
-          out.push({ p: 'w' });
+        push(n === 'q' ? 'kː' : 'k');
+        if (n === 'q') i += 1;
+        if (at(i + 1) === 'u') {
+          push('w');
           i += 1;
         }
         break;
@@ -149,67 +171,56 @@ function segments(word: string): Seg[] {
         break;
       case 'j':
       case 'y':
-        if (isV(i + 1)) out.push({ p: 'j' });
+        if (isV(i + 1)) push('j');
         else out.push({ p: 'i', vowel: true, quality: 'i' });
         break;
       case 'w':
         push('v');
         break;
+      case 'k':
+        push('k');
+        break;
       default:
-        if (/[a-zɡ]/.test(c)) push(c === 'g' ? 'ɡ' : c);
+        if (/[a-z]/.test(c)) push(c === 'g' ? 'ɡ' : c);
     }
   }
   return out;
 }
 
-/** Turns an unstressed i or u before another vowel into j or w, but keeps at least one vowel. */
-function glides(segs: Seg[]): void {
-  for (let k = 0; k < segs.length - 1; k++) {
-    const s = segs[k]!;
-    if (!s.vowel || !s.glideable) continue;
-    if (!segs[k + 1]!.vowel) continue;
-    const vowels = segs.filter((x) => x.vowel).length;
-    if (vowels <= 2) {
-      // Two-vowel words like "zio", "mia", "due" keep both vowels and stress the first.
-      const accentLater = segs.slice(k + 1).some((x) => x.accented);
-      if (!accentLater) continue;
-    }
-    s.vowel = false;
-    s.p = s.p === 'i' ? 'j' : 'w';
-  }
-}
-
-const CLOSING = new Set(['kk', 'ɡɡ', 'ss', 'tts', 'ttʃ', 'ddʒ', 'ɲɲ', 'ʎʎ', 'ʃʃ', 'ks']);
-
-/** True when the consonants after a vowel can all start the next syllable, so the vowel's syllable is open. */
-function opensNext(after: Seg[]): boolean {
-  const cons: string[] = [];
-  for (const s of after) {
-    if (s.vowel) break;
-    cons.push(s.p);
-  }
-  const core = cons.filter((p) => p !== 'j' && p !== 'w');
-  if (core.length === 0) return true;
-  if (core.length === 1) return !CLOSING.has(core[0]!);
-  if (core.length === 2) return ONSET_FIRST.has(core[0]!) && (core[1] === 'r' || core[1] === 'l');
-  return false;
-}
+/** Endings stressed on the third syllable from the end. */
+const ANTEPENULT = /(?:[bv]il[ei]|ic[aoi]|ich[ei]|issim[aoie]|evol[ei]|ograf[aoi]|olog[ao])$/;
 
 /** Pronounces one word that is not in the list, by the spelling rules. */
 export function wordByRules(word: string): string {
   const segs = segments(word.toLowerCase());
-  glides(segs);
-  const vowelIdx = segs.map((s, i) => (s.vowel ? i : -1)).filter((i) => i >= 0);
-  if (vowelIdx.length === 0) return segs.map((s) => s.p).join('');
+  // An unstressed i before a vowel doesn't count as a syllable for stress (abbiano), unless it is
+  // the only candidate (zio, mia).
+  let nuclei = segs.map((s, i) => (s.vowel && !s.glide ? i : -1)).filter((i) => i >= 0);
+  const firstGlide = segs.findIndex((s) => s.glide);
+  if (nuclei.length <= 1 && firstGlide >= 0 && !segs.some((s) => s.accented)) {
+    segs[firstGlide]!.glide = false;
+    nuclei = segs.map((s, i) => (s.vowel && !s.glide ? i : -1)).filter((i) => i >= 0);
+  }
+  if (nuclei.length === 0) return segs.map((s) => s.p).join('');
   let stressed = segs.findIndex((s) => s.vowel && s.accented);
-  if (stressed < 0) stressed = vowelIdx.length === 1 ? vowelIdx[0]! : vowelIdx[vowelIdx.length - 2]!;
-  const last = vowelIdx[vowelIdx.length - 1];
+  if (stressed < 0) {
+    // Usually the next-to-last syllable; some endings put it one further back (accessibile, pratico).
+    const back = nuclei.length >= 3 && ANTEPENULT.test(word.toLowerCase());
+    stressed = nuclei.length === 1 ? nuclei[0]! : nuclei[nuclei.length - (back ? 3 : 2)]!;
+  }
+  const lastVowel = segs.reduce((k, s, i) => (s.vowel ? i : k), -1);
   return segs
     .map((s, i) => {
-      if (!s.vowel) return s.p;
-      if (i !== stressed) return s.p === 'e' || s.p === 'o' ? s.p : s.quality ?? s.p;
-      const long = i !== last && opensNext(segs.slice(i + 1));
-      return `ˈ${s.quality ?? s.p}${long ? 'ː' : ''}`;
+      if (!s.vowel) {
+        if (s.p === 'n' && segs[i + 1]?.p.startsWith('ɡ')) return 'ŋ';
+        return s.p;
+      }
+      if (i === stressed) return `ˈ${s.quality ?? s.p}`;
+      if (s.glide && segs[i - 1]?.vowel) return 'j';
+      if (s.glide && i + 1 === stressed && segs[i - 1]?.p !== 'ts') return 'j';
+      if (s.p === 'u') return 'ʊ';
+      if (s.p === 'i' && i === lastVowel) return 'ɪ';
+      return s.p;
     })
     .join('');
 }
@@ -217,7 +228,7 @@ export function wordByRules(word: string): string {
 /** Words written with an apostrophe that leave only a consonant or two before the next word. */
 const ELIDED: Record<string, string> = {
   "l'": 'l',
-  "un'": 'un',
+  "un'": 'ʊn',
   "d'": 'd',
   "c'": 'tʃ',
   "s'": 's',
@@ -242,7 +253,7 @@ const ELIDED: Record<string, string> = {
   "cos'": 'kɔz',
   "tutt'": 'tutt',
   "nient'": 'njɛnt',
-  "mezz'": 'mɛddz',
+  "mezz'": 'medzː',
   "qual'": 'kwal'
 };
 
@@ -258,9 +269,18 @@ export function wordToPhonemes(word: string, lexicon: PhonemeLexicon): string {
     const head = w.slice(0, apo + 1);
     const rest = w.slice(apo + 1);
     const prefix = ELIDED[head] ?? wordByRules(head.slice(0, -1)).replace(/ˈ/g, '').replace(/ː/g, '');
-    return prefix + wordToPhonemes(rest, lexicon);
+    const tail = wordToPhonemes(rest, lexicon);
+    return prefix + (tail.includes('ˈ') ? tail : tail.replace('ˌ', 'ˈ'));
   }
   return wordByRules(w.replace(/'/g, ''));
+}
+
+/** Gives a word that the list leaves unstressed, like "tu" or "c'era", its full stress. */
+function fullStress(ipa: string): string {
+  if (ipa.includes('ˈ')) return ipa;
+  if (ipa === 'e') return 'ˈɛ';
+  const stressed = ipa.includes('ˌ') ? ipa.replace('ˌ', 'ˈ') : ipa.replace(/([aeiouɛɔʊɪ])/, 'ˈ$1');
+  return stressed.replace('ˈʊ', 'ˈu').replace('ˈɪ', 'ˈi');
 }
 
 /** Marks that end a stretch of speech; Piper's voices have a sound id for each. */
@@ -286,12 +306,15 @@ export function textToPhonemes(text: string, lexicon: PhonemeLexicon): string {
       out += ' ';
       continue;
     }
-    const words = part.split(/\s+/).filter(Boolean);
-    for (const w of words) {
-      const clean = w.replace(/^'+|'+$/g, (m) => (w === "po'" ? m : ''));
-      if (!/[a-zà-ú]/i.test(clean)) continue;
-      out += wordToPhonemes(clean, lexicon) + ' ';
-    }
+    const words = part
+      .split(/\s+/)
+      .map((w) => w.replace(/^'+|'+$/g, (m) => (w === "po'" ? m : '')))
+      .filter((w) => /[a-zà-ú]/i.test(w));
+    words.forEach((w, i) => {
+      const ipa = wordToPhonemes(w, lexicon);
+      // The last word before a pause is spoken in full, even a small one ("Bravo tu.").
+      out += (i === words.length - 1 ? fullStress(ipa) : ipa) + ' ';
+    });
   }
   return out.trim();
 }

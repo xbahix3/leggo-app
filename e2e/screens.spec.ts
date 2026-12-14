@@ -98,4 +98,18 @@ test('milestone screens', async ({ page, browserName }, info) => {
   await page.locator('.structure').scrollIntoViewIfNeeded();
   await page.waitForTimeout(300);
   await shot('15-structure');
+  await page.keyboard.press('Escape');
+
+  await page.goto('./#/voices');
+  await page.waitForTimeout(300);
+  await shot('18-voice-studio-arabic');
+  await page.goto('./#/settings');
+  await page.getByRole('radio', { name: 'English' }).click();
+  await page.getByRole('radio', { name: 'Carta' }).click();
+  await page.goto('./#/voices');
+  await page.getByLabel('Word', { exact: true }).fill('Cremona');
+  await page.getByLabel('Say it as').fill('Cremòna');
+  await page.getByRole('button', { name: 'Add' }).click();
+  await page.waitForTimeout(300);
+  await shot('19-voice-studio');
 });
