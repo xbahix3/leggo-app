@@ -4,11 +4,11 @@
 # Usage (in CI): scripts/publish-screenshots.sh <source-dir> <commit-sha>
 set -euo pipefail
 
-SRC_DIR="$1"
+SRC_DIR="$(cd "$1" 2>/dev/null && pwd || echo "$1")"
 SHA="$2"
 SHORT="${SHA:0:7}"
 BRANCH="duet/screenshots"
-REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+REMOTE="${PUBLISH_REMOTE:-https://x-access-token:${GITHUB_TOKEN:-}@github.com/${GITHUB_REPOSITORY:-}.git}"
 
 if [ ! -d "$SRC_DIR" ] || [ -z "$(ls -A "$SRC_DIR")" ]; then
   echo "No screenshots in $SRC_DIR; nothing to publish."
