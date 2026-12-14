@@ -37,7 +37,24 @@ test('milestone screens', async ({ page, browserName }, info) => {
   await shot('07-words');
   await page.goto('./#/listen/starter-caffe-di-marco');
   await page.locator('.player-note.ok').waitFor({ timeout: 15000 }).catch(() => undefined);
+  await page.locator('.toast').waitFor({ state: 'detached', timeout: 8000 }).catch(() => undefined);
   await shot('08-player');
+  await page.locator('.player-note').scrollIntoViewIfNeeded();
+  await shot('16-player-ready');
+  // Read-along: start the narration, then look at the reader while it plays.
+  await page.locator('.play-btn').click();
+  const playing = await page
+    .getByText(/^[3-9] \/ 16$/)
+    .waitFor({ timeout: 12000 })
+    .then(() => true)
+    .catch(() => false);
+  if (playing) {
+    await page.goto('./#/read/starter-caffe-di-marco?c=0');
+    await page.locator('.sent.listening').waitFor({ timeout: 5000 }).catch(() => undefined);
+    await shot('17-read-along');
+  }
+  await page.goto('./#/listen/starter-caffe-di-marco');
+  if (playing) await page.locator('.play-btn').click();
   await page.goto('./#/settings');
   await page.getByRole('radio', { name: 'Piazza' }).click();
   await page.waitForTimeout(200);
