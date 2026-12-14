@@ -66,6 +66,12 @@ function segments(word: string): Seg[] {
         push(c === 'i' ? 'j' : 'w');
         continue;
       }
+      // "au" is one sound, a diphthong the voice has its own phoneme for (causa, aula).
+      const prev = out[out.length - 1];
+      if (c === 'u' && !acc && prev?.vowel && prev.p === 'a' && !prev.accented) {
+        prev.p = prev.quality = '⟨aʊ⟩';
+        continue;
+      }
       out.push({ p: c, vowel: true, quality: acc ?? c, accented: !!acc, glide: c === 'i' && !acc && isV(i + 1) });
       continue;
     }
@@ -111,7 +117,7 @@ function segments(word: string): Seg[] {
         const j = gem ? i + 1 : i;
         const after = at(j + 1);
         if (!gem && after === 'n') {
-          push(i === 0 ? 'ɲ' : 'ɲɲ');
+          push('ɲ');
           i = j + 1;
         } else if (!gem && after === 'l' && at(j + 2) === 'i') {
           push('ʎ');
@@ -180,6 +186,10 @@ function segments(word: string): Seg[] {
       case 'k':
         push('k');
         break;
+      case 'r':
+        // A tap (ɾ), except between vowels, unless a stressed last vowel follows (farà).
+        push(isV(i - 1) && isV(i + 1) && !(i + 2 === letters.length && letters[i + 1]!.acc) ? 'r' : 'ɾ');
+        break;
       default:
         if (/[a-z]/.test(c)) push(c === 'g' ? 'ɡ' : c);
     }
@@ -215,12 +225,14 @@ export function wordByRules(word: string): string {
         if (s.p === 'n' && segs[i + 1]?.p.startsWith('ɡ')) return 'ŋ';
         return s.p;
       }
-      if (i === stressed) return `ˈ${s.quality ?? s.p}`;
+      // An i before another vowel in its own syllable glides into it (zio dzˈiʲo).
+      const hiatus = s.p === 'i' && segs[i + 1]?.vowel ? 'ʲ' : '';
+      if (i === stressed) return `ˈ${s.quality ?? s.p}${hiatus}`;
       if (s.glide && segs[i - 1]?.vowel) return 'j';
       if (s.glide && i + 1 === stressed && segs[i - 1]?.p !== 'ts') return 'j';
       if (s.p === 'u') return 'ʊ';
       if (s.p === 'i' && i === lastVowel) return 'ɪ';
-      return s.p;
+      return s.p + hiatus;
     })
     .join('');
 }
@@ -279,7 +291,7 @@ export function wordToPhonemes(word: string, lexicon: PhonemeLexicon): string {
 function fullStress(ipa: string): string {
   if (ipa.includes('ˈ')) return ipa;
   if (ipa === 'e') return 'ˈɛ';
-  const stressed = ipa.includes('ˌ') ? ipa.replace('ˌ', 'ˈ') : ipa.replace(/([aeiouɛɔʊɪ])/, 'ˈ$1');
+  const stressed = ipa.includes('ˌ') ? ipa.replace('ˌ', 'ˈ') : ipa.replace(/(⟨[^⟩]+⟩|[aeiouɛɔʊɪ])/, 'ˈ$1');
   return stressed.replace('ˈʊ', 'ˈu').replace('ˈɪ', 'ˈi');
 }
 
@@ -298,7 +310,7 @@ export function textToPhonemes(text: string, lexicon: PhonemeLexicon): string {
     .replace(/[’`]/g, "'");
   const parts = cleaned.split(CLAUSE_MARKS);
   let out = '';
-  for (const part of parts) {
+  for (const [k, part] of parts.entries()) {
     if (!part) continue;
     if (CLAUSE_MARKS.test(part) && part.length === 1) {
       out = out.replace(/\s+$/, '');
@@ -310,10 +322,13 @@ export function textToPhonemes(text: string, lexicon: PhonemeLexicon): string {
       .split(/\s+/)
       .map((w) => w.replace(/^'+|'+$/g, (m) => (w === "po'" ? m : '')))
       .filter((w) => /[a-zà-ú]/i.test(w));
+    // The last word of a sentence is spoken in full, even a small one ("La fai tu."), but not
+    // before a comma ("Bravo tu, risponde").
+    const mark = parts.slice(k + 1).find((p) => p.trim()) ?? '';
+    const sentenceEnd = !mark || /^[.!?…]/.test(mark);
     words.forEach((w, i) => {
       const ipa = wordToPhonemes(w, lexicon);
-      // The last word before a pause is spoken in full, even a small one ("Bravo tu.").
-      out += (i === words.length - 1 ? fullStress(ipa) : ipa) + ' ';
+      out += (sentenceEnd && i === words.length - 1 ? fullStress(ipa) : ipa) + ' ';
     });
   }
   return out.trim();

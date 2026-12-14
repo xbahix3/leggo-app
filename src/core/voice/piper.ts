@@ -9,17 +9,25 @@ export interface PiperConfig {
   phoneme_id_map: Record<string, number[]>;
 }
 
-/** Piper's id sequence: start, then each phoneme followed by the pad, then the end. */
+/**
+ * Piper's id sequence: start, then each phoneme followed by the pad, then the end. A phoneme of
+ * more than one letter is written in ⟨ ⟩ in the word list (⟨aɪ⟩), as Piper's phonemizer gives it.
+ */
 export function phonemeIds(phonemes: string, map: Record<string, number[]>): number[] {
   const pad = map['_']?.[0] ?? 0;
   const bos = map['^']?.[0] ?? 1;
   const eos = map['$']?.[0] ?? 2;
   const ids = [bos, pad];
-  // Piper decomposes accented letters (as its own phonemizer does) before looking them up.
-  for (const ch of phonemes.normalize('NFD')) {
-    const id = map[ch];
-    if (!id) continue;
-    ids.push(...id, pad);
+  const add = (token: string) => {
+    const id = map[token];
+    if (id) ids.push(...id, pad);
+  };
+  for (const part of phonemes.normalize('NFD').split(/(⟨[^⟩]+⟩)/)) {
+    if (part.startsWith('⟨') && part.endsWith('⟩')) {
+      const token = part.slice(1, -1);
+      if (map[token]) add(token);
+      else for (const ch of token) add(ch);
+    } else for (const ch of part) add(ch);
   }
   ids.push(eos);
   return ids;

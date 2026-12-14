@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
  * Turns the voice-lexicon workflow's output into the list the app ships (public/voice/it-lexicon.txt):
- * one word per line, a tab, then eSpeak NG's pronunciation of it inside a phrase (so little words
- * like "di" and "che" come out unstressed, as in speech). Words eSpeak read as English are left to
- * the app's spelling rules.
+ * one word per line, a tab, then Piper's pronunciation of it (eSpeak NG inside piper-tts) in a
+ * phrase, so little words like "di" and "che" come out unstressed, as in speech. ⟨aʊ⟩ marks one
+ * phoneme of two letters. Words read as English are left to the app's spelling rules.
  *
  * Usage: node scripts/import-voice-lexicon.mjs <it-words.tsv> <out file>
  */

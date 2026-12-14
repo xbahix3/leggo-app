@@ -10,6 +10,10 @@ describe('phonemeIds', () => {
   it('decomposes accented letters and skips unknown symbols', () => {
     expect(phonemeIds('è?', map)).toEqual([1, 0, 18, 0, 50, 0, 2]);
   });
+  it('reads a phoneme of two letters as one where the voice has it', () => {
+    expect(phonemeIds('k⟨ae⟩', { ...map, ae: [60] })).toEqual([1, 0, 23, 0, 60, 0, 2]);
+    expect(phonemeIds('k⟨ae⟩', map)).toEqual([1, 0, 23, 0, 14, 0, 18, 0, 2]);
+  });
 });
 
 describe('chapters', () => {
