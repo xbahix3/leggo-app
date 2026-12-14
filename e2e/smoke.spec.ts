@@ -64,6 +64,22 @@ test('pages layout turns pages and keeps the page after a reload', async ({ page
   await expect(page.getByRole('dialog')).toContainText('to live');
 });
 
+test('prepared narration plays from a file and the book is ready for locked listening', async ({ page }) => {
+  await onboard(page);
+  await page.goto('./#/listen/starter-caffe-di-marco');
+  await expect(page.locator('.player-note')).toContainText('Ready for locked listening', { timeout: 15000 });
+  await expect(page.getByText('1 / 16')).toBeVisible();
+  // Open-source browser builds may lack the AAC decoder that Safari has; the rest still ran.
+  const canPlay = await page.evaluate(() => new Audio().canPlayType('audio/mp4; codecs="mp4a.40.2"') !== '');
+  test.skip(!canPlay, 'This browser build cannot decode AAC');
+  await page.locator('.play-btn').click();
+  await expect(page.getByText(/^[2-9] \/ 16$/)).toBeVisible({ timeout: 10000 });
+  await page.locator('.play-btn').click();
+  await page.goto('./#/read/starter-caffe-di-marco?c=0');
+  await page.goto('./#/listen/starter-caffe-di-marco');
+  await expect(page.getByText(/^[2-9] \/ 16$/)).toBeVisible();
+});
+
 test('the structure view explains each word of a sentence', async ({ page }) => {
   await onboard(page);
   await page.locator('[data-sid]').first().focus();

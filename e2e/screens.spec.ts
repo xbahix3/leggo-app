@@ -36,7 +36,7 @@ test('milestone screens', async ({ page, browserName }, info) => {
   await page.waitForTimeout(300);
   await shot('07-words');
   await page.goto('./#/listen/starter-caffe-di-marco');
-  await page.waitForTimeout(500);
+  await page.locator('.player-note.ok').waitFor({ timeout: 15000 }).catch(() => undefined);
   await shot('08-player');
   await page.goto('./#/settings');
   await page.getByRole('radio', { name: 'Piazza' }).click();
