@@ -1,0 +1,70 @@
+{
+  "id": "il-treno-per-napoli",
+  "title": "Il treno per Napoli",
+  "author": "Leggo",
+  "level": "A2",
+  "cover": { "hue": 210, "emblem": 2 },
+  "blurb": {
+    "en": "Giulia wants to visit her brother in Naples. The train has other plans.",
+    "ar": "تريد جوليا زيارة أخيها في نابولي. لكنَّ للقطار خططًا أخرى."
+  },
+  "chapters": [
+    {
+      "title": "In stazione",
+      "paragraphs": [
+        [
+          ["Sabato mattina Giulia è andata alla stazione di Firenze.", "On Saturday morning Giulia went to the station in Florence.", "صباحَ السبت ذهبت جوليا إلى محطّة فلورنسا."],
+          ["Voleva prendere il treno delle nove per Napoli.", "She wanted to take the nine o'clock train to Naples.", "كانت تريد أن تركب قطار الساعة التاسعة إلى نابولي."],
+          ["Suo fratello Luca abita lì da tre anni.", "Her brother Luca has lived there for three years.", "يسكن أخوها لوكا هناك منذ ثلاث سنوات."]
+        ],
+        [
+          ["Alla biglietteria c'era una lunga fila.", "At the ticket office there was a long queue.", "كان عند شبّاك التذاكر طابورٌ طويل."],
+          ["Finalmente Giulia ha comprato un biglietto di andata e ritorno.", "Finally Giulia bought a return ticket.", "أخيرًا اشترت جوليا تذكرة ذهابٍ وعودة."],
+          ["«Il treno parte dal binario sei», ha detto l'impiegato.", "\"The train leaves from platform six,\" the clerk said.", "قال الموظّف: «يغادر القطار من الرصيف السادس.»"]
+        ],
+        [
+          ["Giulia ha guardato il tabellone.", "Giulia looked at the departures board.", "نظرت جوليا إلى لوحة المواعيد."],
+          ["Accanto al suo treno c'era una parola rossa: «ritardo».", "Next to her train there was a red word: \"delay\".", "كانت بجانب قطارها كلمةٌ حمراء: «تأخير»."],
+          ["Quaranta minuti di ritardo!", "Forty minutes late!", "أربعون دقيقةً من التأخير!"]
+        ]
+      ]
+    },
+    {
+      "title": "Il viaggio",
+      "paragraphs": [
+        [
+          ["Giulia ha scritto un messaggio a Luca: «Arrivo tardi, scusa!»", "Giulia wrote a message to Luca: \"I'll arrive late, sorry!\"", "كتبت جوليا رسالةً إلى لوكا: «سأصل متأخّرةً، آسفة!»"],
+          ["Luca ha risposto subito: «Nessun problema. Ti aspetto con una pizza.»", "Luca replied at once: \"No problem. I'll wait for you with a pizza.\"", "ردّ لوكا فورًا: «لا مشكلة. سأنتظرك ومعي بيتزا.»"]
+        ],
+        [
+          ["Sul treno Giulia si è seduta vicino al finestrino.", "On the train Giulia sat down by the window.", "في القطار جلست جوليا بجانب النافذة."],
+          ["Fuori passavano colline verdi, paesi antichi e campi di girasoli.", "Outside, green hills, old villages and fields of sunflowers went by.", "في الخارج كانت تمرّ تلالٌ خضراء وقرى قديمة وحقولٌ من دوّار الشمس."],
+          ["Una signora anziana le ha offerto un'arancia.", "An elderly lady offered her an orange.", "قدّمت لها سيّدةٌ مسنّةٌ برتقالة."],
+          ["Hanno parlato per due ore di cucina, di figli e di viaggi.", "They talked for two hours about cooking, children and travel.", "تحدّثتا ساعتين عن الطبخ والأولاد والأسفار."]
+        ],
+        [
+          ["Quando il treno è arrivato a Napoli, Giulia era quasi triste.", "When the train arrived in Naples, Giulia was almost sad.", "حين وصل القطار إلى نابولي، كانت جوليا حزينةً تقريبًا."],
+          ["«Il ritardo», ha pensato, «è stato la parte migliore del viaggio.»", "\"The delay,\" she thought, \"was the best part of the trip.\"", "فكّرت: «كان التأخيرُ أجملَ جزءٍ في الرحلة.»"]
+        ]
+      ]
+    }
+  ],
+  "notes": {
+    "0:0:0": {
+      "en": "Passato prossimo with essere: \"è andata\". With essere, the participle agrees with the subject: Giulia è andata, Luca è andato.",
+      "ar": "الماضي القريب (passato prossimo) مع essere: «è andata». مع essere يطابق اسمُ المفعول الفاعلَ: Giulia è andata و Luca è andato."
+    },
+    "0:0:1": {
+      "en": "\"voleva\" is the imperfetto of volere. The imperfetto describes background states and intentions in the past.",
+      "ar": "‏«voleva» هي صيغة الماضي الناقص (imperfetto) من volere. يصف الماضي الناقص الأحوالَ والنوايا في خلفيّة الحدث."
+    },
+    "1:1:0": {
+      "en": "\"si è seduta\": reflexive verbs (sedersi) always take essere in the passato prossimo.",
+      "ar": "‏«si è seduta»: الأفعال الانعكاسيّة (مثل sedersi) تُصرَّف دائمًا مع essere في الماضي القريب."
+    },
+    "1:1:2": {
+      "en": "\"le\" here is an indirect object pronoun: to her. \"le ha offerto\" = offered (to) her.",
+      "ar": "‏«le» هنا ضميرُ مفعولٍ غير مباشر بمعنى «لها». «le ha offerto» أي قدّمت لها."
+    }
+  }
+}

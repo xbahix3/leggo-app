@@ -1,0 +1,58 @@
+{
+  "id": "caffe-di-marco",
+  "title": "Il caffè di Marco",
+  "author": "Leggo",
+  "level": "A1",
+  "cover": { "hue": 18, "emblem": 0 },
+  "blurb": {
+    "en": "Every morning Marco drinks his coffee at the same bar. Today something is different.",
+    "ar": "يشرب ماركو قهوته كلَّ صباحٍ في المقهى نفسِه. لكنَّ شيئًا ما مختلفٌ اليوم."
+  },
+  "chapters": [
+    {
+      "title": "Al bar",
+      "paragraphs": [
+        [
+          ["Marco abita a Roma.", "Marco lives in Rome.", "يسكن ماركو في روما."],
+          ["Ogni mattina va al bar sotto casa.", "Every morning he goes to the bar below his home.", "كلَّ صباحٍ يذهب إلى المقهى الذي تحت بيته."],
+          ["Il bar è piccolo, ma è molto bello.", "The bar is small, but it is very nice.", "المقهى صغيرٌ، لكنَّه جميلٌ جدًّا."]
+        ],
+        [
+          ["«Buongiorno, Lucia!» dice Marco.", "\"Good morning, Lucia!\" says Marco.", "يقول ماركو: «صباح الخير يا لوتشيا!»"],
+          ["«Buongiorno, Marco! Un caffè, come sempre?»", "\"Good morning, Marco! A coffee, as always?\"", "«صباح الخير يا ماركو! قهوةٌ كالعادة؟»"],
+          ["«Sì, grazie. E oggi anche un cornetto.»", "\"Yes, thank you. And today a croissant too.\"", "«نعم، شكرًا. واليوم كرواسون أيضًا.»"]
+        ],
+        [
+          ["Lucia prepara il caffè.", "Lucia makes the coffee.", "تُعِدُّ لوتشيا القهوة."],
+          ["Il caffè è caldo e forte.", "The coffee is hot and strong.", "القهوة ساخنةٌ وقويّة."],
+          ["Marco beve il caffè in piedi, al banco.", "Marco drinks the coffee standing up, at the counter.", "يشرب ماركو القهوة واقفًا عند المِنضدة."]
+        ],
+        [
+          ["Poi guarda l'orologio.", "Then he looks at the clock.", "ثمَّ ينظر إلى الساعة."],
+          ["Sono le otto e mezza.", "It is half past eight.", "الساعة الثامنة والنصف."],
+          ["«Oh no, è tardi!» dice.", "\"Oh no, it's late!\" he says.", "يقول: «أوه لا، الوقت متأخّر!»"],
+          ["Paga, saluta Lucia e corre al lavoro.", "He pays, says goodbye to Lucia and runs to work.", "يدفع، ويودّع لوتشيا، ويركض إلى العمل."]
+        ],
+        [
+          ["Ma il cornetto resta sul banco.", "But the croissant stays on the counter.", "لكنَّ الكرواسون يبقى على المِنضدة."],
+          ["Lucia ride.", "Lucia laughs.", "تضحك لوتشيا."],
+          ["«Domani, Marco. Il cornetto è per domani.»", "\"Tomorrow, Marco. The croissant is for tomorrow.\"", "«غدًا يا ماركو. الكرواسون للغد.»"]
+        ]
+      ]
+    }
+  ],
+  "notes": {
+    "0:0:1": {
+      "en": "\"va\" is the present of andare (to go), which is irregular: vado, vai, va, andiamo, andate, vanno.",
+      "ar": "‏«va» مضارعُ الفعل andare (ذهب)، وهو فعلٌ شاذّ: vado, vai, va, andiamo, andate, vanno."
+    },
+    "0:2:2": {
+      "en": "\"in piedi\" means standing. Italians often drink coffee standing at the bar counter (al banco), which is cheaper than at a table.",
+      "ar": "‏«in piedi» تعني واقفًا. يشرب الإيطاليون القهوة غالبًا واقفين عند مِنضدة المقهى (al banco)، وهي أرخص من الجلوس إلى طاولة."
+    },
+    "0:3:1": {
+      "en": "Time uses \"sono le\" + hour (plural), except one o'clock: \"è l'una\". \"e mezza\" = half past.",
+      "ar": "يُعبَّر عن الوقت بـ«sono le» مع الساعة (بصيغة الجمع)، إلا الواحدة: «è l'una». و«e mezza» تعني والنصف."
+    }
+  }
+}

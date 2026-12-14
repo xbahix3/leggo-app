@@ -1,0 +1,72 @@
+{
+  "id": "la-lettera-nel-cassetto",
+  "title": "La lettera nel cassetto",
+  "author": "Leggo",
+  "level": "B1",
+  "cover": { "hue": 280, "emblem": 5 },
+  "blurb": {
+    "en": "Clearing out her aunt's house in Trieste, Elena finds a letter that was never sent.",
+    "ar": "بينما تُفرِغ إيلينا بيت عمّتها في ترييستي، تعثر على رسالةٍ لم تُرسَل قطّ."
+  },
+  "chapters": [
+    {
+      "title": "La scrivania",
+      "paragraphs": [
+        [
+          ["La zia Ada era morta in primavera, a novantun anni.", "Aunt Ada had died in the spring, at ninety-one.", "كانت العمّة آدا قد تُوفّيت في الربيع عن واحدٍ وتسعين عامًا."],
+          ["In autunno Elena tornò a Trieste per svuotare la sua casa.", "In the autumn Elena went back to Trieste to empty her house.", "في الخريف عادت إيلينا إلى ترييستي لتُفرِغ بيتها."],
+          ["Le stanze odoravano ancora di caffè e di libri vecchi.", "The rooms still smelled of coffee and old books.", "كانت الغرف لا تزال تفوح برائحة القهوة والكتب القديمة."]
+        ],
+        [
+          ["L'ultimo giorno aprì la scrivania della zia.", "On the last day she opened her aunt's desk.", "في اليوم الأخير فتحت مكتبَ عمّتها."],
+          ["In un cassetto, sotto un mucchio di cartoline, c'era una busta azzurra.", "In a drawer, under a pile of postcards, there was a light-blue envelope.", "في أحد الأدراج، تحت كومةٍ من البطاقات البريديّة، كان هناك ظرفٌ أزرق فاتح."],
+          ["Sulla busta c'era un nome, ma non c'era il francobollo.", "On the envelope there was a name, but there was no stamp.", "كان على الظرف اسم، لكن لم يكن عليه طابع."],
+          ["Il nome era «Paolo».", "The name was \"Paolo\".", "كان الاسم «باولو»."]
+        ],
+        [
+          ["Elena esitò a lungo.", "Elena hesitated for a long time.", "تردّدت إيلينا طويلًا."],
+          ["Non sapeva se fosse giusto leggere una lettera così privata.", "She didn't know whether it was right to read such a private letter.", "لم تكن تعرف إن كان من الصواب أن تقرأ رسالةً خاصّةً إلى هذا الحدّ."],
+          ["Alla fine si sedette vicino alla finestra e la aprì.", "In the end she sat down by the window and opened it.", "في النهاية جلست قرب النافذة وفتحتها."]
+        ]
+      ]
+    },
+    {
+      "title": "Caro Paolo",
+      "paragraphs": [
+        [
+          ["«Caro Paolo, se leggi questa lettera, vuol dire che ho trovato il coraggio.", "\"Dear Paolo, if you are reading this letter, it means I have found the courage.", "«عزيزي باولو، إن كنتَ تقرأ هذه الرسالة، فهذا يعني أنّني وجدتُ الشجاعة."],
+          ["Ti aspettai alla stazione quella sera del 1956, ma tu non venisti.", "I waited for you at the station that evening in 1956, but you did not come.", "انتظرتُك في المحطّة في ذلك المساء من عام 1956، لكنّك لم تأتِ."],
+          ["Per anni ho pensato che mi avessi dimenticata.»", "For years I thought you had forgotten me.\"", "ظللتُ سنواتٍ أظنّ أنّك نسيتني.»"]
+        ],
+        [
+          ["La lettera finiva a metà di una frase.", "The letter ended in the middle of a sentence.", "كانت الرسالة تنتهي في منتصف جملة."],
+          ["Elena rimase immobile per molti minuti.", "Elena stayed still for many minutes.", "بقيت إيلينا بلا حراكٍ دقائق كثيرة."],
+          ["Poi prese il telefono e chiamò sua madre.", "Then she picked up the phone and called her mother.", "ثمّ أخذت الهاتف واتّصلت بأمّها."],
+          ["«Mamma, chi era Paolo?»", "\"Mum, who was Paolo?\"", "«ماما، من كان باولو؟»"]
+        ],
+        [
+          ["Dall'altra parte ci fu un lungo silenzio.", "At the other end there was a long silence.", "ساد صمتٌ طويلٌ على الطرف الآخر."],
+          ["«Era tuo nonno», disse infine la madre.", "\"He was your grandfather,\" her mother said at last.", "قالت الأمّ أخيرًا: «كان جدَّك.»"]
+        ]
+      ]
+    }
+  ],
+  "notes": {
+    "0:0:0": {
+      "en": "Trapassato prossimo (era morta) = had died: an action before another past moment.",
+      "ar": "الماضي الأسبق (trapassato prossimo) مثل «era morta» أي كانت قد ماتت: حدثٌ وقع قبل لحظةٍ ماضيةٍ أخرى."
+    },
+    "0:0:1": {
+      "en": "Passato remoto (tornò, aprì, si sedette) is the narrative past of written stories.",
+      "ar": "الماضي البعيد (passato remoto) مثل tornò و aprì و si sedette هو زمن السرد في القصص المكتوبة."
+    },
+    "0:2:1": {
+      "en": "\"se fosse giusto\": after verbs of doubt like non sapere se, Italian uses the subjunctive (congiuntivo imperfetto).",
+      "ar": "‏«se fosse giusto»: بعد أفعال الشكّ مثل non sapere se تستعمل الإيطاليّة صيغة الالتزام (congiuntivo imperfetto)."
+    },
+    "1:0:2": {
+      "en": "\"che mi avessi dimenticata\": congiuntivo trapassato after pensare che, for an earlier action. The participle agrees with mi (a woman).",
+      "ar": "‏«che mi avessi dimenticata»: صيغة الالتزام في الماضي الأسبق بعد pensare che لحدثٍ سابق. ويطابق اسمُ المفعول الضميرَ mi (لأنّ المتكلّمة امرأة)."
+    }
+  }
+}

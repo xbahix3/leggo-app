@@ -1,0 +1,56 @@
+{
+  "id": "la-ricetta-della-nonna",
+  "title": "La ricetta della nonna",
+  "author": "Leggo",
+  "level": "A2",
+  "cover": { "hue": 4, "emblem": 3 },
+  "blurb": {
+    "en": "Nonna Rosa teaches her grandson Tommaso how to make fresh pasta, one instruction at a time.",
+    "ar": "تُعلِّم الجدّةُ روزا حفيدَها توماسو صنعَ المعكرونة الطازجة، تعليمةً بعد تعليمة."
+  },
+  "chapters": [
+    {
+      "title": "La pasta fresca",
+      "paragraphs": [
+        [
+          ["La domenica Tommaso va sempre a pranzo dalla nonna.", "On Sundays Tommaso always goes to his grandmother's for lunch.", "يذهب توماسو دائمًا يومَ الأحد لتناول الغداء عند جدّته."],
+          ["Oggi la nonna ha deciso: «Oggi la pasta la fai tu.»", "Today his grandmother has decided: \"Today you are making the pasta.\"", "قرّرت الجدّة اليوم: «أنت من سيصنع المعكرونة اليوم.»"]
+        ],
+        [
+          ["«Prendi la farina e mettila sul tavolo.", "\"Take the flour and put it on the table.", "«خُذِ الطحين وضَعْه على الطاولة."],
+          ["Fai un buco nel mezzo, come un piccolo vulcano.", "Make a hole in the middle, like a little volcano.", "اصنعْ حفرةً في الوسط، مثل بركانٍ صغير."],
+          ["Adesso rompi le uova dentro il buco.»", "Now break the eggs into the hole.\"", "والآن اكسرِ البيض داخل الحفرة.»"]
+        ],
+        [
+          ["Tommaso rompe tre uova, e una cade per terra.", "Tommaso breaks three eggs, and one falls on the floor.", "يكسر توماسو ثلاث بيضات، وتسقط واحدةٌ على الأرض."],
+          ["«Non ti preoccupare», dice la nonna.", "\"Don't worry,\" says his grandmother.", "تقول الجدّة: «لا تقلق.»"],
+          ["«Anch'io la prima volta ho fatto un disastro.»", "\"The first time I made a mess too.\"", "«أنا أيضًا أحدثتُ فوضى في المرّة الأولى.»"]
+        ],
+        [
+          ["«Ora mescola piano con la forchetta.", "\"Now mix slowly with the fork.", "«الآن اخلِطْ ببطءٍ بالشوكة."],
+          ["Poi usa le mani e impasta per dieci minuti.", "Then use your hands and knead for ten minutes.", "ثمّ استعملْ يديك واعجِنْ عشر دقائق."],
+          ["Non avere fretta: la pasta sente tutto.»", "Don't be in a hurry: the pasta feels everything.\"", "لا تستعجلْ: العجينُ يشعر بكلّ شيء.»"]
+        ],
+        [
+          ["Dopo mezz'ora l'impasto è liscio e giallo come il sole.", "After half an hour the dough is smooth and as yellow as the sun.", "بعد نصف ساعةٍ يصبح العجين ناعمًا وأصفرَ كالشمس."],
+          ["Tommaso è stanco, ma è anche molto orgoglioso.", "Tommaso is tired, but he is also very proud.", "توماسو متعب، لكنّه فخورٌ جدًّا أيضًا."],
+          ["«Brava, nonna», dice. «Bravo tu», risponde lei.", "\"Well done, Grandma,\" he says. \"Well done you,\" she answers.", "يقول: «أحسنتِ يا جدّتي.» فتجيب: «بل أحسنتَ أنت.»"]
+        ]
+      ]
+    }
+  ],
+  "notes": {
+    "0:0:1": {
+      "en": "\"la pasta la fai tu\": Italian often repeats the object as a pronoun (la) for emphasis when it comes first.",
+      "ar": "‏«la pasta la fai tu»: كثيرًا ما تُكرِّر الإيطاليّةُ المفعولَ بضمير (la) للتوكيد عندما يتقدّم في الجملة."
+    },
+    "0:1:0": {
+      "en": "Imperative for tu: prendi, metti. Pronouns attach to the end: mettila = metti + la (put it).",
+      "ar": "صيغة الأمر للمخاطَب المفرد: prendi و metti. وتتّصل الضمائر بآخر الفعل: mettila = metti + la (ضَعْه)."
+    },
+    "0:2:1": {
+      "en": "Negative imperative for tu uses non + infinitive: \"non ti preoccupare\" (don't worry), \"non avere fretta\".",
+      "ar": "النهي للمخاطَب المفرد يكون بـ non مع المصدر: «non ti preoccupare» (لا تقلق) و«non avere fretta» (لا تستعجل)."
+    }
+  }
+}

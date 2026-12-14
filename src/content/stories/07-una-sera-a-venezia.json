@@ -1,0 +1,67 @@
+{
+  "id": "una-sera-a-venezia",
+  "title": "Una sera a Venezia",
+  "author": "Leggo",
+  "level": "B1",
+  "cover": { "hue": 190, "emblem": 6 },
+  "blurb": {
+    "en": "Youssef has one evening in Venice and no map. He decides to get lost on purpose.",
+    "ar": "لدى يوسف مساءٌ واحدٌ في البندقيّة ولا خريطة معه. فيقرّر أن يضيع عن قصد."
+  },
+  "chapters": [
+    {
+      "title": "Senza mappa",
+      "paragraphs": [
+        [
+          ["Youssef aveva soltanto una sera a Venezia prima del volo per Tunisi.", "Youssef had only one evening in Venice before his flight to Tunis.", "لم يكن لدى يوسف سوى مساءٍ واحدٍ في البندقيّة قبل رحلته إلى تونس."],
+          ["Il telefono era scarico e la mappa era rimasta in albergo.", "His phone was dead and the map had been left at the hotel.", "كان هاتفه فارغَ البطّاريّة، وبقيت الخريطة في الفندق."],
+          ["«Pazienza», pensò. «Stasera mi perdo di proposito.»", "\"Never mind,\" he thought. \"Tonight I'll get lost on purpose.\"", "فكّر: «لا بأس. الليلةَ سأضيع عن قصد.»"]
+        ],
+        [
+          ["Camminò lungo calli strettissime, dove due persone passavano a fatica.", "He walked along very narrow alleys, where two people could barely pass.", "مشى في أزقّةٍ ضيّقةٍ جدًّا، لا يكاد يمرّ فيها شخصان."],
+          ["Attraversò ponti di pietra e piccole piazze silenziose.", "He crossed stone bridges and small silent squares.", "عبر جسورًا من الحجر وساحاتٍ صغيرةً صامتة."],
+          ["Ogni tanto una finestra si accendeva e si sentiva una radio.", "Every so often a window lit up and you could hear a radio.", "بين حينٍ وآخر كانت نافذةٌ تُضاء ويُسمَع صوتُ مذياع."]
+        ]
+      ]
+    },
+    {
+      "title": "Il gondoliere",
+      "paragraphs": [
+        [
+          ["A un certo punto si trovò davanti a un canale senza ponte.", "At a certain point he found himself in front of a canal with no bridge.", "في لحظةٍ ما وجد نفسه أمام قناةٍ بلا جسر."],
+          ["Un uomo stava sistemando una gondola.", "A man was tidying up a gondola.", "كان رجلٌ يرتّب جندولًا."],
+          ["«Scusi, come si arriva a Rialto?» chiese Youssef.", "\"Excuse me, how do you get to Rialto?\" asked Youssef.", "سأل يوسف: «عفوًا، كيف أصل إلى ريالتو؟»"]
+        ],
+        [
+          ["L'uomo lo guardò e sorrise.", "The man looked at him and smiled.", "نظر إليه الرجل وابتسم."],
+          ["«Dipende. Vuole arrivare presto o vuole vedere Venezia?»", "\"It depends. Do you want to arrive quickly or do you want to see Venice?\"", "«هذا يتوقّف. هل تريد أن تصل بسرعة أم تريد أن ترى البندقيّة؟»"],
+          ["«Vorrei vedere Venezia», rispose Youssef.", "\"I'd like to see Venice,\" answered Youssef.", "أجاب يوسف: «أودّ أن أرى البندقيّة.»"],
+          ["«Allora è meglio che lei non abbia fretta.»", "\"Then it's better that you aren't in a hurry.\"", "«إذن من الأفضل ألّا تكون مستعجلًا.»"]
+        ],
+        [
+          ["Il gondoliere gli spiegò una strada lunga e tortuosa.", "The gondolier explained a long and winding route to him.", "شرح له صاحب الجندول طريقًا طويلًا ومتعرّجًا."],
+          ["Youssef la seguì fino a mezzanotte, senza mai guardare l'orologio.", "Youssef followed it until midnight, without ever looking at his watch.", "تبعه يوسف حتّى منتصف الليل، من غير أن ينظر إلى ساعته مرّةً واحدة."],
+          ["Quando finalmente vide il ponte di Rialto, pensò che fosse la sera più bella della sua vita.", "When he finally saw the Rialto bridge, he thought it was the most beautiful evening of his life.", "وحين رأى جسرَ ريالتو أخيرًا، ظنّ أنّها أجملُ أمسيةٍ في حياته."]
+        ]
+      ]
+    }
+  ],
+  "notes": {
+    "0:1:0": {
+      "en": "The suffix -issimo/-issima means 'very': strette → strettissime (very narrow).",
+      "ar": "اللاحقة ‎-issimo/-issima تعني «جدًّا»: strette ← strettissime أي ضيّقة جدًّا."
+    },
+    "0:1:2": {
+      "en": "\"si sentiva\" is an impersonal si: one could hear, you could hear.",
+      "ar": "‏«si sentiva» صيغةُ si غيرِ الشخصيّة: كان يُسمَع."
+    },
+    "1:0:1": {
+      "en": "stare + gerundio (stava sistemando) describes an action in progress: he was tidying up.",
+      "ar": "‏stare مع صيغة الحال (gerundio) مثل «stava sistemando» تصف فعلًا جاريًا: كان يرتّب."
+    },
+    "1:1:3": {
+      "en": "\"è meglio che\" + congiuntivo: è meglio che lei non abbia fretta. Lei is the polite 'you'.",
+      "ar": "‏«è meglio che» تتطلّب صيغة الالتزام: è meglio che lei non abbia fretta. و lei هنا ضمير المخاطَب للاحترام."
+    }
+  }
+}

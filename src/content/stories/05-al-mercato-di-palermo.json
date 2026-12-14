@@ -1,0 +1,69 @@
+{
+  "id": "al-mercato-di-palermo",
+  "title": "Al mercato di Palermo",
+  "author": "Leggo",
+  "level": "A2",
+  "cover": { "hue": 36, "emblem": 4 },
+  "blurb": {
+    "en": "Amira visits the Ballarò market and discovers that many Sicilian words sound familiar.",
+    "ar": "تزور أميرة سوقَ بالّارو، فتكتشف أنّ كلماتٍ صقلّيّةً كثيرةً تبدو مألوفةً لها."
+  },
+  "chapters": [
+    {
+      "title": "Ballarò",
+      "paragraphs": [
+        [
+          ["Amira è arrivata a Palermo ieri sera.", "Amira arrived in Palermo last night.", "وصلت أميرة إلى باليرمو مساءَ أمس."],
+          ["Stamattina è andata al mercato di Ballarò con la sua amica Chiara.", "This morning she went to the Ballarò market with her friend Chiara.", "ذهبت هذا الصباح إلى سوق بالّارو مع صديقتها كيارا."],
+          ["Il mercato è pieno di voci, colori e profumi.", "The market is full of voices, colours and smells.", "السوق مليءٌ بالأصوات والألوان والروائح."]
+        ],
+        [
+          ["Un venditore grida: «Arance! Carciofi! Zucchine fresche!»", "A seller shouts: \"Oranges! Artichokes! Fresh courgettes!\"", "يصيح بائع: «برتقال! خرشوف! كوسا طازجة!»"],
+          ["Amira si ferma davanti ai carciofi.", "Amira stops in front of the artichokes.", "تتوقّف أميرة أمام الخرشوف."],
+          ["«Carciofo», ripete piano. «In arabo diciamo kharshuf.»", "\"Carciofo,\" she repeats quietly. \"In Arabic we say kharshuf.\"", "تكرّر بهدوء: «كارتشوفو.» «نقول بالعربيّة خرشوف.»"]
+        ],
+        [
+          ["Chiara sorride: «Non è un caso.", "Chiara smiles: \"It's not a coincidence.", "تبتسم كيارا: «ليست صدفة."],
+          ["Gli arabi hanno vissuto in Sicilia per più di due secoli.", "The Arabs lived in Sicily for more than two centuries.", "عاش العربُ في صقلّية أكثر من قرنين."],
+          ["Hanno portato le arance, lo zucchero e lo zafferano.", "They brought oranges, sugar and saffron.", "أحضروا البرتقالَ والسكّرَ والزعفران."],
+          ["E con le cose sono arrivate anche le parole.»", "And with the things came the words too.\"", "ومع الأشياء جاءت الكلماتُ أيضًا.»"]
+        ]
+      ]
+    },
+    {
+      "title": "Il prezzo giusto",
+      "paragraphs": [
+        [
+          ["Amira vuole comprare dello zafferano per sua madre.", "Amira wants to buy some saffron for her mother.", "تريد أميرة أن تشتري بعض الزعفران لأمّها."],
+          ["«Quanto costa?» chiede al venditore.", "\"How much is it?\" she asks the seller.", "تسأل البائع: «كم ثمنه؟»"],
+          ["«Dieci euro al grammo, signorina.»", "\"Ten euros a gram, miss.\"", "«عشرة يوروهات للغرام، يا آنسة.»"]
+        ],
+        [
+          ["Chiara alza le sopracciglia.", "Chiara raises her eyebrows.", "ترفع كيارا حاجبيها."],
+          ["«Dieci? Ieri al negozio costava sette.»", "\"Ten? Yesterday at the shop it cost seven.\"", "«عشرة؟ كان سعره أمسِ في المتجر سبعة.»"],
+          ["Il venditore ride e allarga le braccia.", "The seller laughs and spreads his arms.", "يضحك البائع ويفتح ذراعيه."],
+          ["«Va bene, otto. Ma solo perché la signorina parla la lingua dei miei nonni.»", "\"All right, eight. But only because the young lady speaks the language of my grandparents.\"", "«حسنًا، ثمانية. لكن فقط لأنّ الآنسة تتكلّم لغة أجدادي.»"]
+        ],
+        [
+          ["Amira paga e mette lo zafferano nella borsa.", "Amira pays and puts the saffron in her bag.", "تدفع أميرة وتضع الزعفران في حقيبتها."],
+          ["Per tutta la mattina continua a cercare parole familiari.", "All morning she keeps looking for familiar words.", "طوال الصباح تستمرّ في البحث عن كلماتٍ مألوفة."],
+          ["Ne trova molte, e ogni parola è come un piccolo ponte.", "She finds many, and every word is like a little bridge.", "تجد كثيرًا منها، وكلُّ كلمةٍ كأنّها جسرٌ صغير."]
+        ]
+      ]
+    }
+  ],
+  "notes": {
+    "0:1:2": {
+      "en": "Ponte: carciofo comes from Arabic kharshūf (خرشوف). Arancia comes from Arabic nāranj (نارنج), itself from Persian.",
+      "ar": "جسر: كلمة carciofo مأخوذةٌ من العربيّة «خرشوف». وكلمة arancia من العربيّة «نارنج»، وهي في الأصل فارسيّة."
+    },
+    "0:2:2": {
+      "en": "Ponte: zucchero comes from Arabic sukkar (سكّر), zafferano from za'farān (زعفران).",
+      "ar": "جسر: zucchero من العربيّة «سُكَّر»، و zafferano من «زَعْفَران»."
+    },
+    "1:2:2": {
+      "en": "\"ne\" replaces a quantity of something already mentioned: \"ne trova molte\" = she finds many (of them).",
+      "ar": "‏«ne» تحلّ محلّ كمّيّةٍ من شيءٍ سبق ذكره: «ne trova molte» أي تجد كثيرًا منها."
+    }
+  }
+}

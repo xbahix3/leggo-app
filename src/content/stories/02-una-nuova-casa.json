@@ -1,0 +1,58 @@
+{
+  "id": "una-nuova-casa",
+  "title": "Una nuova casa",
+  "author": "Leggo",
+  "level": "A1",
+  "cover": { "hue": 140, "emblem": 1 },
+  "blurb": {
+    "en": "Sara moves to Bologna for a new job. Her flat is small, but it has a surprise.",
+    "ar": "تنتقل سارة إلى بولونيا من أجل عملٍ جديد. شقّتها صغيرة، لكنَّ فيها مفاجأة."
+  },
+  "chapters": [
+    {
+      "title": "Le chiavi",
+      "paragraphs": [
+        [
+          ["Sara ha ventotto anni.", "Sara is twenty-eight years old.", "عمرُ سارة ثمانيةٌ وعشرون عامًا."],
+          ["Oggi arriva a Bologna con due valigie.", "Today she arrives in Bologna with two suitcases.", "تصل اليوم إلى بولونيا ومعها حقيبتان."],
+          ["Ha un nuovo lavoro in una biblioteca.", "She has a new job in a library.", "لديها عملٌ جديدٌ في مكتبة."]
+        ],
+        [
+          ["La signora Bianchi apre la porta.", "Mrs Bianchi opens the door.", "تفتح السيّدة بيانكي الباب."],
+          ["«Ecco le chiavi. La casa è al terzo piano.»", "\"Here are the keys. The flat is on the third floor.\"", "«تفضّلي المفاتيح. البيت في الطابق الثالث.»"],
+          ["«C'è l'ascensore?» chiede Sara.", "\"Is there a lift?\" Sara asks.", "تسأل سارة: «هل يوجد مِصعَد؟»"],
+          ["«No, mi dispiace. Ci sono le scale.»", "\"No, I'm sorry. There are the stairs.\"", "«لا، آسفة. هناك الدَّرَج.»"]
+        ],
+        [
+          ["La casa ha una camera, una cucina e un bagno.", "The flat has a bedroom, a kitchen and a bathroom.", "في البيت غرفةُ نومٍ ومطبخٌ وحمّام."],
+          ["Le pareti sono bianche e il pavimento è di legno.", "The walls are white and the floor is made of wood.", "الجدران بيضاء والأرضيّة من الخشب."],
+          ["Sara apre la finestra della cucina.", "Sara opens the kitchen window.", "تفتح سارة نافذة المطبخ."]
+        ],
+        [
+          ["Davanti alla finestra c'è una terrazza.", "In front of the window there is a terrace.", "أمام النافذة شُرفة."],
+          ["Sulla terrazza ci sono tante piante e un gatto grigio.", "On the terrace there are lots of plants and a grey cat.", "على الشرفة نباتاتٌ كثيرةٌ وقطٌّ رماديّ."],
+          ["«E lui chi è?» chiede Sara.", "\"And who is he?\" asks Sara.", "تسأل سارة: «ومن هذا؟»"],
+          ["La signora sorride: «È Pepe. Abita qui da molti anni.»", "The lady smiles: \"That's Pepe. He has lived here for many years.\"", "تبتسم السيّدة: «إنّه بيبي. يسكن هنا منذ سنواتٍ كثيرة.»"]
+        ],
+        [
+          ["Sara guarda il gatto, e il gatto guarda Sara.", "Sara looks at the cat, and the cat looks at Sara.", "تنظر سارة إلى القطّ، وينظر القطّ إلى سارة."],
+          ["«Va bene, Pepe. Adesso abitiamo insieme.»", "\"All right, Pepe. Now we live together.\"", "«حسنًا يا بيبي. نحن نسكن معًا الآن.»"]
+        ]
+      ]
+    }
+  ],
+  "notes": {
+    "0:0:0": {
+      "en": "Age uses avere (to have): \"ho vent'anni\" = I am twenty. Never use essere for age.",
+      "ar": "يُعبَّر عن العمر بالفعل avere (يملك): «ho vent'anni» أي عمري عشرون عامًا. لا يُستعمل الفعل essere للعمر."
+    },
+    "0:1:2": {
+      "en": "\"c'è\" (there is) and \"ci sono\" (there are) come from ci + essere.",
+      "ar": "‏«c'è» (يوجد، للمفرد) و«ci sono» (يوجد، للجمع) مركّبتان من ci والفعل essere."
+    },
+    "0:3:3": {
+      "en": "\"da\" + time with the present tense means an action that started in the past and continues: \"abita qui da molti anni\" = he has lived here for many years.",
+      "ar": "‏«da» مع مدّة زمنيّة وفعلٍ مضارع تدلّ على فعلٍ بدأ في الماضي ولا يزال مستمرًّا: «abita qui da molti anni» أي يسكن هنا منذ سنواتٍ كثيرة."
+    }
+  }
+}

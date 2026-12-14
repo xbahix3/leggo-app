@@ -1,0 +1,63 @@
+{
+  "id": "il-violino-di-cremona",
+  "title": "Il violino di Cremona",
+  "author": "Leggo",
+  "level": "B1",
+  "cover": { "hue": 28, "emblem": 7 },
+  "blurb": {
+    "en": "In a workshop in Cremona, an old luthier takes on an apprentice who cannot play a single note.",
+    "ar": "في ورشةٍ بكريمونا، يقبل صانعُ آلاتٍ عجوزٌ متدرّبًا لا يستطيع أن يعزف نغمةً واحدة."
+  },
+  "chapters": [
+    {
+      "title": "La bottega",
+      "paragraphs": [
+        [
+          ["Nella bottega del maestro Ferri il tempo sembrava scorrere più lentamente.", "In maestro Ferri's workshop time seemed to flow more slowly.", "في ورشة المعلّم فيرّي بدا الوقتُ يمضي ببطءٍ أكبر."],
+          ["Sui muri erano appesi violini senza corde, come uccelli che aspettano la primavera.", "On the walls hung violins without strings, like birds waiting for spring.", "على الجدران عُلِّقت كمنجاتٌ بلا أوتار، كأنّها طيورٌ تنتظر الربيع."],
+          ["Il maestro aveva settantatré anni e lavorava ancora dieci ore al giorno.", "The maestro was seventy-three and still worked ten hours a day.", "كان المعلّم في الثالثة والسبعين، ولا يزال يعمل عشر ساعاتٍ في اليوم."]
+        ],
+        [
+          ["Un lunedì di ottobre bussò alla porta un ragazzo di diciannove anni.", "One Monday in October a nineteen-year-old boy knocked at the door.", "في يوم إثنينٍ من تشرين الأوّل طرق البابَ شابٌّ في التاسعة عشرة."],
+          ["Si chiamava Nicolò e voleva imparare il mestiere.", "His name was Nicolò and he wanted to learn the trade.", "كان اسمه نيكولو، وكان يريد أن يتعلّم الصَّنعة."],
+          ["«Sai suonare?» gli chiese il maestro.", "\"Can you play?\" the maestro asked him.", "سأله المعلّم: «هل تعرف العزف؟»"],
+          ["«No», ammise Nicolò. «Ma so ascoltare.»", "\"No,\" Nicolò admitted. \"But I know how to listen.\"", "اعترف نيكولو: «لا. لكنّني أعرف كيف أُصغي.»"]
+        ]
+      ]
+    },
+    {
+      "title": "Il primo violino",
+      "paragraphs": [
+        [
+          ["Per due anni Nicolò non toccò un solo violino.", "For two years Nicolò did not touch a single violin.", "طوال سنتين لم يلمس نيكولو كمنجةً واحدة."],
+          ["Tagliava il legno, preparava la colla e puliva gli attrezzi.", "He cut the wood, prepared the glue and cleaned the tools.", "كان يقطع الخشب، ويُعِدّ الغراء، وينظّف الأدوات."],
+          ["Il maestro gli faceva bussare su ogni tavola di abete e gli chiedeva che cosa sentisse.", "The maestro made him tap on every plank of spruce and asked him what he heard.", "كان المعلّم يجعله يطرق على كلّ لوحٍ من خشب التنّوب، ويسأله عمّا يسمع."]
+        ],
+        [
+          ["Il terzo inverno, finalmente, Nicolò costruì il suo primo violino.", "In the third winter, finally, Nicolò built his first violin.", "في الشتاء الثالث بنى نيكولو أخيرًا كمنجته الأولى."],
+          ["Il maestro lo prese in mano, lo girò, lo guardò controluce.", "The maestro took it in his hands, turned it, looked at it against the light.", "أخذها المعلّم بيده، وقلّبها، ونظر إليها في الضوء."],
+          ["Poi chiamò una violinista che abitava nella stessa strada.", "Then he called a violinist who lived in the same street.", "ثمّ نادى عازفةَ كمنجةٍ كانت تسكن في الشارع نفسه."]
+        ],
+        [
+          ["Quando la donna cominciò a suonare, Nicolò chiuse gli occhi.", "When the woman began to play, Nicolò closed his eyes.", "حين بدأت المرأة تعزف، أغمض نيكولو عينيه."],
+          ["Non sapeva suonare nemmeno una nota, ma riconobbe ogni suono.", "He couldn't play even a single note, but he recognised every sound.", "لم يكن يعرف أن يعزف نغمةً واحدة، لكنّه عرف كلَّ صوت."],
+          ["«Hai visto?» disse il maestro. «Avevi ragione tu: sapevi ascoltare.»", "\"You see?\" said the maestro. \"You were right: you knew how to listen.\"", "قال المعلّم: «أرأيت؟ كنتَ على حقّ: كنتَ تعرف كيف تُصغي.»"]
+        ]
+      ]
+    }
+  ],
+  "notes": {
+    "0:1:2": {
+      "en": "sapere + infinitive = to know how to (a learned skill): sai suonare? = can you play?",
+      "ar": "‏sapere مع المصدر تعني «يعرف كيف» (مهارة مكتسبة): sai suonare? أي هل تعرف العزف؟"
+    },
+    "1:0:2": {
+      "en": "fare + infinitive is causative: \"gli faceva bussare\" = he made him tap.",
+      "ar": "‏fare مع المصدر تفيد التسبيب: «gli faceva bussare» أي كان يجعله يطرق."
+    },
+    "1:1:1": {
+      "en": "\"controluce\" means against the light, held up so that light shines through.",
+      "ar": "‏«controluce» تعني في مواجهة الضوء، أي مرفوعًا بحيث ينفذ الضوء من خلاله."
+    }
+  }
+}
