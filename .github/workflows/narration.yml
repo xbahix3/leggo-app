@@ -1,0 +1,49 @@
+name: Starter narration
+
+# Renders the starter stories with Piper and the Italian voice Paola (CC0 1.0), one file per chapter
+# with a sentence timing map, and pushes them to the leggo/narration branch for review before they
+# are added to the app. Piper's phonemizer (eSpeak NG, GPL) runs here only; it is not shipped.
+on:
+  workflow_dispatch:
+  push:
+    branches: [leggo/rebuild]
+    paths: [scripts/render-narration.mjs, .github/workflows/narration.yml, src/content/stories/**]
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Get Piper, the voice and ffmpeg
+        run: |
+          set -e
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          mkdir -p /tmp/piper && cd /tmp/piper
+          curl -fsSL https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz | tar -xz
+          V=https://huggingface.co/rhasspy/piper-voices/resolve/main/it/it_IT/paola/medium
+          curl -fsSL -o it_IT-paola-medium.onnx "$V/it_IT-paola-medium.onnx"
+          curl -fsSL -o it_IT-paola-medium.onnx.json "$V/it_IT-paola-medium.onnx.json"
+          curl -fsSL -o MODEL_CARD "$V/MODEL_CARD" || true
+          cat MODEL_CARD || true
+          ls -la /tmp/piper /tmp/piper/piper
+      - name: Render
+        run: node scripts/render-narration.mjs /tmp/piper/piper/piper /tmp/piper/it_IT-paola-medium.onnx /tmp/out 1.05
+      - name: Push to the leggo/narration branch
+        run: |
+          set -e
+          cp /tmp/piper/MODEL_CARD /tmp/out/VOICE_MODEL_CARD.txt || true
+          du -sh /tmp/out && find /tmp/out -type f | sort
+          cd /tmp/out
+          git init -q -b leggo/narration
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Starter narration for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" leggo/narration
