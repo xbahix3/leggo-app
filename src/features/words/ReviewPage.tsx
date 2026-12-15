@@ -106,7 +106,12 @@ export function ReviewPage() {
                 <>
                   <p className="context" lang="it">{(current.sentence && cloze(current.sentence.text, current.item.lemmaId)) ?? '_____'}</p>
                   <p className="caption" lang={lang}>{lemma?.[lang]}</p>
-                  {shown ? <p className="front" lang="it">{current.item.text}</p> : null}
+                  {shown ? (
+                    <>
+                      <p className="front" lang="it">{surface(current.sentence?.text, current.item.lemmaId) ?? current.item.text}</p>
+                      {surface(current.sentence?.text, current.item.lemmaId) !== current.item.text ? <p className="caption" lang="it">{current.item.text}</p> : null}
+                    </>
+                  ) : null}
                 </>
               ) : (
                 <>
@@ -165,4 +170,11 @@ function cloze(text: string, lemmaId: string | undefined): string | null {
   const r = findWord(text, lemmaId);
   if (!r) return null;
   return `${text.slice(0, r[0])}_____${text.slice(r[1])}`;
+}
+
+/** The word as it stands in the sentence (abita for abitare). */
+function surface(text: string | undefined, lemmaId: string | undefined): string | undefined {
+  if (!text) return undefined;
+  const r = findWord(text, lemmaId);
+  return r ? text.slice(r[0], r[1]) : undefined;
 }

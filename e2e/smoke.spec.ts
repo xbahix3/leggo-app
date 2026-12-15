@@ -199,7 +199,7 @@ test('words export as a file Anki can import', async ({ page }) => {
   await page.getByRole('dialog').getByRole('button', { name: /Save$/ }).first().click();
   await page.keyboard.press('Escape');
   await page.goto('./#/words');
-  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export for Anki' }).click()]);
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Anki file' }).click()]);
   const csv = readFileSync((await download.path())!, 'utf8');
   expect(csv.split('\n').slice(0, 2)).toEqual(['#separator:Comma', '#html:true']);
   expect(csv).toContain('<b>');
