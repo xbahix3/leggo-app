@@ -13,7 +13,8 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 | M4 Voices on the phone | Done in code: Paola runs on the phone (ONNX Runtime Web), chapters of your own books are prepared for locked listening, Voice Studio; checked in WebKit and Chromium in CI; the real-iPhone check is pending |
 | M5 Words and memory | Done in code: zero-tap deck, review weighted to your next chapters, chapter familiarity, dictation, shadowing, Anki export; checked in WebKit and Chromium in CI, including a review session offline |
 | M6 Your own books | Done in code: import from EPUB, PDF, text files, pasted text and photos of pages, with a preview before adding; collections, archive, search, delete and a storage page; checked in WebKit and Chromium in CI |
-| M7 to M9 | Not started |
+| M7 Today, progress and the differentiators | Done in code: adaptive Today, a progress page, a difficulty strip per chapter, Rileggi, Nebbia, Ponte, Frasario and Ascolta-leggi-riascolta; checked in WebKit and Chromium in CI |
+| M8 to M9 | Not started |
 
 ## Current state (M1)
 
@@ -90,6 +91,19 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 - Settings › Space used by each book: text, audio, original file and cover per book, with Remove audio and Remove original.
 - Golden files for the three readers (`src/core/import/fixtures/*.golden.json`), from fixtures written for Leggo.
 
+## M7 additions
+
+- Today: continues with whichever you did last, reading or listening; the review count; how familiar the next chapter is; up to 8 words that would most raise it, with one button to save them; Rileggi; words you keep looking up; new imports, or a story for your level on the first day. No streaks or reminders of what you didn't do. Opens in under 300 ms in CI.
+- Reading time counts only while the page is visible and you touched it in the last minute; listening time only while audio plays. Gaps over two minutes start a new session.
+- Progress (Words › Progress): minutes per week for 8 weeks, words known and learning, words that became known per week, the share of review answers you remembered (30 days), chapters and books finished, and words you used to look up and now know. Nothing is shown until there's data behind it.
+- Difficulty strip on the book page: each chapter's familiarity in five steps, told apart by pattern as well as shade, with the figure as text for screen readers.
+- Rileggi: when you finish a chapter, Leggo keeps how familiar it was. Three or more days later, if it has become at least 5 points easier, Today suggests reading it again ("First read: 71%. Now: 86%").
+- Nebbia: while Leggo reads aloud, the words you know blur and the rest stay sharp; tap a sentence to clear it (counted, for later use). Settings and the reader's text sheet.
+- Ponte: 49 Italian words from Arabic and 41 false friends for English speakers (`src/content/ponte/ponte.txt`), plus look-alikes found from the spelling (nazione/nation). Each note says where it comes from; 6 uncertain origins say "possibly". An optional reader layer underlines them, a different line shape for each kind. Words › Ponte lists them.
+- Frasario: 115 set phrases with English and fusha (`src/content/frasario/frasario.txt`), found in the chapters you have reached, with the sentence you met each in; Save makes a listening card.
+- Ascolta-leggi-riascolta (book page): listen without the text, read with lookups, listen again; Leggo compares your "What?" taps in the two listens.
+- Settings › When Leggo opens: Today, the last book, or the last listening.
+
 ## Outstanding work
 
 - M1: the two public-domain classics (Pinocchio and one late-19th-century collection). The editions must be fetched and checked; this build environment cannot download them.
@@ -108,6 +122,8 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 
 - M6: scanned PDFs (pages as pictures) are refused rather than read with text recognition; photograph the pages instead.
 - M6: the 300-page and photo-import checks run in CI browsers; importing a large EPUB and photos from the camera need your iPhone.
+- M7: the Ponte and Frasario lists were written by Claude from the usual etymologies and need a check by a person; the Arabic notes need a fusha reader.
+- M7: first-read snapshots for Rileggi are not in backups yet.
 
 ## Known issues
 
@@ -143,5 +159,5 @@ CI runs on GitHub Actions in this private repository, which uses the free monthl
 
 ## Next steps
 
-1. M7: Today, progress and the differentiators (ROADMAP.md).
+1. M8: offline explanations, deepened (ROADMAP.md).
 2. M0, M3 and M4 checks on your iPhone, once you want the test page hosted.
