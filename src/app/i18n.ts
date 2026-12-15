@@ -187,7 +187,7 @@ const STRINGS = {
   noMic: { en: 'Recording isn’t available in this browser.', ar: 'التسجيل غير متاح في هذا المتصفّح.' },
   micStays: { en: 'Your recording stays on this phone and is gone when you leave this page.', ar: 'يبقى تسجيلك على هذا الهاتف، ويُحذف حين تغادر هذه الصفحة.' },
   practiseEmpty: { en: 'Save a sentence while reading or listening, and you can practise it here.', ar: 'احفظ جملةً أثناء القراءة أو الاستماع لتتمرّن عليها هنا.' },
-  exportAnki: { en: 'Export for Anki', ar: 'تصدير إلى ⁦Anki⁩' },
+  exportAnki: { en: 'Anki file', ar: 'ملفّ ⁦Anki⁩' },
   exportedAnki: { en: 'Saved a file Anki can import', ar: 'حُفِظ ملفٌّ يستطيع ⁦Anki⁩ استيراده' },
   familiarBefore: { en: 'The next chapter is', ar: 'الفصل التالي مألوفٌ لك بنسبة' },
   familiarAfter: { en: 'familiar', ar: '' },
