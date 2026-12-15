@@ -4,7 +4,7 @@ Read, listen and learn Italian on your iPhone, offline. Explanations in English 
 Local-first: no account, no server, no tracking. Everything you read, save and review stays on your device.
 
 This branch (`leggo/rebuild`) is the ground-up rebuild described in [docs/blueprint](docs/blueprint/ULTRAPLAN.md).
-Progress, decisions and known issues are in [PROGRESS.md](PROGRESS.md).
+Progress, decisions and known issues are in [PROGRESS.md](PROGRESS.md). To put it on a phone, see [docs/INSTALL.md](docs/INSTALL.md); the hand checks on a real iPhone are in [docs/IPHONE_CHECKLIST.md](docs/IPHONE_CHECKLIST.md).
 
 ## Run it
 
