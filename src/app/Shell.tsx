@@ -48,7 +48,7 @@ export function MiniPlayer() {
         <div className="t">{book.title}</div>
         <div className="s" lang="it">{line}</div>
       </button>
-      <button className="icon-btn" onClick={toggle} aria-label={playing ? 'Pause' : t('listen')}>
+      <button className="icon-btn" onClick={toggle} aria-label={playing ? t('pause') : t('listen')}>
         <Icon name={playing ? 'pause' : 'play'} filled />
       </button>
     </div>

@@ -47,6 +47,8 @@
   gap: 10px;
 }
 .alr-steps {
+  list-style: none;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;

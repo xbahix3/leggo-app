@@ -112,3 +112,8 @@ p {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Italian text inside the Arabic layout keeps its own direction, so a full stop stays at its end. */
+[lang='it'] {
+  unicode-bidi: plaintext;
+}
