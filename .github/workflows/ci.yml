@@ -63,6 +63,10 @@ jobs:
         if: always()
         timeout-minutes: 10
         run: npx playwright test e2e/easier.spec.ts --project=webkit-320 --project=webkit-390 --project=chromium-390
+      - name: Accessibility check of every screen (WebKit and Chromium at 390 px)
+        if: always()
+        timeout-minutes: 15
+        run: npx playwright test e2e/a11y.spec.ts --project=webkit-390 --project=chromium-390
       # Each milestone's screenshots cover the screens it touched; earlier ones stay in their own folders.
       - name: Preview screenshots
         if: always() && github.event_name != 'pull_request'
