@@ -3,7 +3,11 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../core/store/db';
 import { lastPosition } from '../../core/memory/position';
 import { weekStats } from '../../core/memory/stats';
-import { dueCount } from '../../core/memory/cards';
+import { useEffect } from 'react';
+import { sessionCount } from '../../core/memory/queue';
+import { refreshDeck } from '../../core/memory/deck';
+import { chapterCoverage } from '../../core/memory/coverage';
+import { getDictionary } from '../../core/lang/load';
 import { Cover } from '../../ui/Cover';
 import { Icon } from '../../ui/Icon';
 import { useT } from '../../app/i18n';
@@ -34,7 +38,17 @@ export function TodayPage() {
     return fresh[0] ?? null;
   }, [level]);
   const stats = useLiveQuery(() => weekStats(), []);
-  const due = useLiveQuery(() => dueCount(new Date(), 500), []);
+  useEffect(() => {
+    void refreshDeck(getDictionary());
+  }, []);
+  const due = useLiveQuery(() => sessionCount(new Date()), []);
+  const next = useLiveQuery(async () => {
+    const p = await lastPosition();
+    if (!p) return null;
+    const chapter = Number(p.sentenceId.split(':')[1] ?? 0);
+    const target = (await db.chapters.get([p.bookId, chapter + 1])) ? chapter + 1 : chapter;
+    return chapterCoverage(p.bookId, target, getDictionary(), level);
+  }, [level]);
 
   const hour = new Date().getHours();
   const greeting = hour >= 17 || hour < 4 ? t('buonasera') : t('goodMorning');
@@ -56,6 +70,13 @@ export function TodayPage() {
             <div>
               <h2 style={{ fontFamily: 'var(--font-read)', fontSize: 20 }} lang="it">{resume.book.title}</h2>
               <p className="line" lang="it">{resume.line}</p>
+              {next && next.words ? (
+                <p className="caption familiar">
+                  {t('familiarBefore')} {Math.round(next.ratio * 100)}% {t('familiarAfter')}
+                  {' · '}
+                  {newWords(next.newLemmas, lang)}
+                </p>
+              ) : null}
               <div className="progress" aria-label={`${Math.round(resume.progress * 100)}%`}>
                 <span style={{ width: `${Math.max(3, resume.progress * 100)}%` }} />
               </div>
@@ -114,4 +135,13 @@ export function TodayPage() {
       </section>
     </main>
   );
+}
+
+/** "23 new words", with Arabic number agreement. */
+function newWords(n: number, lang: 'en' | 'ar'): string {
+  if (lang === 'en') return `${n} new word${n === 1 ? '' : 's'}`;
+  if (n === 1) return 'كلمة جديدة واحدة';
+  if (n === 2) return 'كلمتان جديدتان';
+  if (n >= 3 && n <= 10) return `${n} كلمات جديدة`;
+  return `${n} كلمة جديدة`;
 }

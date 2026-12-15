@@ -6,9 +6,13 @@ export async function saveWord(lemmaId: string, text: string, sentenceId: string
   const existing = await db.items.where('lemmaId').equals(lemmaId).filter((i) => !i.deletedAt).first();
   if (existing) return existing;
   const item: Item = { id: uid(), type: 'word', lemmaId, text, sentenceId, origin, createdAt: nowIso() };
-  await db.transaction('rw', db.items, db.cards, async () => {
+  await db.transaction('rw', db.items, db.cards, db.knowledge, async () => {
     await db.items.add(item);
     await createCardsForItem(item);
+    const k = await db.knowledge.get(lemmaId);
+    const at = nowIso();
+    if (!k) await db.knowledge.put({ lemmaId, status: 'learning', lookups: 0, firstSeenAt: at, lastSeenAt: at });
+    else if (k.status === 'new') await db.knowledge.put({ ...k, status: 'learning', lastSeenAt: at });
   });
   return item;
 }

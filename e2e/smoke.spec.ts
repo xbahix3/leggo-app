@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { onboard, tapWord } from './helpers';
+import { readFileSync } from 'node:fs';
+import { onboard, putRows, tapWord } from './helpers';
 
 test('first use reaches a tapped word, with a meaning in English and Arabic', async ({ page }) => {
   const started = Date.now();
@@ -137,4 +138,70 @@ test('Voice Studio lists the voices, offers Paola with her size, and keeps taugh
   expect(serious.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   await page.getByRole('button', { name: 'Remove: Cremona' }).click();
   await expect(page.getByText('No words yet.')).toBeVisible();
+});
+
+test('words looked up twice and slowed-down sentences join review by themselves, and a deletion sticks', async ({ page }) => {
+  await onboard(page);
+  const t = (min: number) => new Date(Date.now() - (60 - min) * 60_000).toISOString();
+  await putRows(page, 'encounters', [
+    { sentenceId: 'starter-caffe-di-marco:0:0:0', bookId: 'starter-caffe-di-marco', lemmaId: 'caffè', kind: 'lookup', mode: 'read', at: t(0) },
+    { sentenceId: 'starter-caffe-di-marco:0:0:0', bookId: 'starter-caffe-di-marco', lemmaId: 'caffè', kind: 'lookup', mode: 'read', at: t(5) },
+    { sentenceId: 'starter-caffe-di-marco:0:0:1', bookId: 'starter-caffe-di-marco', kind: 'slowReplay', mode: 'listen', at: t(6) }
+  ]);
+  await page.goto('./#/words');
+  const fresh = page.locator('.deck-row');
+  await expect(fresh).toHaveCount(2);
+  await expect(page.locator('.review-banner b')).toHaveText('3');
+  await page.getByRole('button', { name: 'Delete caffè' }).click();
+  await expect(fresh).toHaveCount(1);
+  await page.reload();
+  await expect(page.locator('.deck-row')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Delete caffè' })).toHaveCount(0);
+});
+
+test('a review session runs offline', async ({ page, context, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Service worker offline emulation is reliable in Chromium only');
+  await onboard(page);
+  await tapWord(page, 'caffè');
+  await page.getByRole('dialog').getByRole('button', { name: /Save$/ }).first().click();
+  await page.keyboard.press('Escape');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await context.setOffline(true);
+  await page.goto('./#/review');
+  for (let i = 0; i < 2; i++) {
+    await page.getByRole('button', { name: 'Show answer' }).click();
+    await page.getByRole('button', { name: 'Good' }).click();
+  }
+  await expect(page.getByText('Done for now. See you tomorrow.')).toBeVisible();
+  await context.setOffline(false);
+});
+
+test('dictation marks the words you missed, without a score', async ({ page }) => {
+  await onboard(page);
+  await putRows(page, 'items', [
+    { id: 'e2e-s1', type: 'sentence', text: '', sentenceId: 'starter-caffe-di-marco:0:0:0', origin: 'saved', createdAt: new Date().toISOString() }
+  ]);
+  await page.goto('./#/practise');
+  await page.getByLabel('What you hear').fill('Marco');
+  await page.getByRole('button', { name: 'Check' }).click();
+  await expect(page.locator('.dictation-result .heard').first()).toBeVisible();
+  await expect(page.locator('.dictation-result .missed').first()).toBeVisible();
+  await expect(page.getByText('%')).toHaveCount(0);
+  await page.getByRole('radio', { name: 'Shadowing' }).click();
+  await expect(page.getByRole('button', { name: 'Play sentence' })).toBeVisible();
+  await expect(page.locator('.practise-text')).toHaveText(/Marco/);
+});
+
+test('words export as a file Anki can import', async ({ page }) => {
+  await onboard(page);
+  await tapWord(page, 'caffè');
+  await page.getByRole('dialog').getByRole('button', { name: /Save$/ }).first().click();
+  await page.keyboard.press('Escape');
+  await page.goto('./#/words');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export for Anki' }).click()]);
+  const csv = readFileSync((await download.path())!, 'utf8');
+  expect(csv.split('\n').slice(0, 2)).toEqual(['#separator:Comma', '#html:true']);
+  expect(csv).toContain('<b>');
+  expect(csv).toContain('caffè');
 });

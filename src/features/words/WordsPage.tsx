@@ -1,7 +1,13 @@
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../core/store/db';
-import { dueCount } from '../../core/memory/cards';
+import { sessionCount } from '../../core/memory/queue';
+import { newFromReading, refreshDeck } from '../../core/memory/deck';
+import { exportAnki } from '../../core/memory/anki';
+import { downloadBytes } from '../../core/store/backup';
+import { useToast } from '../../ui/toastStore';
+import './practise.css';
 import { deleteItem } from '../../core/memory/items';
 import { getDictionary } from '../../core/lang/load';
 import { Icon } from '../../ui/Icon';
@@ -15,11 +21,22 @@ export function WordsPage() {
   const navigate = useNavigate();
   const lang = useSettings((s) => s.uiLang);
   const hasMini = usePlayer((s) => Boolean(s.bookId));
-  const items = useLiveQuery(() => db.items.orderBy('createdAt').reverse().filter((i) => !i.deletedAt).toArray(), []);
-  const due = useLiveQuery(() => dueCount(new Date(), 500), []);
+  const toast = useToast((s) => s.show);
   const dict = getDictionary();
-  const words = (items ?? []).filter((i) => i.type === 'word');
-  const sentences = (items ?? []).filter((i) => i.type !== 'word');
+  useEffect(() => {
+    void refreshDeck(dict);
+  }, [dict]);
+  const items = useLiveQuery(() => db.items.orderBy('createdAt').reverse().filter((i) => !i.deletedAt).toArray(), []);
+  const fresh = useLiveQuery(() => newFromReading(), []);
+  const due = useLiveQuery(() => sessionCount(new Date()), []);
+  const freshIds = new Set((fresh ?? []).map((i) => i.id));
+  const words = (items ?? []).filter((i) => i.type === 'word' && !freshIds.has(i.id));
+  const sentences = (items ?? []).filter((i) => i.type !== 'word' && !freshIds.has(i.id));
+  const exportForAnki = async () => {
+    const { csv } = await exportAnki(dict);
+    downloadBytes(new TextEncoder().encode(csv), `leggo-anki-${new Date().toISOString().slice(0, 10)}.csv`, 'text/csv');
+    toast(t('exportedAnki'));
+  };
 
   return (
     <main className={`page with-tabs${hasMini ? ' with-mini' : ''}`}>
@@ -33,6 +50,42 @@ export function WordsPage() {
           {t('reviewNow')}
         </button>
       </div>
+
+      {items && items.length ? (
+        <div className="words-actions">
+          <button className="btn" onClick={() => void navigate('/practise')}>
+            <Icon name="wave" size={18} /> {t('practise')}
+          </button>
+          <button className="btn" onClick={() => void exportForAnki()}>
+            <Icon name="download" size={18} /> {t('exportAnki')}
+          </button>
+        </div>
+      ) : null}
+
+      {fresh?.length ? (
+        <section className="section" aria-labelledby="fresh-h">
+          <div className="section-head"><h2 id="fresh-h">{t('newFromReading')}</h2><span className="caption">{fresh.length}</span></div>
+          <p className="caption" style={{ marginBottom: 8 }}>{t('newFromReadingHint')}</p>
+          <div className="list">
+            {fresh.map((w) => {
+              const lemma = w.lemmaId ? dict.lemmas.get(w.lemmaId) : undefined;
+              const why = w.origin === 'segna' ? t('originMarked') : w.type === 'word' ? t('originAuto') : t('originSlowed');
+              return (
+                <div key={w.id} className="list-row word-row deck-row">
+                  <div className="grow">
+                    <div className={w.type === 'word' ? 'lemma' : 'it'} lang="it" dir="ltr">{w.text}</div>
+                    {lemma ? <div className="gloss" lang={lang}>{lemma[lang]}</div> : null}
+                    <div className="origin">{why}</div>
+                  </div>
+                  <button className="icon-btn" aria-label={`${t('delete')} ${w.text}`} onClick={() => void deleteItem(w.id)}>
+                    <Icon name="trash" size={20} />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
 
       {items && items.length === 0 ? (
         <div className="empty">

@@ -10,6 +10,7 @@ import { LibraryPage } from '../features/library/LibraryPage';
 import { BookPage } from '../features/library/BookPage';
 import { ReaderPage } from '../features/reader/ReaderPage';
 import { WordsPage } from '../features/words/WordsPage';
+import { PractisePage } from '../features/words/PractisePage';
 import { ReviewPage } from '../features/words/ReviewPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { SourcesPage } from '../features/settings/SourcesPage';
@@ -43,6 +44,7 @@ const router = createHashRouter([
       { path: '/read/:bookId', element: <ReaderPage /> },
       { path: '/listen/:bookId', element: <PlayerPage /> },
       { path: '/review', element: <ReviewPage /> },
+      { path: '/practise', element: <PractisePage /> },
       { path: '/settings', element: <SettingsPage /> },
       { path: '/settings/sources', element: <SourcesPage /> },
       { path: '/voices', element: <VoiceStudioPage /> },

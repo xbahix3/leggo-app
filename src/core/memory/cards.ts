@@ -1,5 +1,5 @@
 import { createEmptyCard, fsrs, generatorParameters, Rating, type Card, type Grade } from 'ts-fsrs';
-import { db, nowIso, type CardRow, type Item } from '../store/db';
+import { db, type CardRow, type Item, type Knowledge } from '../store/db';
 
 /** FSRS scheduling (ts-fsrs, MIT). Cards come only from items you saved or marked. */
 const scheduler = fsrs(generatorParameters({ enable_fuzz: true, request_retention: 0.9 }));
@@ -61,9 +61,27 @@ export const GRADES = { again: Rating.Again, hard: Rating.Hard, good: Rating.Goo
 export async function gradeCard(row: CardRow, grade: Grade, durationMs: number, now = new Date()): Promise<CardRow> {
   const result = scheduler.next(fromRow(row), now, grade);
   const updated = toRow(row.id, row.itemId, row.kind, result.card);
-  await db.transaction('rw', db.cards, db.reviewLogs, async () => {
+  await db.transaction('rw', [db.cards, db.reviewLogs, db.items, db.knowledge], async () => {
     await db.cards.put(updated);
-    await db.reviewLogs.add({ cardId: row.id, rating: grade, at: nowIso(), durationMs });
+    await db.reviewLogs.add({ cardId: row.id, rating: grade, at: now.toISOString(), durationMs });
+    const lemmaId = (await db.items.get(row.itemId))?.lemmaId;
+    if (lemmaId) await updateKnowledge(lemmaId, updated, grade, now);
   });
   return updated;
+}
+
+/** A word counts as known once a card for it is in review with at least three weeks' stability. */
+export const KNOWN_STABILITY_DAYS = 21;
+
+async function updateKnowledge(lemmaId: string, card: CardRow, grade: Grade, now: Date): Promise<void> {
+  const k = await db.knowledge.get(lemmaId);
+  if (k?.status === 'ignored') return;
+  const at = now.toISOString();
+  const known = card.state === 2 && card.stability >= KNOWN_STABILITY_DAYS && grade !== Rating.Again;
+  const next: Knowledge = k
+    ? { ...k, lastSeenAt: at, status: known ? 'known' : grade === Rating.Again || k.status === 'new' ? 'learning' : k.status }
+    : { lemmaId, status: known ? 'known' : 'learning', lookups: 0, firstSeenAt: at, lastSeenAt: at };
+  if (known) next.knownSource = 'review';
+  else if (next.status === 'learning') delete next.knownSource;
+  await db.knowledge.put(next);
 }

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { onboard, tapWord } from './helpers';
+import { onboard, putRows, tapWord } from './helpers';
 
 /**
  * Preview screenshots for the milestone report (brief §32): preview-screenshots/<milestone>/<width>/<screen>.png.
@@ -116,6 +116,34 @@ test('milestone screens', async ({ page, browserName }, info) => {
   await page.getByRole('button', { name: 'Add' }).click();
   await page.waitForTimeout(300);
   await shot('19-voice-studio');
+
+  // M5: the zero-tap deck, a review card, dictation and shadowing
+  const ago = (min: number) => new Date(Date.now() - min * 60_000).toISOString();
+  const book = 'starter-caffe-di-marco';
+  await putRows(page, 'encounters', [
+    { sentenceId: `${book}:0:0:2`, bookId: book, lemmaId: 'banco', kind: 'lookup', mode: 'read', at: ago(30) },
+    { sentenceId: `${book}:0:0:2`, bookId: book, lemmaId: 'banco', kind: 'lookup', mode: 'read', at: ago(20) },
+    { sentenceId: `${book}:0:1:0`, bookId: book, kind: 'slowReplay', mode: 'listen', at: ago(10) }
+  ]);
+  await page.goto('./#/words');
+  await page.locator('.deck-row').first().waitFor({ timeout: 5000 }).catch(() => undefined);
+  await page.waitForTimeout(300);
+  await shot('20-words-new-from-reading');
+  await page.goto('./#/review');
+  await page.getByRole('button', { name: 'Show answer' }).click();
+  await page.waitForTimeout(200);
+  await shot('21-review-card');
+  await page.goto('./#/practise');
+  await page.getByLabel('What you hear').fill('Marco arriva al bar');
+  await page.getByRole('button', { name: 'Check' }).click();
+  await page.waitForTimeout(200);
+  await shot('22-dictation');
+  await page.getByRole('radio', { name: 'Shadowing' }).click();
+  await page.waitForTimeout(200);
+  await shot('23-shadowing');
+  await page.goto('./#/');
+  await page.waitForTimeout(400);
+  await shot('24-today-familiar');
 });
 
 // The Arabic screens on their own, in WebKit at every width and in Chromium at 390 px, so the
@@ -143,4 +171,10 @@ test('arabic screens', async ({ page }, info) => {
   await page.goto('./#/voices');
   await page.waitForTimeout(300);
   await shot('ar-5-voice-studio');
+  await page.goto('./#/words');
+  await page.waitForTimeout(300);
+  await shot('ar-6-words');
+  await page.goto('./#/practise');
+  await page.waitForTimeout(300);
+  await shot('ar-7-practise');
 });

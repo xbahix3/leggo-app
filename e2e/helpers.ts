@@ -17,3 +17,24 @@ export async function tapWord(page: Page, text: string) {
   await page.locator('.w', { hasText: new RegExp(`^${text}$`) }).first().click();
   await expect(page.getByRole('dialog')).toBeVisible();
 }
+
+/** Writes rows straight into the app's IndexedDB, for states that take minutes of use to reach. */
+export async function putRows(page: Page, store: string, rows: object[]) {
+  await page.evaluate(
+    async ([name, list]) => {
+      const db = await new Promise<IDBDatabase>((resolve, reject) => {
+        const r = indexedDB.open('leggo');
+        r.onsuccess = () => resolve(r.result);
+        r.onerror = () => reject(r.error);
+      });
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction(name, 'readwrite');
+        for (const row of list) tx.objectStore(name).put(row);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      db.close();
+    },
+    [store, rows] as const
+  );
+}

@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import type { Grade } from 'ts-fsrs';
 import { db, type CardRow, type Item } from '../../core/store/db';
-import { dueCards, gradeCard, GRADES } from '../../core/memory/cards';
+import { gradeCard, GRADES } from '../../core/memory/cards';
+import { buildSession, sessionCount } from '../../core/memory/queue';
 import { getDictionary } from '../../core/lang/load';
-import { speak } from '../../core/audio/speech';
+import { playSentence, stopSentence } from '../../core/audio/sentenceAudio';
 import { tokenize } from '../../core/doc/segment';
 import { analyse } from '../../core/lang/lemmatize';
 import { TopBar } from '../../ui/TopBar';
@@ -28,9 +29,12 @@ export function ReviewPage() {
   const [shown, setShown] = useState(false);
   const started = useRef(0);
 
+  const [round, setRound] = useState(0);
+  const [more, setMore] = useState<'more' | 'cap' | null>(null);
+
   useEffect(() => {
     void (async () => {
-      const cards = await dueCards(new Date(), 30);
+      const cards = await buildSession(getDictionary());
       const out: Due[] = [];
       for (const card of cards) {
         const item = await db.items.get(card.itemId);
@@ -40,19 +44,31 @@ export function ReviewPage() {
       }
       setQueue(out);
     })();
-  }, []);
+  }, [round]);
+
+  useEffect(() => {
+    if (!queue || queue.length) return;
+    void (async () => {
+      const left = await sessionCount();
+      const due = await db.cards.where('due').belowOrEqual(new Date().toISOString()).count();
+      setMore(left > 0 ? 'more' : due > 0 ? 'cap' : null);
+    })();
+  }, [queue]);
 
   const current = queue?.[0];
   useEffect(() => {
     started.current = Date.now();
-    if (current?.card.kind === 'listen' && current.sentence) void speak(current.sentence.text).catch(() => undefined);
+    if (current?.card.kind === 'listen' && current.sentence) void playSentence(current.sentence).catch(() => undefined);
+    return stopSentence;
   }, [current]);
 
   const grade = async (g: Grade) => {
     if (!current) return;
-    await gradeCard(current.card, g, Date.now() - started.current);
+    const updated = await gradeCard(current.card, g, Date.now() - started.current);
     setShown(false);
-    setQueue((q) => (q ? q.slice(1) : q));
+    // A card you missed comes back at the end of this session, as FSRS asks for it again within a couple of minutes.
+    const again = Date.parse(updated.due) - Date.now() <= 2 * 60_000;
+    setQueue((q) => (q ? [...q.slice(1), ...(again ? [{ ...current, card: updated }] : [])] : q));
   };
 
   if (!queue) return null;
@@ -66,7 +82,10 @@ export function ReviewPage() {
         {!current ? (
           <div className="empty">
             <Icon name="check" size={36} />
-            <p>{t('reviewDone')}</p>
+            <p>{more === 'cap' ? t('dailyCapReached') : more === 'more' ? t('roundDone') : t('reviewDone')}</p>
+            {more === 'more' ? (
+              <button className="btn btn-primary" onClick={() => { setMore(null); setQueue(null); setRound((r) => r + 1); }}>{t('reviewMore')}</button>
+            ) : null}
             <button className="btn" onClick={() => void navigate('/')}>{t('today')}</button>
           </div>
         ) : (
@@ -91,7 +110,7 @@ export function ReviewPage() {
                 </>
               ) : (
                 <>
-                  <button className="btn" onClick={() => current.sentence && void speak(current.sentence.text).catch(() => undefined)}>
+                  <button className="btn" onClick={() => current.sentence && void playSentence(current.sentence).catch(() => undefined)}>
                     <Icon name="replay" size={18} /> {t('playSentence')}
                   </button>
                   {shown ? (
