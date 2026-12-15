@@ -1,0 +1,1521 @@
+{
+ "model": "ggml-small.bin",
+ "limit": 0.05,
+ "sentences": [
+  {
+   "id": "starter-caffe-di-marco:0:0:0",
+   "text": "Marco abita a Roma.",
+   "heard": "Marco, abitatuoma.",
+   "wer": 0.75
+  },
+  {
+   "id": "starter-caffe-di-marco:0:0:1",
+   "text": "Ogni mattina va al bar sotto casa.",
+   "heard": "ogni mattina va al bar sotto casa.",
+   "wer": 0
+  },
+  {
+   "id": "starter-caffe-di-marco:0:0:2",
+   "text": "Il bar è piccolo, ma è molto bello.",
+   "heard": "il bar è piccolo ma è molto bello.",
+   "wer": 0
+  },
+  {
+   "id": "starter-caffe-di-marco:0:1:0",
+   "text": "«Buongiorno, Lucia!» dice Marco.",
+   "heard": "Buongiorno Lucia, dice Marco.",
+   "wer": 0
+  },
+  {
+   "id": "starter-caffe-di-marco:0:1:1",
+   "text": "«Buongiorno, Marco! Un caffè, come sempre?»",
+   "heard": "Buongiorno Marco. Un caffè, come sempre.",
+   "wer": 0
+  },
+  {
+   "id": "starter-caffe-di-marco:0:1:2",
+   "text": "«Sì, grazie. E oggi anche un cornetto.»",
+   "heard": "Sì, grazie. Ha oggi anche un cornetto.",
+   "wer": 0.143
+  },
+  {
+   "id": "starter-caffe-di-marco:0:2:0",
+   "text": "Lucia prepara il caffè.",
+   "heard": "Lucia prepara i caffè.",
+   "wer": 0.25
+  },
+  {
+   "id": "starter-caffe-di-marco:0:2:1",
+   "text": "Il caffè è caldo e forte.",
+   "heard": "Il caffè è caldo e forte.",
+   "wer": 0
+  },
+  {
+   "id": "starter-caffe-di-marco:0:2:2",
+   "text": "Marco beve il caffè in piedi, al banco.",
+   "heard": "Marco beve il caffè in piedi al banco.",
+   "wer": 0
+  },
+  {
+   "id": "starter-caffe-di-marco:0:3:0",
+   "text": "Poi guarda l'orologio.",
+   "heard": "poi guarda il loro luggio.",
+   "wer": 0.75
+  },
+  {
+   "id": "starter-caffe-di-marco:0:3:1",
+   "text": "Sono le otto e mezza.",
+   "heard": "Sono l'8 e mezza.",
+   "wer": 0.2
+  },
+  {
+   "id": "starter-caffe-di-marco:0:3:2",
+   "text": "«Oh no, è tardi!» dice.",
+   "heard": "\"Oh no, è tardi\", dice.",
+   "wer": 0
+  },
+  {
+   "id": "starter-caffe-di-marco:0:3:3",
+   "text": "Paga, saluta Lucia e corre al lavoro.",
+   "heard": "Paga, saluta Lucia e corre al lavoro.",
+   "wer": 0
+  },
+  {
+   "id": "starter-caffe-di-marco:0:4:0",
+   "text": "Ma il cornetto resta sul banco.",
+   "heard": "Ma il cornetto resta sul banco.",
+   "wer": 0
+  },
+  {
+   "id": "starter-caffe-di-marco:0:4:1",
+   "text": "Lucia ride.",
+   "heard": "Lucia Trida",
+   "wer": 0.5
+  },
+  {
+   "id": "starter-caffe-di-marco:0:4:2",
+   "text": "«Domani, Marco. Il cornetto è per domani.»",
+   "heard": "Domani Marco. Il cornetto è per domani.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-nuova-casa:0:0:0",
+   "text": "Sara ha ventotto anni.",
+   "heard": "Sarà 28 anni.",
+   "wer": 0.5
+  },
+  {
+   "id": "starter-una-nuova-casa:0:0:1",
+   "text": "Oggi arriva a Bologna con due valigie.",
+   "heard": "Oggi arriva a Bologna con due valigie.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-nuova-casa:0:0:2",
+   "text": "Ha un nuovo lavoro in una biblioteca.",
+   "heard": "Ha un nuovo lavoro in una biblioteca.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-nuova-casa:0:1:0",
+   "text": "La signora Bianchi apre la porta.",
+   "heard": "La signora Bianchi apre la porta.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-nuova-casa:0:1:1",
+   "text": "«Ecco le chiavi. La casa è al terzo piano.»",
+   "heard": "Ecco le chiavi, la casa è al terzo piano.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-nuova-casa:0:1:2",
+   "text": "«C'è l'ascensore?» chiede Sara.",
+   "heard": "C'è la censora. Chiede Sara.",
+   "wer": 0.333
+  },
+  {
+   "id": "starter-una-nuova-casa:0:1:3",
+   "text": "«No, mi dispiace. Ci sono le scale.»",
+   "heard": "No, mi dispiace, ci sono le scale.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-nuova-casa:0:2:0",
+   "text": "La casa ha una camera, una cucina e un bagno.",
+   "heard": "La casa ha una camera o una cucina a un bagno.",
+   "wer": 0.2
+  },
+  {
+   "id": "starter-una-nuova-casa:0:2:1",
+   "text": "Le pareti sono bianche e il pavimento è di legno.",
+   "heard": "Le pareti sono bianche e il pavimento è di legno.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-nuova-casa:0:2:2",
+   "text": "Sara apre la finestra della cucina.",
+   "heard": "Sarà apre la finestra della cucina.",
+   "wer": 0.167
+  },
+  {
+   "id": "starter-una-nuova-casa:0:3:0",
+   "text": "Davanti alla finestra c'è una terrazza.",
+   "heard": "Davanti alla finestra c'è una terrazza.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-nuova-casa:0:3:1",
+   "text": "Sulla terrazza ci sono tante piante e un gatto grigio.",
+   "heard": "Sulla terrazza ci sono tante piante e un gatto viriggio.",
+   "wer": 0.1
+  },
+  {
+   "id": "starter-una-nuova-casa:0:3:2",
+   "text": "«E lui chi è?» chiede Sara.",
+   "heard": "E lui chi è? Chiede Sara.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-nuova-casa:0:3:3",
+   "text": "La signora sorride: «È Pepe. Abita qui da molti anni.»",
+   "heard": "La signora sorride e Pepe, abita qui da molti anni.",
+   "wer": 0.1
+  },
+  {
+   "id": "starter-una-nuova-casa:0:4:0",
+   "text": "Sara guarda il gatto, e il gatto guarda Sara.",
+   "heard": "Sara guarda il gatto, e il gatto guarda Sara.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-nuova-casa:0:4:1",
+   "text": "«Va bene, Pepe. Adesso abitiamo insieme.»",
+   "heard": "Ma bene Pepe, adesso abitiamo insieme.",
+   "wer": 0.167
+  },
+  {
+   "id": "starter-il-treno-per-napoli:0:0:0",
+   "text": "Sabato mattina Giulia è andata alla stazione di Firenze.",
+   "heard": "Sabato mattina Giulia è andata alla stazione di Firenze.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-treno-per-napoli:0:0:1",
+   "text": "Voleva prendere il treno delle nove per Napoli.",
+   "heard": "voleva prendere il treno delle nuove per Napoli.",
+   "wer": 0.125
+  },
+  {
+   "id": "starter-il-treno-per-napoli:0:0:2",
+   "text": "Suo fratello Luca abita lì da tre anni.",
+   "heard": "Su fratello Luca abita lì da tre anni.",
+   "wer": 0.125
+  },
+  {
+   "id": "starter-il-treno-per-napoli:0:1:0",
+   "text": "Alla biglietteria c'era una lunga fila.",
+   "heard": "Alla bieteria c'era una lunga fila.",
+   "wer": 0.143
+  },
+  {
+   "id": "starter-il-treno-per-napoli:0:1:1",
+   "text": "Finalmente Giulia ha comprato un biglietto di andata e ritorno.",
+   "heard": "Finalmente Giulia ha comprato un bilietto di andata e ritorno.",
+   "wer": 0.1
+  },
+  {
+   "id": "starter-il-treno-per-napoli:0:1:2",
+   "text": "«Il treno parte dal binario sei», ha detto l'impiegato.",
+   "heard": "Il treno parte dal binario 6 ha detto l'impiegato.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-treno-per-napoli:0:2:0",
+   "text": "Giulia ha guardato il tabellone.",
+   "heard": "Giulia ha guardato il stabellone.",
+   "wer": 0.2
+  },
+  {
+   "id": "starter-il-treno-per-napoli:0:2:1",
+   "text": "Accanto al suo treno c'era una parola rossa: «ritardo».",
+   "heard": "Accanto al sutre non c'era una parola rossa, vi tardo.",
+   "wer": 0.4
+  },
+  {
+   "id": "starter-il-treno-per-napoli:0:2:2",
+   "text": "Quaranta minuti di ritardo!",
+   "heard": "40 minuti di ritardo.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-treno-per-napoli:1:0:0",
+   "text": "Giulia ha scritto un messaggio a Luca: «Arrivo tardi, scusa!»",
+   "heard": "Giulia ha scritto un messaggio a Luca. Arrivo tardi, scusa.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-treno-per-napoli:1:0:1",
+   "text": "Luca ha risposto subito: «Nessun problema. Ti aspetto con una pizza.»",
+   "heard": "Luca ha risposto subito, nessun problema. Ti aspetto con una pizza.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-treno-per-napoli:1:1:0",
+   "text": "Sul treno Giulia si è seduta vicino al finestrino.",
+   "heard": "sul treno Giulia 6 seduta vicino al finestrino.",
+   "wer": 0.222
+  },
+  {
+   "id": "starter-il-treno-per-napoli:1:1:1",
+   "text": "Fuori passavano colline verdi, paesi antichi e campi di girasoli.",
+   "heard": "fuori passavano coline verdi, paesi antichi e campi di girasoli.",
+   "wer": 0.1
+  },
+  {
+   "id": "starter-il-treno-per-napoli:1:1:2",
+   "text": "Una signora anziana le ha offerto un'arancia.",
+   "heard": "Una signora anziana l'ha offerta un'arancia.",
+   "wer": 0.25
+  },
+  {
+   "id": "starter-il-treno-per-napoli:1:1:3",
+   "text": "Hanno parlato per due ore di cucina, di figli e di viaggi.",
+   "heard": "hanno parlato per due ore di cucina, di figlie, di viaggi.",
+   "wer": 0.167
+  },
+  {
+   "id": "starter-il-treno-per-napoli:1:2:0",
+   "text": "Quando il treno è arrivato a Napoli, Giulia era quasi triste.",
+   "heard": "quando il treno è arrivato a Napoli, Giulia era quasi triste.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-treno-per-napoli:1:2:1",
+   "text": "«Il ritardo», ha pensato, «è stato la parte migliore del viaggio.»",
+   "heard": "Il di Tardo ha pensato \"è stata la parte migliore del viaggio\".",
+   "wer": 0.273
+  },
+  {
+   "id": "starter-il-treno-per-napoli-easier:0:0:0",
+   "text": "È sabato mattina e Giulia è alla stazione di Firenze.",
+   "heard": "e sabato mattina e Giulia è alla stazione di Firenze.",
+   "wer": 0.1
+  },
+  {
+   "id": "starter-il-treno-per-napoli-easier:0:0:1",
+   "text": "Vuole prendere il treno per Napoli.",
+   "heard": "Vole prendere il treno per Napoli.",
+   "wer": 0.167
+  },
+  {
+   "id": "starter-il-treno-per-napoli-easier:0:0:2",
+   "text": "Suo fratello Luca abita a Napoli.",
+   "heard": "Su fratello Luccabit Annapoli.",
+   "wer": 0.833
+  },
+  {
+   "id": "starter-il-treno-per-napoli-easier:0:1:0",
+   "text": "Alla biglietteria c'è una fila lunga.",
+   "heard": "All'abiette riesce una fila lunga.",
+   "wer": 0.571
+  },
+  {
+   "id": "starter-il-treno-per-napoli-easier:0:1:1",
+   "text": "Giulia compra un biglietto.",
+   "heard": "Giulia compra un biglietto.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-treno-per-napoli-easier:0:1:2",
+   "text": "«Il treno parte dal binario sei», dice l'impiegato.",
+   "heard": "Il treno parte dal binario a sedice e l'impiegato.",
+   "wer": 0.333
+  },
+  {
+   "id": "starter-il-treno-per-napoli-easier:0:2:0",
+   "text": "Giulia guarda il tabellone.",
+   "heard": "Giulia guarda il tabellone.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-treno-per-napoli-easier:0:2:1",
+   "text": "Accanto al suo treno c'è una parola rossa: «ritardo».",
+   "heard": "Accanto al su treno c'è una parola rossa, vi tardo.",
+   "wer": 0.3
+  },
+  {
+   "id": "starter-il-treno-per-napoli-easier:0:2:2",
+   "text": "Il treno ha quaranta minuti di ritardo.",
+   "heard": "Il treno a 40 minuti di ritardo.",
+   "wer": 0.143
+  },
+  {
+   "id": "starter-il-treno-per-napoli-easier:1:0:0",
+   "text": "Giulia scrive a Luca: «Arrivo tardi, scusa!»",
+   "heard": "Giulia scrive a Luca. Arrivo tardi. Scusa.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-treno-per-napoli-easier:1:0:1",
+   "text": "Luca risponde: «Nessun problema. Ti aspetto.»",
+   "heard": "Luca risponde, \"Nesun problema, ti aspetto\".",
+   "wer": 0.167
+  },
+  {
+   "id": "starter-il-treno-per-napoli-easier:1:1:0",
+   "text": "Sul treno Giulia si siede vicino al finestrino.",
+   "heard": "Sul treno Giulia si siede vicino al finestrino.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-treno-per-napoli-easier:1:1:1",
+   "text": "Fuori ci sono colline verdi e piccoli paesi.",
+   "heard": "fuori ci sono colline verdi e piccoli paesi",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-treno-per-napoli-easier:1:1:2",
+   "text": "Una signora le offre un'arancia.",
+   "heard": "Una signora le offre un'arancia.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-treno-per-napoli-easier:1:1:3",
+   "text": "Parlano di cucina e di viaggi per due ore.",
+   "heard": "Parlano di vuocina e di viaggi per due ore.",
+   "wer": 0.111
+  },
+  {
+   "id": "starter-il-treno-per-napoli-easier:1:2:0",
+   "text": "Il treno arriva a Napoli.",
+   "heard": "Il treno arriva in Napoli.",
+   "wer": 0.2
+  },
+  {
+   "id": "starter-il-treno-per-napoli-easier:1:2:1",
+   "text": "Giulia pensa: «Il ritardo è la parte più bella del viaggio.»",
+   "heard": "Giulia pensa, il ritardo è la parte più bella del viaggio.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna:0:0:0",
+   "text": "La domenica Tommaso va sempre a pranzo dalla nonna.",
+   "heard": "La domenica Tommaso va sempre a pranzo dalla nonna.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna:0:0:1",
+   "text": "Oggi la nonna ha deciso: «Oggi la pasta la fai tu.»",
+   "heard": "Oggi la non ha deciso, oggi la pasta la fai tu.",
+   "wer": 0.091
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna:0:1:0",
+   "text": "«Prendi la farina e mettila sul tavolo.",
+   "heard": "Prendi la farina e mettila sul tavolo.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna:0:1:1",
+   "text": "Fai un buco nel mezzo, come un piccolo vulcano.",
+   "heard": "fai un buco nel mezzo come un piccolo wolfcano.",
+   "wer": 0.111
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna:0:1:2",
+   "text": "Adesso rompi le uova dentro il buco.»",
+   "heard": "Adesso rompi le uova dentro il buco.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna:0:2:0",
+   "text": "Tommaso rompe tre uova, e una cade per terra.",
+   "heard": "Toma sorrompe tre uova e una cade per terra.",
+   "wer": 0.222
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna:0:2:1",
+   "text": "«Non ti preoccupare», dice la nonna.",
+   "heard": "Non ti preoccupare, dice la nonna.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna:0:2:2",
+   "text": "«Anch'io la prima volta ho fatto un disastro.»",
+   "heard": "Anche la prima volta ho fatto un disastro.",
+   "wer": 0.222
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna:0:3:0",
+   "text": "«Ora mescola piano con la forchetta.",
+   "heard": "Ora mescola piano con la forchetta.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna:0:3:1",
+   "text": "Poi usa le mani e impasta per dieci minuti.",
+   "heard": "Poi usa le mani e impasta per 10 minuti.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna:0:3:2",
+   "text": "Non avere fretta: la pasta sente tutto.»",
+   "heard": "Non avere fretta, la pasta sente tutto.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna:0:4:0",
+   "text": "Dopo mezz'ora l'impasto è liscio e giallo come il sole.",
+   "heard": "Dopo metà ora l'impasto e lì c'è giallo come il sole.",
+   "wer": 0.417
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna:0:4:1",
+   "text": "Tommaso è stanco, ma è anche molto orgoglioso.",
+   "heard": "Tommaso Stanko, ma anche molto orgoglioso.",
+   "wer": 0.375
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna:0:4:2",
+   "text": "«Brava, nonna», dice. «Bravo tu», risponde lei.",
+   "heard": "Brava, nona, di scia. Bravo tu, risponde lei.",
+   "wer": 0.429
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna-easier:0:0:0",
+   "text": "Ogni domenica Tommaso mangia dalla nonna.",
+   "heard": "ogni domenica tommaso mangia dalla nonna.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna-easier:0:0:1",
+   "text": "Oggi la nonna dice: «Oggi fai tu la pasta.»",
+   "heard": "Oggi la nonna dice, oggi fai tu la pasta.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna-easier:0:1:0",
+   "text": "«Metti la farina sul tavolo.",
+   "heard": "Metti la farina sul tavolo.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna-easier:0:1:1",
+   "text": "Fai un buco in mezzo.",
+   "heard": "Fai un buco in mezzo.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna-easier:0:1:2",
+   "text": "Poi rompi le uova nel buco.»",
+   "heard": "Poi compi le uova nel buco.",
+   "wer": 0.167
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna-easier:0:2:0",
+   "text": "Tommaso rompe tre uova, ma un uovo cade per terra.",
+   "heard": "Toma solo un petre uova, ma muovo a cade per terra.",
+   "wer": 0.6
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna-easier:0:2:1",
+   "text": "«Non è un problema», dice la nonna.",
+   "heard": "Non è un problema, dice la nonna.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna-easier:0:3:0",
+   "text": "«Adesso mescola con la forchetta.",
+   "heard": "Adesso mi scola con la forchetta.",
+   "wer": 0.4
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna-easier:0:3:1",
+   "text": "Poi lavora la pasta con le mani per dieci minuti.»",
+   "heard": "poi lavora la pasta con le mani per 10 minuti.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna-easier:0:4:0",
+   "text": "Alla fine la pasta è liscia e gialla.",
+   "heard": "Alla fine la pasta è liscia e gialla.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna-easier:0:4:1",
+   "text": "Tommaso è stanco, ma è felice.",
+   "heard": "Tomaso Estanco, ma è felice.",
+   "wer": 0.5
+  },
+  {
+   "id": "starter-la-ricetta-della-nonna-easier:0:4:2",
+   "text": "«Bravo!», dice la nonna.",
+   "heard": "Bravo, dice la nonna.",
+   "wer": 0
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:0:0:0",
+   "text": "Amira è arrivata a Palermo ieri sera.",
+   "heard": "Amira è arrivata a palermo ieri sera.",
+   "wer": 0
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:0:0:1",
+   "text": "Stamattina è andata al mercato di Ballarò con la sua amica Chiara.",
+   "heard": "Stamattina è andata al mercato di Ballaro con la sua amica Chiara.",
+   "wer": 0.083
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:0:0:2",
+   "text": "Il mercato è pieno di voci, colori e profumi.",
+   "heard": "il mercato è pieno di voci colori e profumi.",
+   "wer": 0
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:0:1:0",
+   "text": "Un venditore grida: «Arance! Carciofi! Zucchine fresche!»",
+   "heard": "Un venditore grida, arance, carciofi, zucchine fresche.",
+   "wer": 0
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:0:1:1",
+   "text": "Amira si ferma davanti ai carciofi.",
+   "heard": "A mia si ferma davanti ai carciofi.",
+   "wer": 0.333
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:0:1:2",
+   "text": "«Carciofo», ripete piano. «In arabo diciamo kharshuf.»",
+   "heard": "Carciofo a trippete piano, in arabo diciamo carciofo.",
+   "wer": 0.429
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:0:2:0",
+   "text": "Chiara sorride: «Non è un caso.",
+   "heard": "Chiara sorride, non è un caso.",
+   "wer": 0
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:0:2:1",
+   "text": "Gli arabi hanno vissuto in Sicilia per più di due secoli.",
+   "heard": "I Arabi hanno vissuto in Sicilia per più di due secoli.",
+   "wer": 0.091
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:0:2:2",
+   "text": "Hanno portato le arance, lo zucchero e lo zafferano.",
+   "heard": "hanno portato l'arancia, lo zucchero e lo zafferano.",
+   "wer": 0.222
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:0:2:3",
+   "text": "E con le cose sono arrivate anche le parole.»",
+   "heard": "E con le cose sono arrivate anche le parole.",
+   "wer": 0
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:1:0:0",
+   "text": "Amira vuole comprare dello zafferano per sua madre.",
+   "heard": "Amira vuole compare dello Zafferano per sua madre.",
+   "wer": 0.125
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:1:0:1",
+   "text": "«Quanto costa?» chiede al venditore.",
+   "heard": "Quanto costa chi dà il venditore?",
+   "wer": 0.6
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:1:0:2",
+   "text": "«Dieci euro al grammo, signorina.»",
+   "heard": "10 euro al grammo sinorina",
+   "wer": 0.2
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:1:1:0",
+   "text": "Chiara alza le sopracciglia.",
+   "heard": "Chiara l'alzale sopra cia.",
+   "wer": 1
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:1:1:1",
+   "text": "«Dieci? Ieri al negozio costava sette.»",
+   "heard": "10. Ieri al negozio costava 7.",
+   "wer": 0
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:1:1:2",
+   "text": "Il venditore ride e allarga le braccia.",
+   "heard": "Il venitore ride e allarga le braccia.",
+   "wer": 0.143
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:1:1:3",
+   "text": "«Va bene, otto. Ma solo perché la signorina parla la lingua dei miei nonni.»",
+   "heard": "Va bene Otto, ma solo perché la signorina parla la lingua dei miei nonni.",
+   "wer": 0
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:1:2:0",
+   "text": "Amira paga e mette lo zafferano nella borsa.",
+   "heard": "Amira paga e mette lo zafferano nella borsa.",
+   "wer": 0
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:1:2:1",
+   "text": "Per tutta la mattina continua a cercare parole familiari.",
+   "heard": "Per tutta la mattina continua a cercare parole familiari.",
+   "wer": 0
+  },
+  {
+   "id": "starter-al-mercato-di-palermo:1:2:2",
+   "text": "Ne trova molte, e ogni parola è come un piccolo ponte.",
+   "heard": "Ne trova molte e ogni parola è come un piccolo ponte.",
+   "wer": 0
+  },
+  {
+   "id": "starter-al-mercato-di-palermo-easier:0:0:0",
+   "text": "Amira è a Palermo con la sua amica Chiara.",
+   "heard": "Amira è al palermo con la sua amica Chiara.",
+   "wer": 0.111
+  },
+  {
+   "id": "starter-al-mercato-di-palermo-easier:0:0:1",
+   "text": "Oggi vanno al mercato di Ballarò.",
+   "heard": "Oggi vanno al mercato di Ballaro.",
+   "wer": 0.167
+  },
+  {
+   "id": "starter-al-mercato-di-palermo-easier:0:0:2",
+   "text": "Il mercato è pieno di voci e di colori.",
+   "heard": "il mercato è pieno di voci e di colori.",
+   "wer": 0
+  },
+  {
+   "id": "starter-al-mercato-di-palermo-easier:0:1:0",
+   "text": "Un uomo grida: «Arance! Carciofi!»",
+   "heard": "un uomo di rida, arance, tartofi.",
+   "wer": 0.6
+  },
+  {
+   "id": "starter-al-mercato-di-palermo-easier:0:1:1",
+   "text": "Amira guarda i carciofi.",
+   "heard": "A mia guarda i carciofi.",
+   "wer": 0.5
+  },
+  {
+   "id": "starter-al-mercato-di-palermo-easier:0:1:2",
+   "text": "«Carciofo», dice. «In arabo è kharshuf.»",
+   "heard": "Carcia fuodicia, in Arabo e Casciuf.",
+   "wer": 0.667
+  },
+  {
+   "id": "starter-al-mercato-di-palermo-easier:0:2:0",
+   "text": "Chiara dice: «Tanti anni fa gli arabi sono venuti in Sicilia.",
+   "heard": "Chiara dice, tanti anni fa i arabi sono venuti in Sicilia.",
+   "wer": 0.091
+  },
+  {
+   "id": "starter-al-mercato-di-palermo-easier:0:2:1",
+   "text": "Hanno portato le arance e lo zucchero.",
+   "heard": "hanno portato l'arancello zucchero.",
+   "wer": 0.571
+  },
+  {
+   "id": "starter-al-mercato-di-palermo-easier:0:2:2",
+   "text": "E anche le parole.»",
+   "heard": "e anche le parole.",
+   "wer": 0
+  },
+  {
+   "id": "starter-al-mercato-di-palermo-easier:1:0:0",
+   "text": "Amira vuole comprare lo zafferano per sua madre.",
+   "heard": "Amira vuole comprare lo zafferano per sua madre.",
+   "wer": 0
+  },
+  {
+   "id": "starter-al-mercato-di-palermo-easier:1:0:1",
+   "text": "«Quanto costa?», chiede.",
+   "heard": "Quanto vostra? Chiede.",
+   "wer": 0.333
+  },
+  {
+   "id": "starter-al-mercato-di-palermo-easier:1:0:2",
+   "text": "«Dieci euro», dice il venditore.",
+   "heard": "10 euro, dice il venditore.",
+   "wer": 0
+  },
+  {
+   "id": "starter-al-mercato-di-palermo-easier:1:1:0",
+   "text": "«Dieci? È troppo!», dice Chiara.",
+   "heard": "10 è troppo, dice Chiara.",
+   "wer": 0
+  },
+  {
+   "id": "starter-al-mercato-di-palermo-easier:1:1:1",
+   "text": "Il venditore ride.",
+   "heard": "e venditore ride.",
+   "wer": 0.333
+  },
+  {
+   "id": "starter-al-mercato-di-palermo-easier:1:1:2",
+   "text": "«Va bene, otto. Lei parla la lingua dei miei nonni.»",
+   "heard": "Va bene Otto, le parla la lingua dei miei nonni.",
+   "wer": 0.1
+  },
+  {
+   "id": "starter-al-mercato-di-palermo-easier:1:2:0",
+   "text": "Amira paga e sorride.",
+   "heard": "Ammirapaghe sorride.",
+   "wer": 0.75
+  },
+  {
+   "id": "starter-al-mercato-di-palermo-easier:1:2:1",
+   "text": "Al mercato trova tante parole arabe.",
+   "heard": "Al mercato trova tante parole a robe.",
+   "wer": 0.333
+  },
+  {
+   "id": "starter-al-mercato-di-palermo-easier:1:2:2",
+   "text": "Ogni parola è un piccolo ponte.",
+   "heard": "Ogni parola è un piccolo ponte.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto:0:0:0",
+   "text": "La zia Ada era morta in primavera, a novantun anni.",
+   "heard": "L'anziade era morte in primavera, a 91 anni.",
+   "wer": 0.5
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto:0:0:1",
+   "text": "In autunno Elena tornò a Trieste per svuotare la sua casa.",
+   "heard": "In autunno Elena tornò a triste per sfruttare la sua casa.",
+   "wer": 0.182
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto:0:0:2",
+   "text": "Le stanze odoravano ancora di caffè e di libri vecchi.",
+   "heard": "Le stanze adoravano ancora di caffè e di libri vecchi.",
+   "wer": 0.1
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto:0:1:0",
+   "text": "L'ultimo giorno aprì la scrivania della zia.",
+   "heard": "L'ultimo giorno apri la scrivania dell'ansia.",
+   "wer": 0.375
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto:0:1:1",
+   "text": "In un cassetto, sotto un mucchio di cartoline, c'era una busta azzurra.",
+   "heard": "In un cassetto sotto un mutio di cartoline c'era una bustazzurra.",
+   "wer": 0.231
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto:0:1:2",
+   "text": "Sulla busta c'era un nome, ma non c'era il francobollo.",
+   "heard": "Sulla busta c'era un nome, ma non c'era il francobollo.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto:0:1:3",
+   "text": "Il nome era «Paolo».",
+   "heard": "Il nome era Paolo.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto:0:2:0",
+   "text": "Elena esitò a lungo.",
+   "heard": "Elena esita a lungo.",
+   "wer": 0.25
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto:0:2:1",
+   "text": "Non sapeva se fosse giusto leggere una lettera così privata.",
+   "heard": "Non sapeva se fosse giusto leggere una lettera così privata.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto:0:2:2",
+   "text": "Alla fine si sedette vicino alla finestra e la aprì.",
+   "heard": "Alla fine si sedette vicino alla finestra e l'apri.",
+   "wer": 0.2
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto:1:0:0",
+   "text": "«Caro Paolo, se leggi questa lettera, vuol dire che ho trovato il coraggio.",
+   "heard": "Caro Pauvo, se leggi questa lettera vuol dire che ho trovato il coraggio.",
+   "wer": 0.077
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto:1:0:1",
+   "text": "Ti aspettai alla stazione quella sera del 1956, ma tu non venisti.",
+   "heard": "Ti aspettai alla stazione quella sera del 1956, ma tu non venisti.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto:1:0:2",
+   "text": "Per anni ho pensato che mi avessi dimenticata.»",
+   "heard": "Per anni ho pensato che mi avessi dimenticata.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto:1:1:0",
+   "text": "La lettera finiva a metà di una frase.",
+   "heard": "La lettera finiva a metà di una frase.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto:1:1:1",
+   "text": "Elena rimase immobile per molti minuti.",
+   "heard": "Elena rimasse immobile per molti minuti.",
+   "wer": 0.167
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto:1:1:2",
+   "text": "Poi prese il telefono e chiamò sua madre.",
+   "heard": "Poi prese il telefono e chiamo sua madre.",
+   "wer": 0.125
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto:1:1:3",
+   "text": "«Mamma, chi era Paolo?»",
+   "heard": "Momma, chieda Paolo.",
+   "wer": 0.75
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto:1:2:0",
+   "text": "Dall'altra parte ci fu un lungo silenzio.",
+   "heard": "Dall'altra parte ci fu il lungo silenzio.",
+   "wer": 0.125
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto:1:2:1",
+   "text": "«Era tuo nonno», disse infine la madre.",
+   "heard": "Era tuo nonno, disse infine la madre.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto-easier:0:0:0",
+   "text": "La zia Ada è morta in primavera, a novantun anni.",
+   "heard": "L'Aziada è morta in primavera, a 91 anni.",
+   "wer": 0.4
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto-easier:0:0:1",
+   "text": "In autunno Elena è andata a Trieste per svuotare la sua casa.",
+   "heard": "In autuna Elena è andata a triste per sultare la sua casa.",
+   "wer": 0.25
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto-easier:0:0:2",
+   "text": "Nelle stanze c'era ancora odore di caffè e di libri vecchi.",
+   "heard": "nelle stanze c'era ancora odore di caffè di libri vecchi.",
+   "wer": 0.083
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto-easier:0:1:0",
+   "text": "L'ultimo giorno Elena ha aperto la scrivania della zia.",
+   "heard": "L'ultimo giorno Elena ha aperto la scrivania dell'ansia.",
+   "wer": 0.2
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto-easier:0:1:1",
+   "text": "In un cassetto c'era una busta azzurra.",
+   "heard": "In un cassetto c'era una busta azzurra.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto-easier:0:1:2",
+   "text": "Sulla busta c'era solo un nome: «Paolo».",
+   "heard": "Sulla busta c'era solo un nome, Paolo.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto-easier:0:2:0",
+   "text": "Elena non sapeva cosa fare.",
+   "heard": "Elena non sappiava cosa fare.",
+   "wer": 0.2
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto-easier:0:2:1",
+   "text": "Era una lettera privata.",
+   "heard": "Era una lettera privata.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto-easier:0:2:2",
+   "text": "Alla fine si è seduta vicino alla finestra e l'ha aperta.",
+   "heard": "Alla fine si è seduta vicino alla finestra e l'ha aperta.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto-easier:1:0:0",
+   "text": "«Caro Paolo, finalmente ho il coraggio di scriverti.",
+   "heard": "Caro Paolo, finalmente il coraggio di scriverti.",
+   "wer": 0.125
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto-easier:1:0:1",
+   "text": "Nel 1956 ti ho aspettato alla stazione, ma tu non sei venuto.",
+   "heard": "Nel 1956 ho aspettato alla stazione, ma tu non sei venuto.",
+   "wer": 0.083
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto-easier:1:0:2",
+   "text": "Per molti anni ho pensato a te.»",
+   "heard": "Per molti anni ho pensato a te.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto-easier:1:1:0",
+   "text": "La lettera non aveva una fine.",
+   "heard": "La lettera non aveva una fine.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto-easier:1:1:1",
+   "text": "Elena è rimasta ferma per molti minuti.",
+   "heard": "Elena è rimasta ferma per molti minuti.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto-easier:1:1:2",
+   "text": "Poi ha telefonato a sua madre.",
+   "heard": "poi ha telefonato a sua madre.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto-easier:1:1:3",
+   "text": "«Mamma, chi era Paolo?»",
+   "heard": "Momma, chieda Paolo.",
+   "wer": 0.75
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto-easier:1:2:0",
+   "text": "La madre non ha parlato per molto tempo.",
+   "heard": "La madre non ha parlato per molto tempo.",
+   "wer": 0
+  },
+  {
+   "id": "starter-la-lettera-nel-cassetto-easier:1:2:1",
+   "text": "«Era tuo nonno», ha detto alla fine.",
+   "heard": "Era tuo nonno, ha detto alla fine.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-sera-a-venezia:0:0:0",
+   "text": "Youssef aveva soltanto una sera a Venezia prima del volo per Tunisi.",
+   "heard": "Yusef aveva soltanto una sera a Venezia prima del volo opportunisì.",
+   "wer": 0.25
+  },
+  {
+   "id": "starter-una-sera-a-venezia:0:0:1",
+   "text": "Il telefono era scarico e la mappa era rimasta in albergo.",
+   "heard": "Il telefono era scarico e la mappa era rimasta in alberpo.",
+   "wer": 0.091
+  },
+  {
+   "id": "starter-una-sera-a-venezia:0:0:2",
+   "text": "«Pazienza», pensò. «Stasera mi perdo di proposito.»",
+   "heard": "\"Pazienza, penso. Stasera mi perdo di proposito.\"",
+   "wer": 0.143
+  },
+  {
+   "id": "starter-una-sera-a-venezia:0:1:0",
+   "text": "Camminò lungo calli strettissime, dove due persone passavano a fatica.",
+   "heard": "Camminò lungo, cali strettissime, dove due persone passavano a fatica.",
+   "wer": 0.1
+  },
+  {
+   "id": "starter-una-sera-a-venezia:0:1:1",
+   "text": "Attraversò ponti di pietra e piccole piazze silenziose.",
+   "heard": "attraverso punti di pietta e piccole piazze silenziosi.",
+   "wer": 0.5
+  },
+  {
+   "id": "starter-una-sera-a-venezia:0:1:2",
+   "text": "Ogni tanto una finestra si accendeva e si sentiva una radio.",
+   "heard": "Ogni e tanto una finestra si accendeva e si sentiva una radio.",
+   "wer": 0.091
+  },
+  {
+   "id": "starter-una-sera-a-venezia:1:0:0",
+   "text": "A un certo punto si trovò davanti a un canale senza ponte.",
+   "heard": "a un certo punto si trovò davanti a un canale senza ponte.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-sera-a-venezia:1:0:1",
+   "text": "Un uomo stava sistemando una gondola.",
+   "heard": "come stava sistemando una gondola.",
+   "wer": 0.333
+  },
+  {
+   "id": "starter-una-sera-a-venezia:1:0:2",
+   "text": "«Scusi, come si arriva a Rialto?» chiese Youssef.",
+   "heard": "Scusi, come si arriva al Rialto? Chiesi Ussef.",
+   "wer": 0.375
+  },
+  {
+   "id": "starter-una-sera-a-venezia:1:1:0",
+   "text": "L'uomo lo guardò e sorrise.",
+   "heard": "L'uomo lo guardò a sorrisa.",
+   "wer": 0.333
+  },
+  {
+   "id": "starter-una-sera-a-venezia:1:1:1",
+   "text": "«Dipende. Vuole arrivare presto o vuole vedere Venezia?»",
+   "heard": "Dipende, vuole arrivare, presto vuole vedere Venezia.",
+   "wer": 0.125
+  },
+  {
+   "id": "starter-una-sera-a-venezia:1:1:2",
+   "text": "«Vorrei vedere Venezia», rispose Youssef.",
+   "heard": "Vorrei vedere Venezia risposa Yusef.",
+   "wer": 0.4
+  },
+  {
+   "id": "starter-una-sera-a-venezia:1:1:3",
+   "text": "«Allora è meglio che lei non abbia fretta.»",
+   "heard": "Allora è meglio che lei non abbia fretta.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-sera-a-venezia:1:2:0",
+   "text": "Il gondoliere gli spiegò una strada lunga e tortuosa.",
+   "heard": "Il gondolieri spiega una strada lunga e tortuosa.",
+   "wer": 0.333
+  },
+  {
+   "id": "starter-una-sera-a-venezia:1:2:1",
+   "text": "Youssef la seguì fino a mezzanotte, senza mai guardare l'orologio.",
+   "heard": "Io se flasso i gui fino a mezzanotte senza mai guardare loro luggio.",
+   "wer": 0.636
+  },
+  {
+   "id": "starter-una-sera-a-venezia:1:2:2",
+   "text": "Quando finalmente vide il ponte di Rialto, pensò che fosse la sera più bella della sua vita.",
+   "heard": "quando finalmente vide il ponte di Rialto, pensò che fosse la sera più bella della sua vita.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-sera-a-venezia-easier:0:0:0",
+   "text": "Youssef aveva solo una sera a Venezia.",
+   "heard": "Joseph aveva solo una sera a Venezia.",
+   "wer": 0.143
+  },
+  {
+   "id": "starter-una-sera-a-venezia-easier:0:0:1",
+   "text": "Il giorno dopo aveva il volo per Tunisi.",
+   "heard": "Il giorno dopo aveva il volo per Tunisi.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-sera-a-venezia-easier:0:0:2",
+   "text": "Il telefono era scarico e la mappa era in albergo.",
+   "heard": "Il telefono era scarico e la mappa era in alberpo.",
+   "wer": 0.1
+  },
+  {
+   "id": "starter-una-sera-a-venezia-easier:0:0:3",
+   "text": "«Va bene», ha pensato. «Stasera cammino senza mappa.»",
+   "heard": "Va bene, ha pensato. Stasera cammino senza mappa.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-sera-a-venezia-easier:0:1:0",
+   "text": "Ha camminato per strade molto strette.",
+   "heard": "ha camminato per strade molto strette.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-sera-a-venezia-easier:0:1:1",
+   "text": "Ha attraversato ponti e piccole piazze.",
+   "heard": "attraversato pontine e piccole piazze.",
+   "wer": 0.333
+  },
+  {
+   "id": "starter-una-sera-a-venezia-easier:0:1:2",
+   "text": "Le piazze erano silenziose.",
+   "heard": "Le piazze erano silenziosi.",
+   "wer": 0.25
+  },
+  {
+   "id": "starter-una-sera-a-venezia-easier:1:0:0",
+   "text": "A un certo punto è arrivato davanti a un canale.",
+   "heard": "A un certo punto è arrivato davanti a un canale.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-sera-a-venezia-easier:1:0:1",
+   "text": "Lì c'era un uomo con una gondola.",
+   "heard": "Lì c'era un momo con una gondola.",
+   "wer": 0.125
+  },
+  {
+   "id": "starter-una-sera-a-venezia-easier:1:0:2",
+   "text": "«Scusi, dov'è Rialto?», ha chiesto Youssef.",
+   "heard": "Scusi, dove è rialto? Ha chiesto Iusif.",
+   "wer": 0.286
+  },
+  {
+   "id": "starter-una-sera-a-venezia-easier:1:1:0",
+   "text": "L'uomo ha sorriso.",
+   "heard": "Buoma sorriso.",
+   "wer": 0.75
+  },
+  {
+   "id": "starter-una-sera-a-venezia-easier:1:1:1",
+   "text": "«Vuole arrivare presto o vuole vedere Venezia?»",
+   "heard": "Vuole arrivare presto, vuole vedere Venezia.",
+   "wer": 0.143
+  },
+  {
+   "id": "starter-una-sera-a-venezia-easier:1:1:2",
+   "text": "«Voglio vedere Venezia», ha risposto Youssef.",
+   "heard": "Voi obbediri Venezia, a risposto Youssef.",
+   "wer": 0.5
+  },
+  {
+   "id": "starter-una-sera-a-venezia-easier:1:1:3",
+   "text": "«Allora non deve avere fretta.»",
+   "heard": "Allora non deve avere fritta.",
+   "wer": 0.2
+  },
+  {
+   "id": "starter-una-sera-a-venezia-easier:1:2:0",
+   "text": "Il gondoliere gli ha spiegato una strada lunga.",
+   "heard": "Il condolieri li ha spiegato una stada lunga.",
+   "wer": 0.375
+  },
+  {
+   "id": "starter-una-sera-a-venezia-easier:1:2:1",
+   "text": "Youssef ha camminato fino a mezzanotte.",
+   "heard": "Yusefa ha camminato fino a mezzanotte.",
+   "wer": 0.167
+  },
+  {
+   "id": "starter-una-sera-a-venezia-easier:1:2:2",
+   "text": "Quando ha visto il ponte di Rialto, era molto felice.",
+   "heard": "Quando ho visto il ponte di Rialto era molto felice.",
+   "wer": 0.1
+  },
+  {
+   "id": "starter-una-sera-a-venezia-easier:1:2:3",
+   "text": "Era la sera più bella della sua vita.",
+   "heard": "era la sera più bella della sua vita.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-violino-di-cremona:0:0:0",
+   "text": "Nella bottega del maestro Ferri il tempo sembrava scorrere più lentamente.",
+   "heard": "Nella bottega del mestro, Ferri il Tempo sembrava scorrere più lentamente.",
+   "wer": 0.091
+  },
+  {
+   "id": "starter-il-violino-di-cremona:0:0:1",
+   "text": "Sui muri erano appesi violini senza corde, come uccelli che aspettano la primavera.",
+   "heard": "Sui murierano a pesive linei senza corde, come uccelli che aspettano la primavera.",
+   "wer": 0.308
+  },
+  {
+   "id": "starter-il-violino-di-cremona:0:0:2",
+   "text": "Il maestro aveva settantatré anni e lavorava ancora dieci ore al giorno.",
+   "heard": "Il maestro aveva 70 anni e lavorava ancora 10 ore al giorno.",
+   "wer": 0.083
+  },
+  {
+   "id": "starter-il-violino-di-cremona:0:1:0",
+   "text": "Un lunedì di ottobre bussò alla porta un ragazzo di diciannove anni.",
+   "heard": "Un lunedì di ottobre bussò alla porta un ragazzo di 19 anni.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-violino-di-cremona:0:1:1",
+   "text": "Si chiamava Nicolò e voleva imparare il mestiere.",
+   "heard": "Si chiamava Nicolò e voleva imparare il mestiere.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-violino-di-cremona:0:1:2",
+   "text": "«Sai suonare?» gli chiese il maestro.",
+   "heard": "Sai suonare? Io chiese il maestro.",
+   "wer": 0.167
+  },
+  {
+   "id": "starter-il-violino-di-cremona:0:1:3",
+   "text": "«No», ammise Nicolò. «Ma so ascoltare.»",
+   "heard": "No, amici e Nicolò. Ma so ascoltare.",
+   "wer": 0.333
+  },
+  {
+   "id": "starter-il-violino-di-cremona:1:0:0",
+   "text": "Per due anni Nicolò non toccò un solo violino.",
+   "heard": "Per due anni Nicolò non tocò un solo violino.",
+   "wer": 0.111
+  },
+  {
+   "id": "starter-il-violino-di-cremona:1:0:1",
+   "text": "Tagliava il legno, preparava la colla e puliva gli attrezzi.",
+   "heard": "Teggiava il legno, preparava la colla e puliva gli attrezzi.",
+   "wer": 0.1
+  },
+  {
+   "id": "starter-il-violino-di-cremona:1:0:2",
+   "text": "Il maestro gli faceva bussare su ogni tavola di abete e gli chiedeva che cosa sentisse.",
+   "heard": "Il maestro gli faceva bustare su ogni tavola di abete e gli chiedeva che cosa sentisse.",
+   "wer": 0.063
+  },
+  {
+   "id": "starter-il-violino-di-cremona:1:1:0",
+   "text": "Il terzo inverno, finalmente, Nicolò costruì il suo primo violino.",
+   "heard": "Il terzo inverno, finalmente, Nicolò costruì il suo primo violino.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-violino-di-cremona:1:1:1",
+   "text": "Il maestro lo prese in mano, lo girò, lo guardò controluce.",
+   "heard": "Il mestro lo prese in mano, lo giro, lo guardo contro luce.",
+   "wer": 0.455
+  },
+  {
+   "id": "starter-il-violino-di-cremona:1:1:2",
+   "text": "Poi chiamò una violinista che abitava nella stessa strada.",
+   "heard": "Poi chiamo una velinista che abitava nella stessa strada.",
+   "wer": 0.222
+  },
+  {
+   "id": "starter-il-violino-di-cremona:1:2:0",
+   "text": "Quando la donna cominciò a suonare, Nicolò chiuse gli occhi.",
+   "heard": "Quando la donna comincia a suonare, Niccolò chiuse gli occhi.",
+   "wer": 0.2
+  },
+  {
+   "id": "starter-il-violino-di-cremona:1:2:1",
+   "text": "Non sapeva suonare nemmeno una nota, ma riconobbe ogni suono.",
+   "heard": "Non sapeva suonare nemmeno una nota, ma riconobbe ogni suono.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-violino-di-cremona:1:2:2",
+   "text": "«Hai visto?» disse il maestro. «Avevi ragione tu: sapevi ascoltare.»",
+   "heard": "Hai visto? Di semestro. Avevi ragione tu, sapevi ascoltare.",
+   "wer": 0.3
+  },
+  {
+   "id": "starter-il-violino-di-cremona-easier:0:0:0",
+   "text": "Il maestro Ferri costruiva violini a Cremona.",
+   "heard": "il maestro Ferrico Stuivavelini a Cremona.",
+   "wer": 0.429
+  },
+  {
+   "id": "starter-il-violino-di-cremona-easier:0:0:1",
+   "text": "Nella sua bottega c'erano molti violini senza corde.",
+   "heard": "Nella sua bottega c'erano molti velini senza corde.",
+   "wer": 0.111
+  },
+  {
+   "id": "starter-il-violino-di-cremona-easier:0:0:2",
+   "text": "Il maestro aveva settantatré anni, ma lavorava ancora tutto il giorno.",
+   "heard": "Il maestro aveva 73 anni ma lavorava ancora tutto il giorno.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-violino-di-cremona-easier:0:1:0",
+   "text": "Un giorno è arrivato un ragazzo di diciannove anni.",
+   "heard": "Un giorno è arrivato un ragazzo di 19 anni.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-violino-di-cremona-easier:0:1:1",
+   "text": "Si chiamava Nicolò e voleva imparare il mestiere.",
+   "heard": "Si chiamava Nicolò e voleva imparare il mestiere.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-violino-di-cremona-easier:0:1:2",
+   "text": "«Sai suonare?», ha chiesto il maestro.",
+   "heard": "Sai su un'ara, ha chiesto il mestro.",
+   "wer": 0.667
+  },
+  {
+   "id": "starter-il-violino-di-cremona-easier:0:1:3",
+   "text": "«No», ha detto Nicolò. «Ma so ascoltare.»",
+   "heard": "No, ha detto Niccolò. Ma so ascoltare.",
+   "wer": 0.143
+  },
+  {
+   "id": "starter-il-violino-di-cremona-easier:1:0:0",
+   "text": "Per due anni Nicolò non ha toccato un violino.",
+   "heard": "Per due anni Nicolò non ha toccato un violino.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-violino-di-cremona-easier:1:0:1",
+   "text": "Tagliava il legno e puliva gli attrezzi.",
+   "heard": "Taiava il legno e puliva gli attrezzi.",
+   "wer": 0.143
+  },
+  {
+   "id": "starter-il-violino-di-cremona-easier:1:0:2",
+   "text": "Ogni giorno il maestro gli chiedeva: «Che cosa senti?»",
+   "heard": "ogni giorno il maestro Ichidewa. Che cosa senti?",
+   "wer": 0.222
+  },
+  {
+   "id": "starter-il-violino-di-cremona-easier:1:1:0",
+   "text": "Il terzo inverno Nicolò ha costruito il suo primo violino.",
+   "heard": "Il terzo inverno Nicolò ha costruito il suo primo violino.",
+   "wer": 0
+  },
+  {
+   "id": "starter-il-violino-di-cremona-easier:1:1:1",
+   "text": "Il maestro ha chiamato una violinista.",
+   "heard": "Il maestro ha chiamato un avvelinista.",
+   "wer": 0.333
+  },
+  {
+   "id": "starter-il-violino-di-cremona-easier:1:2:0",
+   "text": "Quando la donna ha suonato, Nicolò ha chiuso gli occhi.",
+   "heard": "Quando la donna ha suonato, Nicolò ha chiuso i occhi.",
+   "wer": 0.1
+  },
+  {
+   "id": "starter-il-violino-di-cremona-easier:1:2:1",
+   "text": "Non sapeva suonare, ma conosceva ogni suono.",
+   "heard": "Non sappiava suonare, ma conosceva ogni suono.",
+   "wer": 0.143
+  },
+  {
+   "id": "starter-il-violino-di-cremona-easier:1:2:2",
+   "text": "«Hai visto?», ha detto il maestro. «Sai ascoltare.»",
+   "heard": "Hai visto? Ho detto il maestro. Sai ascoltare.",
+   "wer": 0.125
+  }
+ ],
+ "chapters": [
+  {
+   "book": "starter-caffe-di-marco",
+   "chapter": 0,
+   "wer": 0.111
+  },
+  {
+   "book": "starter-una-nuova-casa",
+   "chapter": 0,
+   "wer": 0.083
+  },
+  {
+   "book": "starter-il-treno-per-napoli",
+   "chapter": 0,
+   "wer": 0.127
+  },
+  {
+   "book": "starter-il-treno-per-napoli",
+   "chapter": 1,
+   "wer": 0.122
+  },
+  {
+   "book": "starter-il-treno-per-napoli-easier",
+   "chapter": 0,
+   "wer": 0.286
+  },
+  {
+   "book": "starter-il-treno-per-napoli-easier",
+   "chapter": 1,
+   "wer": 0.05
+  },
+  {
+   "book": "starter-la-ricetta-della-nonna",
+   "chapter": 0,
+   "wer": 0.147
+  },
+  {
+   "book": "starter-la-ricetta-della-nonna-easier",
+   "chapter": 0,
+   "wer": 0.148
+  },
+  {
+   "book": "starter-al-mercato-di-palermo",
+   "chapter": 0,
+   "wer": 0.108
+  },
+  {
+   "book": "starter-al-mercato-di-palermo",
+   "chapter": 1,
+   "wer": 0.13
+  },
+  {
+   "book": "starter-al-mercato-di-palermo-easier",
+   "chapter": 0,
+   "wer": 0.262
+  },
+  {
+   "book": "starter-al-mercato-di-palermo-easier",
+   "chapter": 1,
+   "wer": 0.16
+  },
+  {
+   "book": "starter-la-lettera-nel-cassetto",
+   "chapter": 0,
+   "wer": 0.185
+  },
+  {
+   "book": "starter-la-lettera-nel-cassetto",
+   "chapter": 1,
+   "wer": 0.095
+  },
+  {
+   "book": "starter-la-lettera-nel-cassetto-easier",
+   "chapter": 0,
+   "wer": 0.136
+  },
+  {
+   "book": "starter-la-lettera-nel-cassetto-easier",
+   "chapter": 1,
+   "wer": 0.077
+  },
+  {
+   "book": "starter-una-sera-a-venezia",
+   "chapter": 0,
+   "wer": 0.186
+  },
+  {
+   "book": "starter-una-sera-a-venezia",
+   "chapter": 1,
+   "wer": 0.222
+  },
+  {
+   "book": "starter-una-sera-a-venezia-easier",
+   "chapter": 0,
+   "wer": 0.102
+  },
+  {
+   "book": "starter-una-sera-a-venezia-easier",
+   "chapter": 1,
+   "wer": 0.203
+  },
+  {
+   "book": "starter-il-violino-di-cremona",
+   "chapter": 0,
+   "wer": 0.132
+  },
+  {
+   "book": "starter-il-violino-di-cremona",
+   "chapter": 1,
+   "wer": 0.158
+  },
+  {
+   "book": "starter-il-violino-di-cremona-easier",
+   "chapter": 0,
+   "wer": 0.158
+  },
+  {
+   "book": "starter-il-violino-di-cremona-easier",
+   "chapter": 1,
+   "wer": 0.121
+  }
+ ],
+ "overall": 0.145
+}
