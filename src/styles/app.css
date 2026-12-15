@@ -261,7 +261,7 @@
   bottom: 0;
   z-index: 20;
   display: flex;
-  justify-content: space-around;
+  justify-content: center;
   padding: 6px calc(var(--safe-right) + 8px) calc(var(--safe-bottom) + 6px) calc(var(--safe-left) + 8px);
   background: color-mix(in srgb, var(--surface-raised) 94%, transparent);
   backdrop-filter: saturate(1.4) blur(14px);
@@ -284,6 +284,13 @@
 }
 .tab[aria-current='page'] {
   color: var(--accent-text);
+}
+
+/* On a wide screen the tabs and the mini player stay with the content column. */
+@media (min-width: 760px) {
+  .mini {
+    inset-inline: calc(50% - 352px);
+  }
 }
 
 /* Mini player */
