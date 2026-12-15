@@ -28,7 +28,12 @@ test('arabic font comparison', async ({ page }, info) => {
   ).join('');
   const rows = FONTS.map(
     ([name], i) => `<p style="font:13px sans-serif;color:#999;margin:14px 0 2px" dir="ltr">${name}</p><p style="font-family:f${i};font-size:20px;line-height:1.8;margin:0">${SAMPLE}</p>`,
-  ).join('') + `<p style="font:13px sans-serif;color:#999;margin:14px 0 2px" dir="ltr">system font</p><p style="font-family:sans-serif;font-size:20px;line-height:1.8;margin:0">${SAMPLE}</p>`;
+  ).join('') + [
+    ['lang ar, locl off', `lang="ar" style="font-feature-settings:'locl' 0`],
+    ['no lang', `lang="" style="`],
+    ['lang fa', `lang="fa" style="`],
+    ['lang ar, ligatures none', `lang="ar" style="font-variant-ligatures:none`],
+  ].map(([label, attrs]) => `<p style="font:13px sans-serif;color:#999;margin:14px 0 2px" dir="ltr">Noto Sans Arabic Variable, ${label}</p><p ${attrs};font-family:f0;font-size:20px;line-height:1.8;margin:0">${SAMPLE}</p>`).join('') + `<p style="font:13px sans-serif;color:#999;margin:14px 0 2px" dir="ltr">system font</p><p style="font-family:sans-serif;font-size:20px;line-height:1.8;margin:0">${SAMPLE}</p>`;
   await page.goto('about:blank');
   await page.setContent(`<html lang="ar" dir="rtl"><head><style>${faces}body{background:#16203a;color:#eee;padding:16px;margin:0}</style></head><body>${rows}</body></html>`);
   await page.evaluate(() => document.fonts.ready);
