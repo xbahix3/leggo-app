@@ -56,3 +56,19 @@
 .cover-lg .cover-title {
   font-size: 19px;
 }
+.cover-image {
+  padding: 0;
+  background: var(--surface-2, #ddd);
+}
+.cover-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+.cover-image .cover-level {
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+}

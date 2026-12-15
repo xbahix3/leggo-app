@@ -123,3 +123,11 @@ export async function removeAudio(bookId: string): Promise<void> {
 export async function removeOriginal(bookId: string): Promise<void> {
   await db.sourceFiles.delete(bookId);
 }
+
+/** Fixes a sentence's text in place. Its id stays, so notes, marks and saved words stay with it. */
+export async function correctSentence(sentenceId: string, text: string): Promise<void> {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (!clean) return;
+  const { sentenceHash } = await import('../doc/hash');
+  await db.sentences.update(sentenceId, { text: clean, hash: sentenceHash(clean) });
+}

@@ -347,7 +347,7 @@ export function ReaderPage() {
           {chapter.blocks.map((block, bi) => {
             const ss = block.sentenceIds.map((id) => sentences.get(id)).filter((s): s is Sentence => Boolean(s));
             return (
-              <div key={bi}>
+              <div key={bi} className={`block block-${block.kind}`}>
                 <p>
                   {ss.map((s, si) => (
                     <span key={s.id}>

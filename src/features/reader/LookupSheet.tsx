@@ -16,6 +16,7 @@ import { saveSentence, saveWord } from '../../core/memory/items';
 import { recordEncounter } from '../../core/memory/encounters';
 import { saveNote, setHighlight, toggleBookmark } from '../../core/memory/annotations';
 import { useToast } from '../../ui/toastStore';
+import { correctSentence } from '../../core/library/library';
 import { Structure } from './Structure';
 
 const COLOURS: Highlight['colour'][] = ['yellow', 'green', 'blue', 'pink'];
@@ -50,15 +51,16 @@ export function LookupSheet({ sentence, token, onClose }: { sentence: Sentence |
   const sid = sentence?.id ?? '';
   const extra = useLiveQuery(async () => {
     if (!sid) return null;
-    const [note, leggoNote, highlight, bookmark, savedSentence, savedLemmas] = await Promise.all([
+    const [note, leggoNote, highlight, bookmark, savedSentence, savedLemmas, book] = await Promise.all([
       db.notes.where('sentenceId').equals(sid).first(),
       db.leggoNotes.get(sid),
       db.highlights.where('sentenceId').equals(sid).first(),
       db.bookmarks.where('sentenceId').equals(sid).first(),
       db.items.where('sentenceId').equals(sid).filter((i) => i.type === 'sentence' && !i.deletedAt).first(),
-      db.items.filter((i) => i.type === 'word' && !i.deletedAt).toArray()
+      db.items.filter((i) => i.type === 'word' && !i.deletedAt).toArray(),
+      db.books.get(sentence?.bookId ?? '')
     ]);
-    return { note, leggoNote, highlight, bookmark, savedSentence, saved: new Set(savedLemmas.map((i) => i.lemmaId)) };
+    return { note, leggoNote, highlight, bookmark, savedSentence, saved: new Set(savedLemmas.map((i) => i.lemmaId)), imported: book?.source === 'import' };
   }, [sid]);
 
   useEffect(() => {
@@ -229,7 +231,57 @@ export function LookupSheet({ sentence, token, onClose }: { sentence: Sentence |
             </button>
           )}
         </div>
+        {extra?.imported ? <CorrectText key={sentence.id} sentence={sentence} /> : null}
       </section>
     </Sheet>
+  );
+}
+
+/** For imported books: fix a recognition or typing mistake in place, with the original photos to compare. */
+function CorrectText({ sentence }: { sentence: Sentence }) {
+  const t = useT();
+  const toast = useToast((s) => s.show);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(sentence.text);
+  const [showPages, setShowPages] = useState(false);
+  const pages = useLiveQuery(async () => (await db.sourceFiles.get(sentence.bookId))?.pages ?? [], [sentence.bookId]);
+  const urls = useMemo(() => (showPages ? (pages ?? []).map((b) => URL.createObjectURL(b)) : []), [pages, showPages]);
+  useEffect(() => () => urls.forEach((u) => URL.revokeObjectURL(u)), [urls]);
+
+  if (!editing) {
+    return (
+      <div className="lk-actions" style={{ marginTop: 12 }}>
+        <button className="btn btn-small" onClick={() => setEditing(true)}>
+          <Icon name="text" size={16} /> {t('correctText')}
+        </button>
+      </div>
+    );
+  }
+  return (
+    <div style={{ marginTop: 12 }}>
+      <label className="caption" htmlFor="correct-input">{t('correctHint')}</label>
+      <textarea id="correct-input" className="note-input" lang="it" dir="ltr" value={draft} onChange={(e) => setDraft(e.target.value)} />
+      <div className="lk-actions">
+        <button
+          className="btn btn-small btn-primary"
+          disabled={!draft.trim() || draft.trim() === sentence.text}
+          onClick={() => void correctSentence(sentence.id, draft).then(() => {
+            setEditing(false);
+            toast(t('corrected'));
+          })}
+        >
+          {t('save')}
+        </button>
+        <button className="btn btn-small" onClick={() => setEditing(false)}>{t('cancel')}</button>
+        {pages?.length ? (
+          <button className="btn btn-small" aria-expanded={showPages} onClick={() => setShowPages((v) => !v)}>{t('showOriginal')}</button>
+        ) : null}
+      </div>
+      {showPages ? (
+        <div className="original-pages">
+          {urls.map((u, i) => <img key={u} src={u} alt={t('photoN').replace('{n}', String(i + 1))} />)}
+        </div>
+      ) : null}
+    </div>
   );
 }

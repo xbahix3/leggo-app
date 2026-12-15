@@ -1,4 +1,7 @@
+import { useEffect, useMemo } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
 import type { Book } from '../core/doc/model';
+import { db } from '../core/store/db';
 import './cover.css';
 
 /** Generated covers: a shared grid, the title in the reading font, a level badge and a geometric emblem. */
@@ -13,9 +16,28 @@ const EMBLEMS = [
   'M50 18 C66 30 66 45 56 52 C70 60 66 80 50 82 C34 80 30 60 44 52 C34 45 34 30 50 18 Z' // violin body
 ];
 
-export function Cover({ book, size = 'md' }: { book: Pick<Book, 'title' | 'level' | 'cover' | 'author'>; size?: 'sm' | 'md' | 'lg' }) {
+/** An imported book's own cover picture, when it has one. */
+function useCoverUrl(bookId: string | undefined, has: boolean | undefined): string | null {
+  const blob = useLiveQuery(async () => (bookId && has ? ((await db.covers.get(bookId))?.blob ?? null) : null), [bookId, has]);
+  const url = useMemo(() => (blob ? URL.createObjectURL(blob) : null), [blob]);
+  useEffect(() => () => {
+    if (url) URL.revokeObjectURL(url);
+  }, [url]);
+  return url;
+}
+
+export function Cover({ book, size = 'md' }: { book: Pick<Book, 'title' | 'level' | 'cover' | 'author'> & Partial<Pick<Book, 'id' | 'hasCover'>>; size?: 'sm' | 'md' | 'lg' }) {
+  const url = useCoverUrl(book.id, book.hasCover);
   const hue = book.cover.hue;
   const emblem = EMBLEMS[book.cover.emblem % EMBLEMS.length]!;
+  if (url) {
+    return (
+      <div className={`cover cover-${size} cover-image`} role="img" aria-label={`${book.title}, ${book.level}`}>
+        <img src={url} alt="" />
+        <span className="cover-level">{book.level}</span>
+      </div>
+    );
+  }
   return (
     <div
       className={`cover cover-${size}`}

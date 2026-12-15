@@ -14,6 +14,8 @@ import { PractisePage } from '../features/words/PractisePage';
 import { ReviewPage } from '../features/words/ReviewPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { SourcesPage } from '../features/settings/SourcesPage';
+import { StoragePage } from '../features/settings/StoragePage';
+import { ImportPage } from '../features/import/ImportPage';
 import { VoiceStudioPage } from '../features/voice-studio/VoiceStudioPage';
 import { WelcomePage } from '../features/onboarding/WelcomePage';
 import { PlayerPage } from '../features/player/PlayerPage';
@@ -47,6 +49,8 @@ const router = createHashRouter([
       { path: '/practise', element: <PractisePage /> },
       { path: '/settings', element: <SettingsPage /> },
       { path: '/settings/sources', element: <SourcesPage /> },
+      { path: '/settings/storage', element: <StoragePage /> },
+      { path: '/import', element: <ImportPage /> },
       { path: '/voices', element: <VoiceStudioPage /> },
       { path: '*', element: <Navigate to="/" replace /> }
     ]

@@ -313,3 +313,40 @@
   gap: 2px;
   font-size: 15px;
 }
+/* Imported books keep some of their shape: headings, quotes, verse and lists. */
+.reading .block-h > p:first-child {
+  font-weight: 650;
+  font-size: 1.05em;
+  margin-top: 1.4em;
+}
+.reading .block-quote > p:first-child {
+  border-inline-start: 3px solid var(--hairline);
+  padding-inline-start: 0.9em;
+  font-style: italic;
+}
+.reading .block-verse > p:first-child > span,
+.reading .block-list > p:first-child > span {
+  display: block;
+}
+.reading .block-verse > p:first-child {
+  padding-inline-start: 1.2em;
+}
+.reading .block-list > p:first-child > span {
+  position: relative;
+  padding-inline-start: 1.1em;
+}
+.reading .block-list > p:first-child > span::before {
+  content: '•';
+  position: absolute;
+  inset-inline-start: 0;
+}
+.original-pages {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.original-pages img {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--hairline);
+}

@@ -134,6 +134,12 @@ export function SettingsPage() {
               if (f) void onRestore(f);
             }}
           />
+          <div className="list" style={{ marginTop: 12 }}>
+            <Link to="/settings/storage" className="list-row">
+              <span className="grow">{t('storageBooks')}</span>
+              <span className="chev flip-rtl"><Icon name="forward" size={18} /></span>
+            </Link>
+          </div>
           <p className="caption" style={{ margin: '8px 4px 0' }}>
             {t('storage')}: {storage?.usage !== undefined ? formatBytes(storage.usage) : '…'} · {storage?.persisted ? t('persistent') : t('notPersistent')}
           </p>
