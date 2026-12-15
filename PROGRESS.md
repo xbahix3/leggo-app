@@ -61,6 +61,7 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 - Hash router, so the app works from any static folder and offline.
 - The system voice is used only for instant playback; it stops when the screen locks. Locked listening needs prepared audio (M0, M3, M4).
 - Screenshots come from CI (GitHub Actions, WebKit at the six brief widths), because this build environment has no browser.
+- Arabic typeface: Noto Sans Arabic (Dec 15, at your request) instead of Noto Naskh Arabic, with taller lines. Arabic screens are also captured in Chromium at 390 px.
 
 ## Outstanding work
 
@@ -81,6 +82,7 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 
 - `npm audit` reports 4 moderate advisories in build-time tooling (workbox-build → glob/minimatch). None ship to the app. `npm audit --omit=dev`: 0.
 - WebKit in CI is not iPhone Safari; real-device checks are listed separately below.
+- WebKit in CI drops the dots under a final ي (في shows as فى) and misplaces some vowel marks with every web font tried (Noto Sans Arabic variable and static, woff and woff2, IBM Plex Sans Arabic), whatever the language tag or font features. The same fonts are correct in Chromium, and WebKit draws the same text correctly with a font installed on the machine, so this looks like the Linux test browser's web-font handling, not the font. The Chromium Arabic screenshots are the faithful ones until an iPhone check.
 
 ## Test results
 
@@ -96,7 +98,7 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 
 ### Real iPhone verification
 
-None yet. Waiting on M0 hosting.
+None yet. Waiting on M0 hosting. To check first: Arabic text in Safari (في with its two dots, vowel marks in place).
 
 Fixed after reading the screenshots: an ordinary word that matched a dictionary entry exactly was labelled "name"; Italian sentences inside the Arabic interface now stay left-to-right so their punctuation sits in the right place.
 
