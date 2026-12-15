@@ -6,12 +6,15 @@ import { Cover } from '../../ui/Cover';
 import { Icon } from '../../ui/Icon';
 import { Sheet } from '../../ui/Sheet';
 import { TopBar } from '../../ui/TopBar';
-import { useT } from '../../app/i18n';
+import { fill, useT } from '../../app/i18n';
 import { useSettings } from '../../app/settings';
 import { useToast } from '../../ui/toastStore';
 import { parseSentenceId } from '../../core/doc/model';
 import { createCollection, deleteBook, setArchived, setInCollection } from '../../core/library/library';
+import { bookWeather, weatherBand } from '../../core/memory/chapters';
+import { getDictionary } from '../../core/lang/load';
 import '../import/import.css';
+import './weather.css';
 
 export function BookPage() {
   const { bookId = '' } = useParams();
@@ -19,7 +22,9 @@ export function BookPage() {
   const navigate = useNavigate();
   const toast = useToast((s) => s.show);
   const lang = useSettings((s) => s.uiLang);
+  const level = useSettings((s) => s.level);
   const [sheet, setSheet] = useState<'collections' | 'delete' | null>(null);
+  const weather = useLiveQuery(() => bookWeather(bookId, getDictionary(), level), [bookId, level]);
   const data = useLiveQuery(async () => {
     const book = await db.books.get(bookId);
     const chapters = await db.chapters.where('bookId').equals(bookId).sortBy('idx');
@@ -72,12 +77,37 @@ export function BookPage() {
           <button className="btn btn-small" onClick={() => void toggleArchive()}>
             <Icon name="download" size={18} /> {book.archived ? t('unarchive') : t('archive')}
           </button>
+          <button className="btn btn-small" onClick={() => void navigate(`/session/${book.id}?c=${Math.max(0, currentChapter)}`)}>
+            <Icon name="replay" size={18} /> {t('alr')}
+          </button>
           {imported ? (
             <button className="btn btn-small btn-danger" onClick={() => setSheet('delete')}>
               <Icon name="trash" size={18} /> {t('deleteBook')}
             </button>
           ) : null}
         </div>
+        {weather && weather.length > 1 ? (
+          <section className="section weather" aria-labelledby="weather-h">
+            <div className="section-head"><h2 id="weather-h">{t('weatherTitle')}</h2></div>
+            <div className="weather-strip" role="list">
+              {weather.map((w) => (
+                <Link
+                  key={w.chapter}
+                  role="listitem"
+                  to={`/read/${book.id}?c=${w.chapter}`}
+                  className={`wx band-${weatherBand(w.ratio)}${w.chapter === currentChapter ? ' here' : ''}`}
+                  aria-label={fill(t('chapterFamiliar'), { n: w.chapter + 1, p: Math.round(w.ratio * 100) })}
+                  title={fill(t('chapterFamiliar'), { n: w.chapter + 1, p: Math.round(w.ratio * 100) })}
+                />
+              ))}
+            </div>
+            <div className="weather-legend caption" aria-hidden="true">
+              <span><i className="wx band-0" /> {t('weatherEasy')}</span>
+              <span>{t('weatherHard')} <i className="wx band-4" /></span>
+            </div>
+            <p className="caption" style={{ marginTop: 6 }}>{t('weatherNote')}</p>
+          </section>
+        ) : null}
         <section className="section">
           <div className="section-head"><h2>{t('chapters')}</h2></div>
           <div className="list">
@@ -86,6 +116,7 @@ export function BookPage() {
                 <span className="caption" style={{ width: 22 }}>{c.idx + 1}</span>
                 <span className="grow it" lang="it">{c.title}</span>
                 {c.idx === currentChapter ? <span className="caption">{t('readingPosition')}</span> : null}
+                {weather?.[c.idx] ? <span className={`wx wx-dot band-${weatherBand(weather[c.idx]!.ratio)}`} aria-label={`${Math.round(weather[c.idx]!.ratio * 100)}%`} /> : null}
                 <span className="chev flip-rtl"><Icon name="forward" size={18} /></span>
               </Link>
             ))}

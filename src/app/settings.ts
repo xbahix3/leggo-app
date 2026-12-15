@@ -18,6 +18,12 @@ export interface Settings {
   showTranslationsByDefault: boolean;
   /** Which voice reads books without prepared narration, when Paola is on the phone. */
   ownVoice: 'device' | 'system';
+  /** Where the app opens: Today, the last book you read, or what you last listened to. */
+  openTo: 'today' | 'book' | 'listen';
+  /** Nebbia: during read-along, blur every word you already know. */
+  nebbia: boolean;
+  /** Ponte layer: underline words from Arabic, false friends and look-alikes in the reader. */
+  ponteLayer: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -32,7 +38,10 @@ export const DEFAULT_SETTINGS: Settings = {
   onboarded: false,
   level: 'A2',
   showTranslationsByDefault: false,
-  ownVoice: 'device'
+  ownVoice: 'device',
+  openTo: 'today',
+  nebbia: false,
+  ponteLayer: false
 };
 
 interface SettingsState extends Settings {

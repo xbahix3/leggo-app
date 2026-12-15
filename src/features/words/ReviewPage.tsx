@@ -5,6 +5,7 @@ import { db, type CardRow, type Item } from '../../core/store/db';
 import { gradeCard, GRADES } from '../../core/memory/cards';
 import { buildSession, sessionCount } from '../../core/memory/queue';
 import { getDictionary } from '../../core/lang/load';
+import { phraseByKey } from '../../core/lang/frasario';
 import { playSentence, stopSentence } from '../../core/audio/sentenceAudio';
 import { tokenize } from '../../core/doc/segment';
 import { analyse } from '../../core/lang/lemmatize';
@@ -121,6 +122,10 @@ export function ReviewPage() {
                   {shown ? (
                     <>
                       <p className="front" style={{ fontSize: 22 }} lang="it">{current.item.text}</p>
+                      {current.item.type === 'phrase' && phraseByKey(current.item.text) ? (
+                        <p style={{ fontSize: 18 }} lang={lang}>{phraseByKey(current.item.text)?.[lang]}</p>
+                      ) : null}
+                      {current.item.type === 'phrase' && current.sentence ? <p className="context" lang="it">{current.sentence.text}</p> : null}
                       <p lang={lang}>{lang === 'ar' ? current.sentence?.ar : current.sentence?.en}</p>
                     </>
                   ) : null}

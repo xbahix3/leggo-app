@@ -16,6 +16,8 @@ import { saveSentence, saveWord } from '../../core/memory/items';
 import { recordEncounter } from '../../core/memory/encounters';
 import { saveNote, setHighlight, toggleBookmark } from '../../core/memory/annotations';
 import { useToast } from '../../ui/toastStore';
+import { ponteFor } from '../../core/lang/ponte';
+import { PonteNoteView } from '../learn/PonteNote';
 import { correctSentence } from '../../core/library/library';
 import { Structure } from './Structure';
 
@@ -124,9 +126,7 @@ export function LookupSheet({ sentence, token, onClose }: { sentence: Sentence |
                     </>
                   )}
                   <p className="caption" style={{ marginTop: 4 }}>{tags.map((tg) => formLabel(tg, lang)).join(' · ')}</p>
-                  {lemma.ponte ? (
-                    <p className="lk-ponte"><b>{t('bridge')}:</b> <span lang="ar">{lemma.ponte}</span></p>
-                  ) : null}
+                  {ponteFor(lemma).map((n, i) => <PonteNoteView key={i} note={n} />)}
                   <div className="lk-actions">
                     <button
                       className={saved ? 'btn btn-small' : 'btn btn-small btn-primary'}

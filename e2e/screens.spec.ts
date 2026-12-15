@@ -242,3 +242,144 @@ test('import screens', async ({ page, browser, browserName }, info) => {
     await shot('36-photo-check');
   }
 });
+
+// M7: Today, progress and the differentiators.
+test('learning screens', async ({ page, browserName }, info) => {
+  test.skip(browserName !== 'webkit', 'screenshots come from WebKit');
+  test.setTimeout(180_000);
+  const width = info.project.name.replace('webkit-', '');
+  const shot = (name: string) => page.screenshot({ path: `preview-screenshots/${MILESTONE}/${width}/${name}.png` });
+  const DAY = 86400000;
+  const ago = (days: number, extraMin = 0) => new Date(Date.now() - days * DAY - extraMin * 60_000).toISOString();
+
+  await onboard(page);
+  const caffe = 'starter-caffe-di-marco';
+  const casa = 'starter-una-nuova-casa';
+  // Eight weeks of use, so the progress page has something true to show.
+  const sessions = [];
+  for (let d = 1; d < 56; d += 2) {
+    sessions.push({ bookId: caffe, mode: 'read', startedAt: ago(d, 30), endedAt: ago(d), sentencesCovered: 20, seconds: 600 + ((d * 137) % 900) });
+    if (d % 3 === 0) sessions.push({ bookId: casa, mode: 'listen', startedAt: ago(d, 20), endedAt: ago(d, 1), sentencesCovered: 15, seconds: 420 + ((d * 71) % 600) });
+  }
+  await putRows(page, 'sessions', sessions);
+  const known = ['caffè', 'bar', 'mattina', 'casa', 'cucina', 'bagno', 'giorno', 'sera', 'treno', 'amico', 'strada', 'finestra', 'pane', 'acqua', 'libro', 'lettera', 'nonna', 'ricetta', 'mercato', 'pesce', 'violino', 'maestro'];
+  await putRows(
+    page,
+    'knowledge',
+    known.map((lemmaId, i) => ({ lemmaId, status: 'known', lookups: 3, firstSeenAt: ago(60), lastSeenAt: ago(i % 7), knownSource: 'review', knownAt: ago((i * 5) % 55) }))
+  );
+  await putRows(page, 'knowledge', ['banco', 'cornetto', 'zucchero'].map((lemmaId) => ({ lemmaId, status: 'learning', lookups: 4, firstSeenAt: ago(10), lastSeenAt: ago(1) })));
+  const lookups = [];
+  for (const lemmaId of ['banco', 'cornetto', 'zucchero', 'mattina', 'finestra'])
+    for (let d = 1; d <= 4; d++) lookups.push({ sentenceId: `${caffe}:0:0:${d}`, bookId: caffe, lemmaId, kind: 'lookup', mode: 'read', at: ago(d * 3) });
+  await putRows(page, 'encounters', lookups);
+  await putRows(page, 'reviewLogs', Array.from({ length: 64 }, (_, i) => ({ cardId: `c${i % 9}`, rating: i % 6 === 0 ? 1 : 3, at: ago(i % 25), durationMs: 4000 })));
+  await putRows(page, 'meta', [
+    { key: `firstRead:${caffe}:0`, value: { at: ago(9), ratio: 0.71 } },
+    { key: `firstRead:${caffe}:1`, value: { at: ago(6), ratio: 0.78 } }
+  ]);
+  await putRows(page, 'positions', [{ bookId: casa, mode: 'read', sentenceId: `${casa}:0:0:0`, at: ago(2) }]);
+
+  await page.goto('./#/');
+  await page.getByText('Rileggi: read it again').waitFor({ timeout: 8000 }).catch(() => undefined);
+  await page.waitForTimeout(400);
+  await shot('37-today');
+  await page.mouse.wheel(0, 700);
+  await page.waitForTimeout(300);
+  await shot('38-today-lower');
+  await page.goto('./#/progress');
+  await page.waitForTimeout(500);
+  await shot('39-progress');
+  await page.mouse.wheel(0, 800);
+  await page.waitForTimeout(300);
+  await shot('40-progress-lower');
+  await page.goto('./#/book/starter-il-violino-di-cremona');
+  await page.locator('.weather-strip').waitFor({ timeout: 8000 }).catch(() => undefined);
+  await page.locator('.weather-strip').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  await shot('41-book-difficulty-strip');
+
+  await page.goto(`./#/read/${caffe}?c=0`);
+  await tapWord(page, 'caffè');
+  await page.waitForTimeout(400);
+  await shot('42-ponte-from-arabic');
+  await page.keyboard.press('Escape');
+  await page.goto(`./#/read/${casa}?c=0`);
+  await tapWord(page, 'camera');
+  await page.waitForTimeout(400);
+  await shot('43-ponte-false-friend');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Reading text' }).click();
+  await page.getByRole('switch', { name: 'Ponte marks' }).click();
+  await page.waitForTimeout(200);
+  await shot('44-reader-text-settings');
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(300);
+  await shot('45-reader-ponte-marks');
+  await page.goto('./#/ponte');
+  await page.waitForTimeout(300);
+  await shot('46-ponte-list');
+  await page.goto('./#/frasario');
+  await page.locator('.phrase-card').first().waitFor({ timeout: 8000 }).catch(() => undefined);
+  await page.waitForTimeout(300);
+  await shot('47-frasario');
+  await page.goto('./#/words');
+  await page.waitForTimeout(300);
+  await shot('48-words-more-ways');
+
+  await page.goto(`./#/session/${caffe}?c=0`);
+  await page.waitForTimeout(400);
+  await shot('49-session-listen');
+  await page.getByRole('button', { name: 'What?' }).click();
+  await page.getByRole('button', { name: 'What?' }).click();
+  await page.getByRole('button', { name: 'What?' }).click();
+  await page.getByRole('button', { name: 'Next step' }).click();
+  await page.getByRole('button', { name: 'Next step' }).click();
+  await page.getByRole('button', { name: 'What?' }).click();
+  await page.getByRole('button', { name: 'Finish' }).click();
+  await page.waitForTimeout(300);
+  await shot('50-session-result');
+
+  await page.goto('./#/settings');
+  await page.getByRole('radiogroup', { name: 'When Leggo opens' }).scrollIntoViewIfNeeded();
+  await page.waitForTimeout(200);
+  await shot('51-settings-open-to');
+
+  // Nebbia needs the narration playing; open-source WebKit builds may not decode it.
+  await page.getByRole('switch', { name: 'Nebbia (fog)' }).click();
+  await page.goto(`./#/listen/${caffe}`);
+  await page.locator('.player-note.ok').waitFor({ timeout: 15000 }).catch(() => undefined);
+  await page.locator('.play-btn').click();
+  const playing = await page
+    .getByText(/^[2-9] \/ 16$/)
+    .waitFor({ timeout: 10000 })
+    .then(() => true)
+    .catch(() => false);
+  if (playing) {
+    await page.goto(`./#/read/${caffe}?c=0`);
+    await page.locator('.reading.fog').waitFor({ timeout: 5000 }).catch(() => undefined);
+    await page.locator('.sent').nth(2).click();
+    await page.waitForTimeout(250);
+    await shot('52-nebbia');
+    await page.goto(`./#/listen/${caffe}`);
+    await page.locator('.play-btn').click();
+  }
+
+  // The same in Arabic.
+  await page.goto('./#/settings');
+  await page.getByRole('radio', { name: 'العربيّة' }).click();
+  await page.goto('./#/');
+  await page.waitForTimeout(500);
+  await shot('ar-8-today');
+  await page.goto(`./#/read/${caffe}?c=0`);
+  await tapWord(page, 'caffè');
+  await page.waitForTimeout(400);
+  await shot('ar-9-ponte');
+  await page.keyboard.press('Escape');
+  await page.goto('./#/progress');
+  await page.waitForTimeout(400);
+  await shot('ar-10-progress');
+  await page.goto('./#/frasario');
+  await page.waitForTimeout(400);
+  await shot('ar-11-frasario');
+});

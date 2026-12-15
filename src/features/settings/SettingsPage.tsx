@@ -100,6 +100,23 @@ export function SettingsPage() {
               <span className="grow">{t('showTranslation')}</span>
               <Toggle checked={s.showTranslationsByDefault} onChange={(v) => s.set('showTranslationsByDefault', v)} label={t('showTranslation')} />
             </div>
+            <div className="list-row">
+              <span className="grow">{t('ponteLayer')}</span>
+              <Toggle checked={s.ponteLayer} onChange={(v) => s.set('ponteLayer', v)} label={t('ponteLayer')} />
+            </div>
+            <div className="list-row">
+              <span className="grow">{t('nebbia')}</span>
+              <Toggle checked={s.nebbia} onChange={(v) => s.set('nebbia', v)} label={t('nebbia')} />
+            </div>
+          </div>
+        </section>
+
+        <section className="settings-group">
+          <h2>{t('openTo')}</h2>
+          <div className="segmented" role="radiogroup" aria-label={t('openTo')}>
+            {([['today', 'openToday'], ['book', 'openBook'], ['listen', 'openListen']] as const).map(([v, label]) => (
+              <button key={v} role="radio" aria-checked={s.openTo === v} onClick={() => s.set('openTo', v)}>{t(label)}</button>
+            ))}
           </div>
         </section>
 

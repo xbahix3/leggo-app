@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../../core/store/db';
 import { sessionCount } from '../../core/memory/queue';
@@ -61,6 +61,27 @@ export function WordsPage() {
           </button>
         </div>
       ) : null}
+
+      <nav className="section" aria-labelledby="learn-h">
+        <div className="section-head"><h2 id="learn-h">{t('learnTools')}</h2></div>
+        <div className="list learn-links">
+          <Link to="/progress" className="list-row">
+            <Icon name="chart" size={20} />
+            <span className="grow">{t('progress')}</span>
+            <span className="chev flip-rtl"><Icon name="forward" size={18} /></span>
+          </Link>
+          <Link to="/frasario" className="list-row">
+            <Icon name="words" size={20} />
+            <span className="grow">{t('frasario')}</span>
+            <span className="chev flip-rtl"><Icon name="forward" size={18} /></span>
+          </Link>
+          <Link to="/ponte" className="list-row">
+            <Icon name="bridge" size={20} />
+            <span className="grow">Ponte</span>
+            <span className="chev flip-rtl"><Icon name="forward" size={18} /></span>
+          </Link>
+        </div>
+      </nav>
 
       {fresh?.length ? (
         <section className="section" aria-labelledby="fresh-h">

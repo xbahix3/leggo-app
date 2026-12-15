@@ -4,6 +4,7 @@ import type { Sentence } from '../../core/doc/model';
 import { speak, stopSpeaking } from '../../core/audio/speech';
 import { chapterNarration, isBookReady, markAt, narrationBlob, prepareBook, type ChapterNarration } from '../../core/audio/narration';
 import { recordEncounter } from '../../core/memory/encounters';
+import { logActivity } from '../../core/memory/activity';
 import { saveSentence } from '../../core/memory/items';
 import { normaliseForSpeech } from '../../core/lang/normalise';
 import { lexiconFor } from '../../core/lang/lexicon';
@@ -329,3 +330,31 @@ onChapterRendered((bookId, chapter) => {
   if (p.bookId !== bookId || p.chapter !== chapter || p.engine === 'file' || p.playing) return;
   void p.open(bookId, chapter, p.sentences[p.index]?.id);
 });
+
+// Listening time (F-TD-02): counted only while audio plays, written every 15 seconds and on pause.
+{
+  let since: number | null = null;
+  let book: string | undefined;
+  let timer: ReturnType<typeof setInterval> | undefined;
+  const flush = () => {
+    if (since === null || !book) return;
+    const secs = Math.round((Date.now() - since) / 1000);
+    since = Date.now();
+    if (secs > 0) void logActivity(book, 'listen', Math.min(secs, 60));
+  };
+  usePlayer.subscribe((s) => {
+    const on = s.playing && Boolean(s.bookId);
+    if (on && since === null) {
+      since = Date.now();
+      book = s.bookId;
+      timer = setInterval(flush, 15_000);
+    } else if (!on && since !== null) {
+      flush();
+      since = null;
+      clearInterval(timer);
+    } else if (on && s.bookId !== book) {
+      flush();
+      book = s.bookId;
+    }
+  });
+}

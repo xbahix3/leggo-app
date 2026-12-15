@@ -44,6 +44,8 @@ export interface HelpWord {
   lemmaId: string;
   lemma: string;
   count: number;
+  /** The first sentence of the chapter that uses it, so a saved word has its context. */
+  sentenceId: string;
 }
 
 /**
@@ -53,6 +55,7 @@ export interface HelpWord {
 export async function wordsThatHelp(bookId: string, chapter: number, dict: Dictionary, level: Level, limit = 12): Promise<{ words: HelpWord[]; before: number; after: number }> {
   const [sentences, knowledge] = await Promise.all([db.sentences.where('[bookId+chapter]').equals([bookId, chapter]).toArray(), knowledgeMap()]);
   const counts = new Map<string, number>();
+  const firstSeen = new Map<string, string>();
   let total = 0;
   let familiar = 0;
   for (const s of sentences)
@@ -65,12 +68,15 @@ export async function wordsThatHelp(bookId: string, chapter: number, dict: Dicti
       }
       total++;
       if (isFamiliar(first.lemma.id, dict, knowledge, level)) familiar++;
-      else counts.set(first.lemma.id, (counts.get(first.lemma.id) ?? 0) + 1);
+      else {
+        counts.set(first.lemma.id, (counts.get(first.lemma.id) ?? 0) + 1);
+        if (!firstSeen.has(first.lemma.id)) firstSeen.set(first.lemma.id, s.id);
+      }
     }
   const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, limit);
   const gained = ranked.reduce((n, [, c]) => n + c, 0);
   return {
-    words: ranked.map(([lemmaId, count]) => ({ lemmaId, lemma: dict.lemmas.get(lemmaId)?.lemma ?? lemmaId, count })),
+    words: ranked.map(([lemmaId, count]) => ({ lemmaId, lemma: dict.lemmas.get(lemmaId)?.lemma ?? lemmaId, count, sentenceId: firstSeen.get(lemmaId) ?? '' })),
     before: total ? familiar / total : 0,
     after: total ? (familiar + gained) / total : 0
   };

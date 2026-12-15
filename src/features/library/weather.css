@@ -1,0 +1,49 @@
+/* The difficulty strip (F-DF-01). Each band differs in pattern as well as shade. */
+.weather-strip {
+  display: flex;
+  gap: 3px;
+  margin-top: 8px;
+}
+.wx {
+  display: inline-block;
+  flex: 1 1 0;
+  min-width: 6px;
+  height: 28px;
+  border-radius: 4px;
+  border: 1px solid var(--hairline);
+}
+.wx.here {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.wx.band-0 {
+  background: var(--surface-raised);
+}
+.wx.band-1 {
+  background: radial-gradient(var(--ink-muted) 1px, transparent 1.5px) 0 0 / 6px 6px, var(--surface-raised);
+}
+.wx.band-2 {
+  background: repeating-linear-gradient(90deg, var(--ink-muted) 0 1px, transparent 1px 5px), var(--highlight);
+}
+.wx.band-3 {
+  background: repeating-linear-gradient(135deg, var(--ink-muted) 0 2px, transparent 2px 5px), var(--highlight);
+}
+.wx.band-4 {
+  background: repeating-linear-gradient(135deg, var(--ink) 0 2px, transparent 2px 4px), repeating-linear-gradient(45deg, var(--ink) 0 2px, transparent 2px 4px), var(--highlight);
+}
+.weather-legend {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+.weather-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.weather-legend .wx,
+.wx-dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}

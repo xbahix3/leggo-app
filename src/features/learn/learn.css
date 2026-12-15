@@ -1,0 +1,77 @@
+.phrase-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.phrase-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.phrase-head h2 {
+  font-family: var(--font-read);
+  font-size: 20px;
+}
+.phrase-card blockquote {
+  font-family: var(--font-read);
+  margin: 6px 0 0;
+  padding-inline-start: 10px;
+  border-inline-start: 3px solid var(--hairline);
+}
+.ponte-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+/* Same shapes as the reader's underlines, so the badge and the mark match. */
+.ponte-arabic {
+  color: var(--accent-text);
+  border-style: dotted;
+}
+.ponte-false {
+  color: var(--ink);
+  border-style: double;
+  border-width: 3px;
+}
+.ponte-cognate {
+  color: var(--ink-muted);
+  border-style: dashed;
+}
+.ponte-row {
+  align-items: flex-start;
+  gap: 10px;
+}
+.alr-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 12px 0;
+}
+.alr-step {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-control);
+  padding: 8px;
+  text-align: center;
+  font-size: 13px;
+}
+.alr-step[aria-current='step'] {
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.alr-step.done {
+  background: var(--surface-sunken);
+}
+.alr-what {
+  width: 100%;
+  min-height: 72px;
+  font-size: 20px;
+}
+.alr-result {
+  font-size: 18px;
+}

@@ -1,13 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, nowIso } from '../../core/store/db';
-import type { Sentence, Token } from '../../core/doc/model';
+import { db, nowIso, type Knowledge } from '../../core/store/db';
+import type { Level, Sentence, Token } from '../../core/doc/model';
 import { parseSentenceId } from '../../core/doc/model';
 import { tokenize } from '../../core/doc/segment';
 import { getDictionary } from '../../core/lang/load';
 import { analyse } from '../../core/lang/lemmatize';
 import { recordEncounter } from '../../core/memory/encounters';
+import { isFamiliar } from '../../core/memory/coverage';
+import { noteChapterFinished } from '../../core/memory/chapters';
+import { ponteMark } from '../../core/lang/ponte';
+import { useReadingTime } from './useReadingTime';
 import { TopBar } from '../../ui/TopBar';
 import { Icon } from '../../ui/Icon';
 import { Sheet } from '../../ui/Sheet';
@@ -37,6 +41,9 @@ export function ReaderPage() {
   const readerLeading = useSettings((s) => s.readerLeading);
   const paged = useSettings((s) => s.readerMode) === 'paged';
   const settingsLoaded = useSettings((s) => s.loaded);
+  const nebbia = useSettings((s) => s.nebbia);
+  const ponteLayer = useSettings((s) => s.ponteLayer);
+  const level = useSettings((s) => s.level);
 
   const saved = useLiveQuery(() => db.positions.get([bookId, 'read']), [bookId]);
   const paramChapter = params.get('c');
@@ -44,6 +51,14 @@ export function ReaderPage() {
   const chapterIdx = paramChapter !== null ? Number(paramChapter) : saved ? parseSentenceId(saved.sentenceId).chapter : saved === undefined ? 0 : 0;
   // Read-along: the sentence the player is on, when it plays this chapter.
   const listeningSid = usePlayer((s) => (s.bookId === bookId && s.chapter === chapterIdx && s.playing ? s.sentences[s.index]?.id : undefined));
+  // Nebbia only while Leggo is reading this chapter aloud.
+  const fog = nebbia && listeningSid !== undefined;
+  // Sentences cleared of fog, for this chapter only.
+  const chapterKey = `${bookId}:${chapterIdx}`;
+  const [clearedState, setClearedState] = useState<{ key: string; ids: Set<string> }>({ key: '', ids: new Set() });
+  const cleared = clearedState.key === chapterKey ? clearedState.ids : EMPTY;
+  const knowledge = useLiveQuery(async () => (nebbia ? new Map((await db.knowledge.toArray()).map((k) => [k.lemmaId, k.status])) : null), [nebbia]);
+  useReadingTime(bookId, true);
 
   const data = useLiveQuery(async () => {
     const [book, chapter, sentences, chapterCount] = await Promise.all([
@@ -71,6 +86,7 @@ export function ReaderPage() {
   }, [bookId]);
 
   const firstVisit = useLiveQuery(async () => (await db.encounters.where('kind').equals('lookup').count()) === 0, []);
+  const dict = useMemo(() => getDictionary(), []);
   const [sel, setSel] = useState<Selection | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [textOpen, setTextOpen] = useState(false);
@@ -157,6 +173,21 @@ export function ReaderPage() {
     };
   }, [data?.chapter, bookId, paged]);
 
+  // A chapter counts as finished when you reach its end, which keeps the first-read snapshot for Rileggi.
+  const endRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = endRef.current;
+    if (!el || !data?.chapter || paged) return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) void noteChapterFinished(bookId, chapterIdx, dict, level);
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [data?.chapter, bookId, chapterIdx, paged, dict, level]);
+  useEffect(() => {
+    if (paged && data?.chapter && pageCount > 1 && page === pageCount - 1) void noteChapterFinished(bookId, chapterIdx, dict, level);
+  }, [paged, page, pageCount, data?.chapter, bookId, chapterIdx, dict, level]);
+
   // Pages: measure the reading box, count pages, and keep them in step with text settings.
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -242,11 +273,16 @@ export function ReaderPage() {
       if (!sentEl || !data) return;
       const sentence = data.sentences.get(sentEl.dataset.sid ?? '');
       if (!sentence) return;
+      if (fog && !cleared.has(sentence.id)) {
+        setClearedState((c) => ({ key: chapterKey, ids: new Set(c.key === chapterKey ? c.ids : []).add(sentence.id) }));
+        void recordEncounter({ sentenceId: sentence.id, bookId, kind: 'fogClear', mode: 'listen' });
+        return;
+      }
       const wEl = target.closest<HTMLElement>('[data-w]');
       const token = wEl ? (tokenize(sentence.text)[Number(wEl.dataset.w)] ?? null) : null;
       setSel({ sentence, token });
     },
-    [data, paged, turn]
+    [data, paged, turn, fog, cleared, bookId, chapterKey]
   );
 
   const onKey = useCallback(
@@ -271,8 +307,6 @@ export function ReaderPage() {
     const sheetTop = window.innerHeight * 0.38;
     if (r.bottom > sheetTop) window.scrollBy({ top: r.bottom - sheetTop + 24, behavior: 'smooth' });
   }, [sel, paged]);
-
-  const dict = useMemo(() => getDictionary(), []);
 
   if (!data) return null;
   const { book, chapter, sentences, chapterCount } = data;
@@ -343,7 +377,8 @@ export function ReaderPage() {
           <h1 lang="it" dir="ltr">{chapter.title}</h1>
         </header>
         {firstVisit ? <p className="hint-bubble">{t('tryTapping')}</p> : null}
-        <article className="reading" lang="it" dir="ltr" ref={articleRef} onClick={paged ? undefined : onTap} onKeyDown={onKey}>
+        {fog ? <p className="fog-note" role="status">{t('nebbiaOn')}</p> : null}
+        <article className={fog ? 'reading fog' : 'reading'} lang="it" dir="ltr" ref={articleRef} onClick={paged ? undefined : onTap} onKeyDown={onKey}>
           {chapter.blocks.map((block, bi) => {
             const ss = block.sentenceIds.map((id) => sentences.get(id)).filter((s): s is Sentence => Boolean(s));
             return (
@@ -351,7 +386,7 @@ export function ReaderPage() {
                 <p>
                   {ss.map((s, si) => (
                     <span key={s.id}>
-                      <SentenceView s={s} colour={marks?.hl.get(s.id)} saved={marks?.savedLemmas} dict={dict} selected={sel?.sentence.id === s.id ? sel.token : undefined} listening={listeningSid === s.id} />
+                      <SentenceView s={s} colour={marks?.hl.get(s.id)} saved={marks?.savedLemmas} dict={dict} selected={sel?.sentence.id === s.id ? sel.token : undefined} listening={listeningSid === s.id} cleared={cleared.has(s.id)} knowledge={fog ? knowledge : null} level={level} ponte={ponteLayer} />
                       {marks?.bm.has(s.id) || marks?.notes.has(s.id) ? <span className="marker" aria-hidden="true" /> : null}
                       {si < ss.length - 1 ? ' ' : ''}
                     </span>
@@ -366,7 +401,7 @@ export function ReaderPage() {
             );
           })}
         </article>
-        <div className="chapter-end">
+        <div className="chapter-end" ref={endRef}>
           {chapter.idx + 1 < chapterCount ? (
             <button className="btn btn-primary" onClick={() => goChapter(chapter.idx + 1)}>
               {t('nextChapter')} <span className="flip-rtl"><Icon name="forward" size={18} /></span>
@@ -416,6 +451,20 @@ export function ReaderPage() {
             <span className="grow">{t('showTranslation')}</span>
             <Toggle checked={showTr} onChange={(v) => setSetting('showTranslationsByDefault', v)} label={t('showTranslation')} />
           </div>
+          <div className="list-row">
+            <span className="grow">
+              {t('ponteLayer')}
+              <span className="caption" style={{ display: 'block' }}>{t('ponteLayerHint')}</span>
+            </span>
+            <Toggle checked={ponteLayer} onChange={(v) => setSetting('ponteLayer', v)} label={t('ponteLayer')} />
+          </div>
+          <div className="list-row">
+            <span className="grow">
+              {t('nebbia')}
+              <span className="caption" style={{ display: 'block' }}>{t('nebbiaHint')}</span>
+            </span>
+            <Toggle checked={nebbia} onChange={(v) => setSetting('nebbia', v)} label={t('nebbia')} />
+          </div>
         </div>
       </Sheet>
     </>
@@ -428,7 +477,11 @@ function SentenceView({
   saved,
   dict,
   selected,
-  listening
+  listening,
+  cleared,
+  knowledge,
+  level,
+  ponte
 }: {
   s: Sentence;
   colour: string | undefined;
@@ -436,6 +489,10 @@ function SentenceView({
   dict: ReturnType<typeof getDictionary>;
   selected: Token | null | undefined;
   listening?: boolean;
+  cleared?: boolean;
+  knowledge?: Map<string, Knowledge['status']> | null | undefined;
+  level: Level;
+  ponte: boolean;
 }) {
   const tokens = useMemo(() => tokenize(s.text), [s.text]);
   const savedWords = useMemo(() => {
@@ -446,7 +503,23 @@ function SentenceView({
     });
     return out;
   }, [tokens, saved, dict]);
-  const cls = ['sent', colour ? `hl-${colour}` : '', selected !== undefined ? 'active' : '', listening ? 'listening' : ''].filter(Boolean).join(' ');
+  // Per-word marks for Nebbia (k = a word you know) and the Ponte layer.
+  const wordMarks = useMemo(() => {
+    const out = new Map<number, string>();
+    if (!knowledge && !ponte) return out;
+    tokens.forEach((tk, i) => {
+      if (!tk.isWord) return;
+      const first = analyse(dict, tk.text).candidates[0]?.lemma;
+      if (!first) return;
+      const cls: string[] = [];
+      if (knowledge && (first.pos === 'art' || first.pos === 'name' || isFamiliar(first.id, dict, knowledge, level))) cls.push('k');
+      const p = ponte ? ponteMark(first) : undefined;
+      if (p) cls.push(`p-${p}`);
+      if (cls.length) out.set(i, cls.join(' '));
+    });
+    return out;
+  }, [tokens, knowledge, ponte, dict, level]);
+  const cls = ['sent', cleared ? 'clear' : '', colour ? `hl-${colour}` : '', selected !== undefined ? 'active' : '', listening ? 'listening' : ''].filter(Boolean).join(' ');
   return (
     <span className={cls} data-sid={s.id} tabIndex={0}>
       {tokens.map((tk, i) =>
@@ -454,7 +527,7 @@ function SentenceView({
           <span
             key={i}
             data-w={i}
-            className={['w', savedWords.has(i) ? 'saved' : '', selected && selected.start === tk.start ? 'on' : ''].filter(Boolean).join(' ')}
+            className={['w', savedWords.has(i) ? 'saved' : '', wordMarks.get(i) ?? '', selected && selected.start === tk.start ? 'on' : ''].filter(Boolean).join(' ')}
           >
             {tk.text}
           </span>
@@ -472,6 +545,7 @@ function SentenceView({
  * multi-column scroller pushes later pages sideways in WebKit.
  */
 const GUTTER = 22;
+const EMPTY: ReadonlySet<string> = new Set();
 
 function countPages(pager: HTMLElement, pitch: number): number {
   return Math.max(1, Math.round((pager.scrollWidth + 2 * GUTTER) / pitch));

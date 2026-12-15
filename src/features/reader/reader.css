@@ -148,6 +148,9 @@
   color: var(--ink-muted);
   margin-top: 2px;
 }
+.lk-ponte p {
+  margin-top: 4px;
+}
 .lk-ponte {
   margin-top: 8px;
   padding: 8px 10px;
@@ -349,4 +352,37 @@
   width: 100%;
   border-radius: 8px;
   border: 1px solid var(--hairline);
+}
+
+/* Nebbia (F-DF-02): while Leggo reads aloud, known words blur and unknown ones stay sharp. */
+.reading.fog .sent:not(.clear) .w.k {
+  filter: blur(4px);
+  transition: filter 80ms linear;
+}
+.reading.fog .sent.clear .w.k {
+  filter: none;
+}
+.fog-note {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading.fog .sent:not(.clear) .w.k {
+    transition: none;
+  }
+}
+
+/* Ponte layer (F-DF-03): a different underline shape for each kind, never colour alone. */
+.w.p-arabic {
+  text-decoration: underline dotted var(--accent-text) 2px;
+  text-underline-offset: 4px;
+}
+.w.p-false {
+  text-decoration: underline double var(--ink) 1px;
+  text-underline-offset: 3px;
+}
+.w.p-cognate {
+  text-decoration: underline dashed var(--ink-muted) 1px;
+  text-underline-offset: 4px;
 }

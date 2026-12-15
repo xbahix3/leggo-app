@@ -92,7 +92,7 @@ export function PlayerPage() {
 
         <div className="player-controls">
           <button className="icon-btn big flip-rtl" aria-label={t('prevSentence')} onClick={p.prev}><Icon name="prev" filled size={26} /></button>
-          <button className="play-btn" aria-label={p.playing ? 'Pause' : t('listen')} onClick={() => (p.engine === 'file' || hasSystemVoice() ? p.toggle() : toast(t('noVoice')))}>
+          <button className="play-btn" aria-label={p.playing ? t('pause') : t('listen')} onClick={() => (p.engine === 'file' || hasSystemVoice() ? p.toggle() : toast(t('noVoice')))}>
             <Icon name={p.playing ? 'pause' : 'play'} filled size={34} />
           </button>
           <button className="icon-btn big flip-rtl" aria-label={t('nextSentence')} onClick={p.next}><Icon name="next" filled size={26} /></button>

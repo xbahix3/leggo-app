@@ -1,0 +1,63 @@
+.bars {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+  align-items: end;
+  margin-top: 12px;
+}
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.bar-stack {
+  height: 96px;
+  width: 100%;
+  max-width: 28px;
+  display: flex;
+  flex-direction: column-reverse;
+  background: var(--surface-sunken);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.bars-small .bar-stack {
+  height: 56px;
+}
+.bar {
+  display: block;
+  width: 100%;
+}
+.bar-read,
+.key-read {
+  background: var(--accent);
+}
+/* Listening is striped as well as lighter, so the two never rely on colour alone. */
+.bar-listen,
+.key-listen {
+  background: repeating-linear-gradient(135deg, var(--ink-muted) 0 3px, transparent 3px 6px);
+}
+.bar-known {
+  background: var(--ink-muted);
+}
+.bar-label {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.legend {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 10px;
+}
+.key {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-inline-start: 8px;
+}
+.key:first-child {
+  margin-inline-start: 0;
+}

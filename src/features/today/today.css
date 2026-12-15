@@ -1,0 +1,28 @@
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 12px;
+  padding: 0;
+}
+.chip {
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 15px;
+  background: var(--surface-raised);
+}
+.chip .caption {
+  margin-inline-start: 4px;
+}
+.today-reread {
+  border-inline-start: 4px solid var(--accent);
+}
+.today-struggle .list-row {
+  gap: 10px;
+}
+.section-head .link {
+  color: var(--accent-text);
+  text-decoration: none;
+}
