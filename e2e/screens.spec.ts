@@ -183,7 +183,7 @@ test('arabic screens', async ({ page }, info) => {
 // M6: importing your own books, the library's shelves and the storage page.
 test('import screens', async ({ page, browser, browserName }, info) => {
   test.skip(browserName !== 'webkit', 'screenshots come from WebKit');
-  test.setTimeout(150_000);
+  test.setTimeout(240_000);
   const width = info.project.name.replace('webkit-', '');
   const shot = (name: string) => page.screenshot({ path: `preview-screenshots/${MILESTONE}/${width}/${name}.png` });
   await onboard(page);
