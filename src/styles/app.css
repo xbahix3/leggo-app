@@ -286,13 +286,6 @@
   color: var(--accent-text);
 }
 
-/* On a wide screen the tabs and the mini player stay with the content column. */
-@media (min-width: 760px) {
-  .mini {
-    inset-inline: calc(50% - 352px);
-  }
-}
-
 /* Mini player */
 .mini {
   position: fixed;
@@ -757,4 +750,11 @@
   font-size: 14px;
   color: var(--ink-muted);
   margin-top: 2px;
+}
+
+/* On a wide screen the tabs and the mini player stay with the content column. */
+@media (min-width: 760px) {
+  .mini {
+    inset-inline: calc(50% - 352px);
+  }
 }
