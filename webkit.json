@@ -1,0 +1,2107 @@
+{
+ "summary": {
+  "browser": "webkit",
+  "sentences": 232,
+  "chrF": 74.9,
+  "chrFOriginal": 73.3,
+  "byLevel": {
+   "A1": 77.9,
+   "A2": 75.6,
+   "B1": 70.5
+  },
+  "installSeconds": 5,
+  "medianMs": 593,
+  "worstMs": 1549,
+  "musicNotes": 0
+ },
+ "rows": [
+  {
+   "story": "caffe-di-marco",
+   "level": "A1",
+   "version": "original",
+   "it": "Marco abita a Roma.",
+   "ref": "Marco lives in Rome.",
+   "mt": "Marco lives in Rome.",
+   "ms": 559
+  },
+  {
+   "story": "caffe-di-marco",
+   "level": "A1",
+   "version": "original",
+   "it": "Ogni mattina va al bar sotto casa.",
+   "ref": "Every morning he goes to the bar below his home.",
+   "mt": "Every morning he goes to the bar under the house.",
+   "ms": 573
+  },
+  {
+   "story": "caffe-di-marco",
+   "level": "A1",
+   "version": "original",
+   "it": "Il bar è piccolo, ma è molto bello.",
+   "ref": "The bar is small, but it is very nice.",
+   "mt": "The bar is small, but it's very nice.",
+   "ms": 717
+  },
+  {
+   "story": "caffe-di-marco",
+   "level": "A1",
+   "version": "original",
+   "it": "«Buongiorno, Lucia!» dice Marco.",
+   "ref": "\"Good morning, Lucia!\" says Marco.",
+   "mt": "\"Good morning, Lucia!\" says Marco.",
+   "ms": 489
+  },
+  {
+   "story": "caffe-di-marco",
+   "level": "A1",
+   "version": "original",
+   "it": "«Buongiorno, Marco! Un caffè, come sempre?»",
+   "ref": "\"Good morning, Marco! A coffee, as always?\"",
+   "mt": "\"Good morning, Marco! A coffee, as always?\"",
+   "ms": 695
+  },
+  {
+   "story": "caffe-di-marco",
+   "level": "A1",
+   "version": "original",
+   "it": "«Sì, grazie. E oggi anche un cornetto.»",
+   "ref": "\"Yes, thank you. And today a croissant too.\"",
+   "mt": "\"Yes, thank you. And today also a horn.\"",
+   "ms": 617
+  },
+  {
+   "story": "caffe-di-marco",
+   "level": "A1",
+   "version": "original",
+   "it": "Lucia prepara il caffè.",
+   "ref": "Lucia makes the coffee.",
+   "mt": "Lucia makes coffee.",
+   "ms": 173
+  },
+  {
+   "story": "caffe-di-marco",
+   "level": "A1",
+   "version": "original",
+   "it": "Il caffè è caldo e forte.",
+   "ref": "The coffee is hot and strong.",
+   "mt": "The coffee is warm and strong.",
+   "ms": 317
+  },
+  {
+   "story": "caffe-di-marco",
+   "level": "A1",
+   "version": "original",
+   "it": "Marco beve il caffè in piedi, al banco.",
+   "ref": "Marco drinks the coffee standing up, at the counter.",
+   "mt": "Marco drinks coffee standing up at the counter.",
+   "ms": 449
+  },
+  {
+   "story": "caffe-di-marco",
+   "level": "A1",
+   "version": "original",
+   "it": "Poi guarda l'orologio.",
+   "ref": "Then he looks at the clock.",
+   "mt": "Then look at the orb.",
+   "ms": 318
+  },
+  {
+   "story": "caffe-di-marco",
+   "level": "A1",
+   "version": "original",
+   "it": "Sono le otto e mezza.",
+   "ref": "It is half past eight.",
+   "mt": "It's 8:30.",
+   "ms": 327
+  },
+  {
+   "story": "caffe-di-marco",
+   "level": "A1",
+   "version": "original",
+   "it": "«Oh no, è tardi!» dice.",
+   "ref": "\"Oh no, it's late!\" he says.",
+   "mt": "\"Oh no, it's late!\" he says.",
+   "ms": 619
+  },
+  {
+   "story": "caffe-di-marco",
+   "level": "A1",
+   "version": "original",
+   "it": "Paga, saluta Lucia e corre al lavoro.",
+   "ref": "He pays, says goodbye to Lucia and runs to work.",
+   "mt": "Pay up, say hello to Lucia and run to work.",
+   "ms": 682
+  },
+  {
+   "story": "caffe-di-marco",
+   "level": "A1",
+   "version": "original",
+   "it": "Ma il cornetto resta sul banco.",
+   "ref": "But the croissant stays on the counter.",
+   "mt": "But the horn stays on the counter.",
+   "ms": 437
+  },
+  {
+   "story": "caffe-di-marco",
+   "level": "A1",
+   "version": "original",
+   "it": "Lucia ride.",
+   "ref": "Lucia laughs.",
+   "mt": "Lucia laughs.",
+   "ms": 182
+  },
+  {
+   "story": "caffe-di-marco",
+   "level": "A1",
+   "version": "original",
+   "it": "«Domani, Marco. Il cornetto è per domani.»",
+   "ref": "\"Tomorrow, Marco. The croissant is for tomorrow.\"",
+   "mt": "\"Tomorrow, Marco. The horn is for tomorrow.\"",
+   "ms": 703
+  },
+  {
+   "story": "una-nuova-casa",
+   "level": "A1",
+   "version": "original",
+   "it": "Sara ha ventotto anni.",
+   "ref": "Sara is twenty-eight years old.",
+   "mt": "Sara's 28.",
+   "ms": 230
+  },
+  {
+   "story": "una-nuova-casa",
+   "level": "A1",
+   "version": "original",
+   "it": "Oggi arriva a Bologna con due valigie.",
+   "ref": "Today she arrives in Bologna with two suitcases.",
+   "mt": "Today he arrives in Bologna with two bags.",
+   "ms": 493
+  },
+  {
+   "story": "una-nuova-casa",
+   "level": "A1",
+   "version": "original",
+   "it": "Ha un nuovo lavoro in una biblioteca.",
+   "ref": "She has a new job in a library.",
+   "mt": "He's got a new job in a library.",
+   "ms": 531
+  },
+  {
+   "story": "una-nuova-casa",
+   "level": "A1",
+   "version": "original",
+   "it": "La signora Bianchi apre la porta.",
+   "ref": "Mrs Bianchi opens the door.",
+   "mt": "Mrs. Bianchi opens the door.",
+   "ms": 425
+  },
+  {
+   "story": "una-nuova-casa",
+   "level": "A1",
+   "version": "original",
+   "it": "«Ecco le chiavi. La casa è al terzo piano.»",
+   "ref": "\"Here are the keys. The flat is on the third floor.\"",
+   "mt": "\"Here are the keys. The house is on the third floor.\"",
+   "ms": 876
+  },
+  {
+   "story": "una-nuova-casa",
+   "level": "A1",
+   "version": "original",
+   "it": "«C'è l'ascensore?» chiede Sara.",
+   "ref": "\"Is there a lift?\" Sara asks.",
+   "mt": "\"Is there an elevator?\" Sara asks.",
+   "ms": 550
+  },
+  {
+   "story": "una-nuova-casa",
+   "level": "A1",
+   "version": "original",
+   "it": "«No, mi dispiace. Ci sono le scale.»",
+   "ref": "\"No, I'm sorry. There are the stairs.\"",
+   "mt": "\"No, I'm sorry.",
+   "ms": 364
+  },
+  {
+   "story": "una-nuova-casa",
+   "level": "A1",
+   "version": "original",
+   "it": "La casa ha una camera, una cucina e un bagno.",
+   "ref": "The flat has a bedroom, a kitchen and a bathroom.",
+   "mt": "The house has a bedroom, a kitchen and a bathroom.",
+   "ms": 821
+  },
+  {
+   "story": "una-nuova-casa",
+   "level": "A1",
+   "version": "original",
+   "it": "Le pareti sono bianche e il pavimento è di legno.",
+   "ref": "The walls are white and the floor is made of wood.",
+   "mt": "The walls are white and the floor is wooden.",
+   "ms": 489
+  },
+  {
+   "story": "una-nuova-casa",
+   "level": "A1",
+   "version": "original",
+   "it": "Sara apre la finestra della cucina.",
+   "ref": "Sara opens the kitchen window.",
+   "mt": "Sara opens the kitchen window.",
+   "ms": 276
+  },
+  {
+   "story": "una-nuova-casa",
+   "level": "A1",
+   "version": "original",
+   "it": "Davanti alla finestra c'è una terrazza.",
+   "ref": "In front of the window there is a terrace.",
+   "mt": "In front of the window there is a terrace.",
+   "ms": 538
+  },
+  {
+   "story": "una-nuova-casa",
+   "level": "A1",
+   "version": "original",
+   "it": "Sulla terrazza ci sono tante piante e un gatto grigio.",
+   "ref": "On the terrace there are lots of plants and a grey cat.",
+   "mt": "On the terrace there are many plants and a gray cat.",
+   "ms": 730
+  },
+  {
+   "story": "una-nuova-casa",
+   "level": "A1",
+   "version": "original",
+   "it": "«E lui chi è?» chiede Sara.",
+   "ref": "\"And who is he?\" asks Sara.",
+   "mt": "\"Who is he?\" Sara asks.",
+   "ms": 423
+  },
+  {
+   "story": "una-nuova-casa",
+   "level": "A1",
+   "version": "original",
+   "it": "La signora sorride: «È Pepe. Abita qui da molti anni.»",
+   "ref": "The lady smiles: \"That's Pepe. He has lived here for many years.\"",
+   "mt": "The lady smiles: \"It's Pepe. He's been living here for many years.\"",
+   "ms": 1388
+  },
+  {
+   "story": "una-nuova-casa",
+   "level": "A1",
+   "version": "original",
+   "it": "Sara guarda il gatto, e il gatto guarda Sara.",
+   "ref": "Sara looks at the cat, and the cat looks at Sara.",
+   "mt": "Sara looks at the cat, and the cat looks at Sara.",
+   "ms": 682
+  },
+  {
+   "story": "una-nuova-casa",
+   "level": "A1",
+   "version": "original",
+   "it": "«Va bene, Pepe. Adesso abitiamo insieme.»",
+   "ref": "\"All right, Pepe. Now we live together.\"",
+   "mt": "\"All right, Pepe, now we live together.\"",
+   "ms": 603
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A2",
+   "version": "original",
+   "it": "Sabato mattina Giulia è andata alla stazione di Firenze.",
+   "ref": "On Saturday morning Giulia went to the station in Florence.",
+   "mt": "Sabato morning Giulia went to the Florence station.",
+   "ms": 606
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A2",
+   "version": "original",
+   "it": "Voleva prendere il treno delle nove per Napoli.",
+   "ref": "She wanted to take the nine o'clock train to Naples.",
+   "mt": "He wanted to take the nine o'clock train to Naples.",
+   "ms": 687
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A2",
+   "version": "original",
+   "it": "Suo fratello Luca abita lì da tre anni.",
+   "ref": "Her brother Luca has lived there for three years.",
+   "mt": "His brother Luca has lived there for three years.",
+   "ms": 552
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A2",
+   "version": "original",
+   "it": "Alla biglietteria c'era una lunga fila.",
+   "ref": "At the ticket office there was a long queue.",
+   "mt": "There was a long line at the ticket office.",
+   "ms": 487
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A2",
+   "version": "original",
+   "it": "Finalmente Giulia ha comprato un biglietto di andata e ritorno.",
+   "ref": "Finally Giulia bought a return ticket.",
+   "mt": "Finally Giulia bought a return ticket.",
+   "ms": 499
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A2",
+   "version": "original",
+   "it": "«Il treno parte dal binario sei», ha detto l'impiegato.",
+   "ref": "\"The train leaves from platform six,\" the clerk said.",
+   "mt": "\"The train leaves on track six,\" said the clerk.",
+   "ms": 705
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A2",
+   "version": "original",
+   "it": "Giulia ha guardato il tabellone.",
+   "ref": "Giulia looked at the departures board.",
+   "mt": "Julia looked at the board.",
+   "ms": 319
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A2",
+   "version": "original",
+   "it": "Accanto al suo treno c'era una parola rossa: «ritardo».",
+   "ref": "Next to her train there was a red word: \"delay\".",
+   "mt": "Next to his train was a red word: \"late.\"",
+   "ms": 667
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A2",
+   "version": "original",
+   "it": "Quaranta minuti di ritardo!",
+   "ref": "Forty minutes late!",
+   "mt": "Forty minutes late!",
+   "ms": 280
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A2",
+   "version": "original",
+   "it": "Giulia ha scritto un messaggio a Luca: «Arrivo tardi, scusa!»",
+   "ref": "Giulia wrote a message to Luca: \"I'll arrive late, sorry!\"",
+   "mt": "Giulia wrote a message to Luca: \"I'm late, sorry!\"",
+   "ms": 1095
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A2",
+   "version": "original",
+   "it": "Luca ha risposto subito: «Nessun problema. Ti aspetto con una pizza.»",
+   "ref": "Luca replied at once: \"No problem. I'll wait for you with a pizza.\"",
+   "mt": "Luca immediately replied: \"Nessun problem. I'll wait for you with a pizza.\"",
+   "ms": 1549
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A2",
+   "version": "original",
+   "it": "Sul treno Giulia si è seduta vicino al finestrino.",
+   "ref": "On the train Giulia sat down by the window.",
+   "mt": "On the train Giulia sat down by the window.",
+   "ms": 651
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A2",
+   "version": "original",
+   "it": "Fuori passavano colline verdi, paesi antichi e campi di girasoli.",
+   "ref": "Outside, green hills, old villages and fields of sunflowers went by.",
+   "mt": "Outside, green hills, ancient villages and sunflower fields passed.",
+   "ms": 759
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A2",
+   "version": "original",
+   "it": "Una signora anziana le ha offerto un'arancia.",
+   "ref": "An elderly lady offered her an orange.",
+   "mt": "An old lady offered you an orange.",
+   "ms": 369
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A2",
+   "version": "original",
+   "it": "Hanno parlato per due ore di cucina, di figli e di viaggi.",
+   "ref": "They talked for two hours about cooking, children and travel.",
+   "mt": "They talked for two hours about cooking, children and travel.",
+   "ms": 613
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A2",
+   "version": "original",
+   "it": "Quando il treno è arrivato a Napoli, Giulia era quasi triste.",
+   "ref": "When the train arrived in Naples, Giulia was almost sad.",
+   "mt": "When the train arrived in Naples, Julia was almost sad.",
+   "ms": 666
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A2",
+   "version": "original",
+   "it": "«Il ritardo», ha pensato, «è stato la parte migliore del viaggio.»",
+   "ref": "\"The delay,\" she thought, \"was the best part of the trip.\"",
+   "mt": "\"The delay,\" he thought, \"was the best part of the trip.\"",
+   "ms": 978
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A1",
+   "version": "easier",
+   "it": "È sabato mattina e Giulia è alla stazione di Firenze.",
+   "ref": "It is Saturday morning and Giulia is at the station in Florence.",
+   "mt": "It's Saturday morning and Julia is at the Florence station.",
+   "ms": 738
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A1",
+   "version": "easier",
+   "it": "Vuole prendere il treno per Napoli.",
+   "ref": "She wants to take the train to Naples.",
+   "mt": "He wants to take the train to Naples.",
+   "ms": 441
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A1",
+   "version": "easier",
+   "it": "Suo fratello Luca abita a Napoli.",
+   "ref": "Her brother Luca lives in Naples.",
+   "mt": "His brother Luca lives in Naples.",
+   "ms": 398
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A1",
+   "version": "easier",
+   "it": "Alla biglietteria c'è una fila lunga.",
+   "ref": "There is a long queue at the ticket office.",
+   "mt": "There's a long line at the ticket office.",
+   "ms": 564
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A1",
+   "version": "easier",
+   "it": "Giulia compra un biglietto.",
+   "ref": "Giulia buys a ticket.",
+   "mt": "Giulia buys a ticket.",
+   "ms": 368
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A1",
+   "version": "easier",
+   "it": "«Il treno parte dal binario sei», dice l'impiegato.",
+   "ref": "\"The train leaves from platform six,\" says the clerk.",
+   "mt": "\"The train leaves on track six,\" says the clerk.",
+   "ms": 679
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A1",
+   "version": "easier",
+   "it": "Giulia guarda il tabellone.",
+   "ref": "Giulia looks at the departures board.",
+   "mt": "Julia, look at the board.",
+   "ms": 380
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A1",
+   "version": "easier",
+   "it": "Accanto al suo treno c'è una parola rossa: «ritardo».",
+   "ref": "Next to her train there is a red word: \"delay\".",
+   "mt": "Next to his train there is a red word: \"late.\"",
+   "ms": 674
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A1",
+   "version": "easier",
+   "it": "Il treno ha quaranta minuti di ritardo.",
+   "ref": "The train is forty minutes late.",
+   "mt": "The train is 40 minutes late.",
+   "ms": 314
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A1",
+   "version": "easier",
+   "it": "Giulia scrive a Luca: «Arrivo tardi, scusa!»",
+   "ref": "Giulia writes to Luca: \"I'm arriving late, sorry!\"",
+   "mt": "Giulia writes to Luca: \"I'm late, sorry!\"",
+   "ms": 962
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A1",
+   "version": "easier",
+   "it": "Luca risponde: «Nessun problema. Ti aspetto.»",
+   "ref": "Luca answers: \"No problem. I'll wait for you.\"",
+   "mt": "Luca says, \"Nessun problem. I'll wait for you.\"",
+   "ms": 1113
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A1",
+   "version": "easier",
+   "it": "Sul treno Giulia si siede vicino al finestrino.",
+   "ref": "On the train Giulia sits down by the window.",
+   "mt": "On the train Giulia sits near the window.",
+   "ms": 602
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A1",
+   "version": "easier",
+   "it": "Fuori ci sono colline verdi e piccoli paesi.",
+   "ref": "Outside there are green hills and small towns.",
+   "mt": "Outside there are green hills and small villages.",
+   "ms": 534
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A1",
+   "version": "easier",
+   "it": "Una signora le offre un'arancia.",
+   "ref": "A lady offers her an orange.",
+   "mt": "A lady offers you an orange.",
+   "ms": 312
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A1",
+   "version": "easier",
+   "it": "Parlano di cucina e di viaggi per due ore.",
+   "ref": "They talk about cooking and travel for two hours.",
+   "mt": "They talk about cooking and travel for two hours.",
+   "ms": 500
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A1",
+   "version": "easier",
+   "it": "Il treno arriva a Napoli.",
+   "ref": "The train arrives in Naples.",
+   "mt": "The train arrives in Naples.",
+   "ms": 312
+  },
+  {
+   "story": "il-treno-per-napoli",
+   "level": "A1",
+   "version": "easier",
+   "it": "Giulia pensa: «Il ritardo è la parte più bella del viaggio.»",
+   "ref": "Giulia thinks: \"The delay is the best part of the trip.\"",
+   "mt": "Giulia thinks, \"The delay is the most beautiful part of the trip.\"",
+   "ms": 988
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A2",
+   "version": "original",
+   "it": "La domenica Tommaso va sempre a pranzo dalla nonna.",
+   "ref": "On Sundays Tommaso always goes to his grandmother's for lunch.",
+   "mt": "Tommaso always goes to his grandmother's for lunch on Sunday.",
+   "ms": 1050
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A2",
+   "version": "original",
+   "it": "Oggi la nonna ha deciso: «Oggi la pasta la fai tu.»",
+   "ref": "Today his grandmother has decided: \"Today you are making the pasta.\"",
+   "mt": "Grandma decided today: \"You make pasta today.\"",
+   "ms": 545
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A2",
+   "version": "original",
+   "it": "«Prendi la farina e mettila sul tavolo.",
+   "ref": "\"Take the flour and put it on the table.",
+   "mt": "\"Take the flour and put it on the table.",
+   "ms": 613
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A2",
+   "version": "original",
+   "it": "Fai un buco nel mezzo, come un piccolo vulcano.",
+   "ref": "Make a hole in the middle, like a little volcano.",
+   "mt": "You make a hole in the middle, like a small volcano.",
+   "ms": 734
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A2",
+   "version": "original",
+   "it": "Adesso rompi le uova dentro il buco.»",
+   "ref": "Now break the eggs into the hole.\"",
+   "mt": "Now break the eggs inside the hole.\"",
+   "ms": 375
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A2",
+   "version": "original",
+   "it": "Tommaso rompe tre uova, e una cade per terra.",
+   "ref": "Tommaso breaks three eggs, and one falls on the floor.",
+   "mt": "Thomas breaks three eggs, and one falls on the floor.",
+   "ms": 663
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A2",
+   "version": "original",
+   "it": "«Non ti preoccupare», dice la nonna.",
+   "ref": "\"Don't worry,\" says his grandmother.",
+   "mt": "\"Don't worry,\" says Grandma.",
+   "ms": 578
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A2",
+   "version": "original",
+   "it": "«Anch'io la prima volta ho fatto un disastro.»",
+   "ref": "\"The first time I made a mess too.\"",
+   "mt": "\"I too, the first time, I've made a mess.\"",
+   "ms": 969
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A2",
+   "version": "original",
+   "it": "«Ora mescola piano con la forchetta.",
+   "ref": "\"Now mix slowly with the fork.",
+   "mt": "\"Now he mixes slowly with the fork.",
+   "ms": 619
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A2",
+   "version": "original",
+   "it": "Poi usa le mani e impasta per dieci minuti.",
+   "ref": "Then use your hands and knead for ten minutes.",
+   "mt": "Then use your hands and knead for ten minutes.",
+   "ms": 606
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A2",
+   "version": "original",
+   "it": "Non avere fretta: la pasta sente tutto.»",
+   "ref": "Don't be in a hurry: the pasta feels everything.\"",
+   "mt": "Don't rush: the pasta feels everything.\"",
+   "ms": 489
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A2",
+   "version": "original",
+   "it": "Dopo mezz'ora l'impasto è liscio e giallo come il sole.",
+   "ref": "After half an hour the dough is smooth and as yellow as the sun.",
+   "mt": "After half an hour the dough is smooth and yellow as the sun.",
+   "ms": 797
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A2",
+   "version": "original",
+   "it": "Tommaso è stanco, ma è anche molto orgoglioso.",
+   "ref": "Tommaso is tired, but he is also very proud.",
+   "mt": "Thomas is tired, but he is also very proud.",
+   "ms": 546
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A2",
+   "version": "original",
+   "it": "«Brava, nonna», dice. «Bravo tu», risponde lei.",
+   "ref": "\"Well done, Grandma,\" he says. \"Well done you,\" she answers.",
+   "mt": "\"Good, grandma,\" she says. \"Good you,\" she says.",
+   "ms": 1117
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A1",
+   "version": "easier",
+   "it": "Ogni domenica Tommaso mangia dalla nonna.",
+   "ref": "Every Sunday Tommaso eats at his grandmother's.",
+   "mt": "Every Sunday Thomas eats from his grandmother.",
+   "ms": 569
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A1",
+   "version": "easier",
+   "it": "Oggi la nonna dice: «Oggi fai tu la pasta.»",
+   "ref": "Today Grandma says: \"Today you make the pasta.\"",
+   "mt": "Today, grandmother says, \"You make pasta today.\"",
+   "ms": 756
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A1",
+   "version": "easier",
+   "it": "«Metti la farina sul tavolo.",
+   "ref": "\"Put the flour on the table.",
+   "mt": "\"Put the flour on the table.",
+   "ms": 423
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A1",
+   "version": "easier",
+   "it": "Fai un buco in mezzo.",
+   "ref": "Make a hole in the middle.",
+   "mt": "Make a hole in the middle.",
+   "ms": 318
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A1",
+   "version": "easier",
+   "it": "Poi rompi le uova nel buco.»",
+   "ref": "Then break the eggs into the hole.\"",
+   "mt": "Then break the eggs in the hole.\"",
+   "ms": 388
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A1",
+   "version": "easier",
+   "it": "Tommaso rompe tre uova, ma un uovo cade per terra.",
+   "ref": "Tommaso breaks three eggs, but one egg falls on the floor.",
+   "mt": "Thomas breaks three eggs, but an egg falls on the floor.",
+   "ms": 690
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A1",
+   "version": "easier",
+   "it": "«Non è un problema», dice la nonna.",
+   "ref": "\"It's not a problem,\" says Grandma.",
+   "mt": "\"It's not a problem,\" says Grandma.",
+   "ms": 636
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A1",
+   "version": "easier",
+   "it": "«Adesso mescola con la forchetta.",
+   "ref": "\"Now mix with the fork.",
+   "mt": "\"Now it mixes with the fork.",
+   "ms": 555
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A1",
+   "version": "easier",
+   "it": "Poi lavora la pasta con le mani per dieci minuti.»",
+   "ref": "Then work the dough with your hands for ten minutes.\"",
+   "mt": "Then work the dough with your hands for ten minutes.\"",
+   "ms": 588
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A1",
+   "version": "easier",
+   "it": "Alla fine la pasta è liscia e gialla.",
+   "ref": "In the end the dough is smooth and yellow.",
+   "mt": "Finally, the dough is smooth and yellow.",
+   "ms": 433
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A1",
+   "version": "easier",
+   "it": "Tommaso è stanco, ma è felice.",
+   "ref": "Tommaso is tired, but he is happy.",
+   "mt": "Thomas is tired, but he is happy.",
+   "ms": 423
+  },
+  {
+   "story": "la-ricetta-della-nonna",
+   "level": "A1",
+   "version": "easier",
+   "it": "«Bravo!», dice la nonna.",
+   "ref": "\"Well done!\" says Grandma.",
+   "mt": "\"Good!\" says Grandma.",
+   "ms": 386
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "Amira è arrivata a Palermo ieri sera.",
+   "ref": "Amira arrived in Palermo last night.",
+   "mt": "Amira arrived in Palermo last night.",
+   "ms": 376
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "Stamattina è andata al mercato di Ballarò con la sua amica Chiara.",
+   "ref": "This morning she went to the Ballarò market with her friend Chiara.",
+   "mt": "She went to the market in Balcaro this morning with her friend Chiara.",
+   "ms": 972
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "Il mercato è pieno di voci, colori e profumi.",
+   "ref": "The market is full of voices, colours and smells.",
+   "mt": "The market is full of voices, colors and perfumes.",
+   "ms": 721
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "Un venditore grida: «Arance! Carciofi! Zucchine fresche!»",
+   "ref": "A seller shouts: \"Oranges! Artichokes! Fresh courgettes!\"",
+   "mt": "A salesman shouts, \"Arance! Artichokes! Fresh soup!\"",
+   "ms": 1134
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "Amira si ferma davanti ai carciofi.",
+   "ref": "Amira stops in front of the artichokes.",
+   "mt": "Amira stops in front of the artichokes.",
+   "ms": 426
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "«Carciofo», ripete piano. «In arabo diciamo kharshuf.»",
+   "ref": "\"Carciofo,\" she repeats quietly. \"In Arabic we say kharshuf.\"",
+   "mt": "\"Carciofo,\" repeats slowly. \"In Arabic let's say kharshuf.\"",
+   "ms": 1377
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "Chiara sorride: «Non è un caso.",
+   "ref": "Chiara smiles: \"It's not a coincidence.",
+   "mt": "Chiara smiles: \"It's no accident.",
+   "ms": 681
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "Gli arabi hanno vissuto in Sicilia per più di due secoli.",
+   "ref": "The Arabs lived in Sicily for more than two centuries.",
+   "mt": "Arabs have lived in Sicily for more than two centuries.",
+   "ms": 590
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "Hanno portato le arance, lo zucchero e lo zafferano.",
+   "ref": "They brought oranges, sugar and saffron.",
+   "mt": "They brought oranges, sugar and saffron.",
+   "ms": 478
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "E con le cose sono arrivate anche le parole.»",
+   "ref": "And with the things came the words too.\"",
+   "mt": "And with things came the words.\"",
+   "ms": 311
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "Amira vuole comprare dello zafferano per sua madre.",
+   "ref": "Amira wants to buy some saffron for her mother.",
+   "mt": "Amira wants to buy saffron for her mother.",
+   "ms": 620
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "«Quanto costa?» chiede al venditore.",
+   "ref": "\"How much is it?\" she asks the seller.",
+   "mt": "\"How much is it?\" he asks the seller.",
+   "ms": 534
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "«Dieci euro al grammo, signorina.»",
+   "ref": "\"Ten euros a gram, miss.\"",
+   "mt": "\"Ten euros per gram, miss.\"",
+   "ms": 474
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "Chiara alza le sopracciglia.",
+   "ref": "Chiara raises her eyebrows.",
+   "mt": "Clear up your eyebrows.",
+   "ms": 306
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "«Dieci? Ieri al negozio costava sette.»",
+   "ref": "\"Ten? Yesterday at the shop it cost seven.\"",
+   "mt": "Yesterday at the store it was seven.",
+   "ms": 364
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "Il venditore ride e allarga le braccia.",
+   "ref": "The seller laughs and spreads his arms.",
+   "mt": "The seller laughs and spreads his arms.",
+   "ms": 426
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "«Va bene, otto. Ma solo perché la signorina parla la lingua dei miei nonni.»",
+   "ref": "\"All right, eight. But only because the young lady speaks the language of my grandparents.\"",
+   "mt": "\"All right, eight, but just because the lady speaks my grandparents' language.\"",
+   "ms": 1135
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "Amira paga e mette lo zafferano nella borsa.",
+   "ref": "Amira pays and puts the saffron in her bag.",
+   "mt": "Amira pays and puts saffron in the bag.",
+   "ms": 599
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "Per tutta la mattina continua a cercare parole familiari.",
+   "ref": "All morning she keeps looking for familiar words.",
+   "mt": "All morning, he keeps looking for familiar words.",
+   "ms": 488
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A2",
+   "version": "original",
+   "it": "Ne trova molte, e ogni parola è come un piccolo ponte.",
+   "ref": "She finds many, and every word is like a little bridge.",
+   "mt": "He finds many, and every word is like a small bridge.",
+   "ms": 682
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A1",
+   "version": "easier",
+   "it": "Amira è a Palermo con la sua amica Chiara.",
+   "ref": "Amira is in Palermo with her friend Chiara.",
+   "mt": "Amira is in Palermo with her friend Chiara.",
+   "ms": 542
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A1",
+   "version": "easier",
+   "it": "Oggi vanno al mercato di Ballarò.",
+   "ref": "Today they go to the Ballarò market.",
+   "mt": "Today they go to the market of Balcarò.",
+   "ms": 533
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A1",
+   "version": "easier",
+   "it": "Il mercato è pieno di voci e di colori.",
+   "ref": "The market is full of voices and colours.",
+   "mt": "The market is full of voices and colors.",
+   "ms": 583
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A1",
+   "version": "easier",
+   "it": "Un uomo grida: «Arance! Carciofi!»",
+   "ref": "A man shouts: \"Oranges! Artichokes!\"",
+   "mt": "A man shouts, \"Arance! Artichokes!\"",
+   "ms": 741
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A1",
+   "version": "easier",
+   "it": "Amira guarda i carciofi.",
+   "ref": "Amira looks at the artichokes.",
+   "mt": "Amira looks at the artichokes.",
+   "ms": 307
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A1",
+   "version": "easier",
+   "it": "«Carciofo», dice. «In arabo è kharshuf.»",
+   "ref": "\"Carciofo,\" she says. \"In Arabic it is kharshuf.\"",
+   "mt": "\"Carciofo,\" he says. \"In Arabic it is kharshuf.\"",
+   "ms": 1120
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A1",
+   "version": "easier",
+   "it": "Chiara dice: «Tanti anni fa gli arabi sono venuti in Sicilia.",
+   "ref": "Chiara says: \"Many years ago the Arabs came to Sicily.",
+   "mt": "Clare says: \"Many years ago the Arabs came to Sicily.",
+   "ms": 907
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A1",
+   "version": "easier",
+   "it": "Hanno portato le arance e lo zucchero.",
+   "ref": "They brought oranges and sugar.",
+   "mt": "They brought oranges and sugar.",
+   "ms": 285
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A1",
+   "version": "easier",
+   "it": "E anche le parole.»",
+   "ref": "And words too.\"",
+   "mt": "And so are the words.\"",
+   "ms": 264
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A1",
+   "version": "easier",
+   "it": "Amira vuole comprare lo zafferano per sua madre.",
+   "ref": "Amira wants to buy saffron for her mother.",
+   "mt": "Amira wants to buy saffron for her mother.",
+   "ms": 604
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A1",
+   "version": "easier",
+   "it": "«Quanto costa?», chiede.",
+   "ref": "\"How much is it?\" she asks.",
+   "mt": "\"How much does it cost?\" he asks.",
+   "ms": 469
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A1",
+   "version": "easier",
+   "it": "«Dieci euro», dice il venditore.",
+   "ref": "\"Ten euros,\" says the seller.",
+   "mt": "\"Ten euros,\" says the seller.",
+   "ms": 465
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A1",
+   "version": "easier",
+   "it": "«Dieci? È troppo!», dice Chiara.",
+   "ref": "\"Ten? That's too much!\" says Chiara.",
+   "mt": "\"Ten? It's too much!\" says Chiara.",
+   "ms": 731
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A1",
+   "version": "easier",
+   "it": "Il venditore ride.",
+   "ref": "The seller laughs.",
+   "mt": "The seller laughs.",
+   "ms": 207
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A1",
+   "version": "easier",
+   "it": "«Va bene, otto. Lei parla la lingua dei miei nonni.»",
+   "ref": "\"All right, eight. You speak my grandparents' language.\"",
+   "mt": "\"All right, eight. You speak the language of my grandparents.\"",
+   "ms": 880
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A1",
+   "version": "easier",
+   "it": "Amira paga e sorride.",
+   "ref": "Amira pays and smiles.",
+   "mt": "Amira pays and smiles.",
+   "ms": 300
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A1",
+   "version": "easier",
+   "it": "Al mercato trova tante parole arabe.",
+   "ref": "At the market she finds many Arabic words.",
+   "mt": "She finds Arabic words at the market.",
+   "ms": 422
+  },
+  {
+   "story": "al-mercato-di-palermo",
+   "level": "A1",
+   "version": "easier",
+   "it": "Ogni parola è un piccolo ponte.",
+   "ref": "Every word is a small bridge.",
+   "mt": "Every word is a small bridge.",
+   "ms": 302
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "B1",
+   "version": "original",
+   "it": "La zia Ada era morta in primavera, a novantun anni.",
+   "ref": "Aunt Ada had died in the spring, at ninety-one.",
+   "mt": "Aunt Ada died in the spring at the age of nine.",
+   "ms": 752
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "B1",
+   "version": "original",
+   "it": "In autunno Elena tornò a Trieste per svuotare la sua casa.",
+   "ref": "In the autumn Elena went back to Trieste to empty her house.",
+   "mt": "In autumn Elena returned to Trieste to empty her house.",
+   "ms": 606
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "B1",
+   "version": "original",
+   "it": "Le stanze odoravano ancora di caffè e di libri vecchi.",
+   "ref": "The rooms still smelled of coffee and old books.",
+   "mt": "The rooms still smelled like coffee and old books.",
+   "ms": 565
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "B1",
+   "version": "original",
+   "it": "L'ultimo giorno aprì la scrivania della zia.",
+   "ref": "On the last day she opened her aunt's desk.",
+   "mt": "On the last day, he opened his aunt's desk.",
+   "ms": 746
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "B1",
+   "version": "original",
+   "it": "In un cassetto, sotto un mucchio di cartoline, c'era una busta azzurra.",
+   "ref": "In a drawer, under a pile of postcards, there was a light-blue envelope.",
+   "mt": "In a drawer, under a bunch of postcards, there was a blue envelope.",
+   "ms": 1088
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "B1",
+   "version": "original",
+   "it": "Sulla busta c'era un nome, ma non c'era il francobollo.",
+   "ref": "On the envelope there was a name, but there was no stamp.",
+   "mt": "There was a name on the envelope, but there was no stamp.",
+   "ms": 740
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "B1",
+   "version": "original",
+   "it": "Il nome era «Paolo».",
+   "ref": "The name was \"Paolo\".",
+   "mt": "The name was \"Paolo.\"",
+   "ms": 312
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "B1",
+   "version": "original",
+   "it": "Elena esitò a lungo.",
+   "ref": "Elena hesitated for a long time.",
+   "mt": "Elena hesitated for a long time.",
+   "ms": 410
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "B1",
+   "version": "original",
+   "it": "Non sapeva se fosse giusto leggere una lettera così privata.",
+   "ref": "She didn't know whether it was right to read such a private letter.",
+   "mt": "He didn't know if it was right to read such a private letter.",
+   "ms": 960
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "B1",
+   "version": "original",
+   "it": "Alla fine si sedette vicino alla finestra e la aprì.",
+   "ref": "In the end she sat down by the window and opened it.",
+   "mt": "Eventually he sat down by the window and opened it.",
+   "ms": 662
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "B1",
+   "version": "original",
+   "it": "«Caro Paolo, se leggi questa lettera, vuol dire che ho trovato il coraggio.",
+   "ref": "\"Dear Paolo, if you are reading this letter, it means I have found the courage.",
+   "mt": "\"Dear Paul, if you read this letter, it means that I have found courage.",
+   "ms": 1119
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "B1",
+   "version": "original",
+   "it": "Ti aspettai alla stazione quella sera del 1956, ma tu non venisti.",
+   "ref": "I waited for you at the station that evening in 1956, but you did not come.",
+   "mt": "I waited at the station that night in 1956, but you didn't come.",
+   "ms": 1110
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "B1",
+   "version": "original",
+   "it": "Per anni ho pensato che mi avessi dimenticata.»",
+   "ref": "For years I thought you had forgotten me.\"",
+   "mt": "For years I thought you'd forgotten me.\"",
+   "ms": 470
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "B1",
+   "version": "original",
+   "it": "La lettera finiva a metà di una frase.",
+   "ref": "The letter ended in the middle of a sentence.",
+   "mt": "The letter ended in half a sentence.",
+   "ms": 368
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "B1",
+   "version": "original",
+   "it": "Elena rimase immobile per molti minuti.",
+   "ref": "Elena stayed still for many minutes.",
+   "mt": "Elena remained still for many minutes.",
+   "ms": 360
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "B1",
+   "version": "original",
+   "it": "Poi prese il telefono e chiamò sua madre.",
+   "ref": "Then she picked up the phone and called her mother.",
+   "mt": "Then he took the phone and called his mother.",
+   "ms": 481
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "B1",
+   "version": "original",
+   "it": "«Mamma, chi era Paolo?»",
+   "ref": "\"Mum, who was Paolo?\"",
+   "mt": "\"Mom, who was Paul?\"",
+   "ms": 365
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "B1",
+   "version": "original",
+   "it": "Dall'altra parte ci fu un lungo silenzio.",
+   "ref": "At the other end there was a long silence.",
+   "mt": "On the other hand there was a long silence.",
+   "ms": 481
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "B1",
+   "version": "original",
+   "it": "«Era tuo nonno», disse infine la madre.",
+   "ref": "\"He was your grandfather,\" her mother said at last.",
+   "mt": "\"He was your grandfather,\" said the mother.",
+   "ms": 553
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "A2",
+   "version": "easier",
+   "it": "La zia Ada è morta in primavera, a novantun anni.",
+   "ref": "Aunt Ada died in the spring, at ninety-one.",
+   "mt": "Aunt Ada died in the spring at the age of nine.",
+   "ms": 752
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "A2",
+   "version": "easier",
+   "it": "In autunno Elena è andata a Trieste per svuotare la sua casa.",
+   "ref": "In the autumn Elena went to Trieste to empty her house.",
+   "mt": "In the autumn Elena went to Trieste to empty her house.",
+   "ms": 655
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "A2",
+   "version": "easier",
+   "it": "Nelle stanze c'era ancora odore di caffè e di libri vecchi.",
+   "ref": "The rooms still smelled of coffee and old books.",
+   "mt": "In the rooms there was still a smell of coffee and old books.",
+   "ms": 735
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "A2",
+   "version": "easier",
+   "it": "L'ultimo giorno Elena ha aperto la scrivania della zia.",
+   "ref": "On the last day Elena opened her aunt's desk.",
+   "mt": "Elena opened her aunt's desk the last day.",
+   "ms": 769
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "A2",
+   "version": "easier",
+   "it": "In un cassetto c'era una busta azzurra.",
+   "ref": "In a drawer there was a light blue envelope.",
+   "mt": "In a drawer was a blue envelope.",
+   "ms": 437
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "A2",
+   "version": "easier",
+   "it": "Sulla busta c'era solo un nome: «Paolo».",
+   "ref": "On the envelope there was only a name: \"Paolo\".",
+   "mt": "There was only one name on the envelope: \"Paolo.\"",
+   "ms": 737
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "A2",
+   "version": "easier",
+   "it": "Elena non sapeva cosa fare.",
+   "ref": "Elena didn't know what to do.",
+   "mt": "Elena didn't know what to do.",
+   "ms": 537
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "A2",
+   "version": "easier",
+   "it": "Era una lettera privata.",
+   "ref": "It was a private letter.",
+   "mt": "It was a private letter.",
+   "ms": 269
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "A2",
+   "version": "easier",
+   "it": "Alla fine si è seduta vicino alla finestra e l'ha aperta.",
+   "ref": "In the end she sat down by the window and opened it.",
+   "mt": "She finally sat by the window and opened it.",
+   "ms": 488
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "A2",
+   "version": "easier",
+   "it": "«Caro Paolo, finalmente ho il coraggio di scriverti.",
+   "ref": "\"Dear Paolo, at last I have the courage to write to you.",
+   "mt": "\"Dear Paul, I finally have the courage to write to you.",
+   "ms": 815
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "A2",
+   "version": "easier",
+   "it": "Nel 1956 ti ho aspettato alla stazione, ma tu non sei venuto.",
+   "ref": "In 1956 I waited for you at the station, but you didn't come.",
+   "mt": "In 1956 I waited for you at the station, but you didn't come.",
+   "ms": 1043
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "A2",
+   "version": "easier",
+   "it": "Per molti anni ho pensato a te.»",
+   "ref": "For many years I thought about you.\"",
+   "mt": "For many years I've thought of you.\"",
+   "ms": 466
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "A2",
+   "version": "easier",
+   "it": "La lettera non aveva una fine.",
+   "ref": "The letter had no ending.",
+   "mt": "The letter had no end.",
+   "ms": 279
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "A2",
+   "version": "easier",
+   "it": "Elena è rimasta ferma per molti minuti.",
+   "ref": "Elena stayed still for many minutes.",
+   "mt": "Elena was still for many minutes.",
+   "ms": 358
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "A2",
+   "version": "easier",
+   "it": "Poi ha telefonato a sua madre.",
+   "ref": "Then she phoned her mother.",
+   "mt": "Then he phoned his mother.",
+   "ms": 311
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "A2",
+   "version": "easier",
+   "it": "«Mamma, chi era Paolo?»",
+   "ref": "\"Mum, who was Paolo?\"",
+   "mt": "\"Mom, who was Paul?\"",
+   "ms": 0
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "A2",
+   "version": "easier",
+   "it": "La madre non ha parlato per molto tempo.",
+   "ref": "Her mother didn't speak for a long time.",
+   "mt": "The mother hasn't spoken for a long time.",
+   "ms": 588
+  },
+  {
+   "story": "la-lettera-nel-cassetto",
+   "level": "A2",
+   "version": "easier",
+   "it": "«Era tuo nonno», ha detto alla fine.",
+   "ref": "\"He was your grandfather,\" she said at last.",
+   "mt": "\"He was your grandfather,\" he said in the end.",
+   "ms": 600
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "B1",
+   "version": "original",
+   "it": "Youssef aveva soltanto una sera a Venezia prima del volo per Tunisi.",
+   "ref": "Youssef had only one evening in Venice before his flight to Tunis.",
+   "mt": "Youssef only had one evening in Venice before his flight to Tunis.",
+   "ms": 883
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "B1",
+   "version": "original",
+   "it": "Il telefono era scarico e la mappa era rimasta in albergo.",
+   "ref": "His phone was dead and the map had been left at the hotel.",
+   "mt": "The phone was empty and the map was at the hotel.",
+   "ms": 604
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "B1",
+   "version": "original",
+   "it": "«Pazienza», pensò. «Stasera mi perdo di proposito.»",
+   "ref": "\"Never mind,\" he thought. \"Tonight I'll get lost on purpose.\"",
+   "mt": "\"Patience,\" he said. \"I'm deliberately losing myself tonight.\"",
+   "ms": 961
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "B1",
+   "version": "original",
+   "it": "Camminò lungo calli strettissime, dove due persone passavano a fatica.",
+   "ref": "He walked along very narrow alleys, where two people could barely pass.",
+   "mt": "He walked along narrow calli, where two people were struggling.",
+   "ms": 724
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "B1",
+   "version": "original",
+   "it": "Attraversò ponti di pietra e piccole piazze silenziose.",
+   "ref": "He crossed stone bridges and small silent squares.",
+   "mt": "He crossed stone bridges and quiet little squares.",
+   "ms": 549
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "B1",
+   "version": "original",
+   "it": "Ogni tanto una finestra si accendeva e si sentiva una radio.",
+   "ref": "Every so often a window lit up and you could hear a radio.",
+   "mt": "Sometimes a window would light up and you would hear a radio.",
+   "ms": 674
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "B1",
+   "version": "original",
+   "it": "A un certo punto si trovò davanti a un canale senza ponte.",
+   "ref": "At a certain point he found himself in front of a canal with no bridge.",
+   "mt": "At one point he was in front of a canal without a bridge.",
+   "ms": 816
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "B1",
+   "version": "original",
+   "it": "Un uomo stava sistemando una gondola.",
+   "ref": "A man was tidying up a gondola.",
+   "mt": "A man was fixing a gondola.",
+   "ms": 428
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "B1",
+   "version": "original",
+   "it": "«Scusi, come si arriva a Rialto?» chiese Youssef.",
+   "ref": "\"Excuse me, how do you get to Rialto?\" asked Youssef.",
+   "mt": "\"Sorry, how do you get to Rialto?\" asked Youssef.",
+   "ms": 1209
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "B1",
+   "version": "original",
+   "it": "L'uomo lo guardò e sorrise.",
+   "ref": "The man looked at him and smiled.",
+   "mt": "The man stood at it and rose at the time.",
+   "ms": 535
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "B1",
+   "version": "original",
+   "it": "«Dipende. Vuole arrivare presto o vuole vedere Venezia?»",
+   "ref": "\"It depends. Do you want to arrive quickly or do you want to see Venice?\"",
+   "mt": "\"Does it depend. Do you want to arrive early or do you want to see Venice?\"",
+   "ms": 1214
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "B1",
+   "version": "original",
+   "it": "«Vorrei vedere Venezia», rispose Youssef.",
+   "ref": "\"I'd like to see Venice,\" answered Youssef.",
+   "mt": "\"I would like to see Venice,\" Youssef replied.",
+   "ms": 729
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "B1",
+   "version": "original",
+   "it": "«Allora è meglio che lei non abbia fretta.»",
+   "ref": "\"Then it's better that you aren't in a hurry.\"",
+   "mt": "\"So you better not be in a hurry.\"",
+   "ms": 593
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "B1",
+   "version": "original",
+   "it": "Il gondoliere gli spiegò una strada lunga e tortuosa.",
+   "ref": "The gondolier explained a long and winding route to him.",
+   "mt": "The gondolier explained a long and winding road to him.",
+   "ms": 799
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "B1",
+   "version": "original",
+   "it": "Youssef la seguì fino a mezzanotte, senza mai guardare l'orologio.",
+   "ref": "Youssef followed it until midnight, without ever looking at his watch.",
+   "mt": "Youssef followed her until midnight, never looking at the orb.",
+   "ms": 900
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "B1",
+   "version": "original",
+   "it": "Quando finalmente vide il ponte di Rialto, pensò che fosse la sera più bella della sua vita.",
+   "ref": "When he finally saw the Rialto bridge, he thought it was the most beautiful evening of his life.",
+   "mt": "When finally the bridge of Rialto, he thought it was the most beautiful evening of his life.",
+   "ms": 1331
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "A2",
+   "version": "easier",
+   "it": "Youssef aveva solo una sera a Venezia.",
+   "ref": "Youssef had only one evening in Venice.",
+   "mt": "Youssef only had one night in Venice.",
+   "ms": 548
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "A2",
+   "version": "easier",
+   "it": "Il giorno dopo aveva il volo per Tunisi.",
+   "ref": "The next day he had his flight to Tunis.",
+   "mt": "The next day he had a flight to Tunis.",
+   "ms": 473
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "A2",
+   "version": "easier",
+   "it": "Il telefono era scarico e la mappa era in albergo.",
+   "ref": "His phone was dead and the map was at the hotel.",
+   "mt": "The phone was empty and the map was in the hotel.",
+   "ms": 633
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "A2",
+   "version": "easier",
+   "it": "«Va bene», ha pensato. «Stasera cammino senza mappa.»",
+   "ref": "\"All right,\" he thought. \"Tonight I'll walk without a map.\"",
+   "mt": "\"All right,\" he thought. \"This is a mapless walk.\"",
+   "ms": 809
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "A2",
+   "version": "easier",
+   "it": "Ha camminato per strade molto strette.",
+   "ref": "He walked along very narrow streets.",
+   "mt": "He walked very narrow streets.",
+   "ms": 277
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "A2",
+   "version": "easier",
+   "it": "Ha attraversato ponti e piccole piazze.",
+   "ref": "He crossed bridges and small squares.",
+   "mt": "He crossed bridges and small squares.",
+   "ms": 447
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "A2",
+   "version": "easier",
+   "it": "Le piazze erano silenziose.",
+   "ref": "The squares were quiet.",
+   "mt": "The squares were quiet.",
+   "ms": 257
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "A2",
+   "version": "easier",
+   "it": "A un certo punto è arrivato davanti a un canale.",
+   "ref": "At one point he came up to a canal.",
+   "mt": "At one point he came across a channel.",
+   "ms": 421
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "A2",
+   "version": "easier",
+   "it": "Lì c'era un uomo con una gondola.",
+   "ref": "There was a man there with a gondola.",
+   "mt": "There was a man with a gondola there.",
+   "ms": 531
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "A2",
+   "version": "easier",
+   "it": "«Scusi, dov'è Rialto?», ha chiesto Youssef.",
+   "ref": "\"Excuse me, where is Rialto?\" Youssef asked.",
+   "mt": "\"Sorry, where's Rialto?\" Youssef asked.",
+   "ms": 1108
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "A2",
+   "version": "easier",
+   "it": "L'uomo ha sorriso.",
+   "ref": "The man smiled.",
+   "mt": "The man smiled.",
+   "ms": 220
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "A2",
+   "version": "easier",
+   "it": "«Vuole arrivare presto o vuole vedere Venezia?»",
+   "ref": "\"Do you want to get there quickly, or do you want to see Venice?\"",
+   "mt": "\"Do you want to get here early or do you want to see Venice?\"",
+   "ms": 866
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "A2",
+   "version": "easier",
+   "it": "«Voglio vedere Venezia», ha risposto Youssef.",
+   "ref": "\"I want to see Venice,\" Youssef answered.",
+   "mt": "\"I want to see Venice,\" Youssef replied.",
+   "ms": 662
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "A2",
+   "version": "easier",
+   "it": "«Allora non deve avere fretta.»",
+   "ref": "\"Then you mustn't be in a hurry.\"",
+   "mt": "\"Allora must not be in a hurry.\"",
+   "ms": 517
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "A2",
+   "version": "easier",
+   "it": "Il gondoliere gli ha spiegato una strada lunga.",
+   "ref": "The gondolier explained a long way to him.",
+   "mt": "The gondolier explained a long way to him.",
+   "ms": 582
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "A2",
+   "version": "easier",
+   "it": "Youssef ha camminato fino a mezzanotte.",
+   "ref": "Youssef walked until midnight.",
+   "mt": "Youssef walked till midnight.",
+   "ms": 379
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "A2",
+   "version": "easier",
+   "it": "Quando ha visto il ponte di Rialto, era molto felice.",
+   "ref": "When he saw the Rialto bridge, he was very happy.",
+   "mt": "When he saw the Rialto Bridge, he was very happy.",
+   "ms": 721
+  },
+  {
+   "story": "una-sera-a-venezia",
+   "level": "A2",
+   "version": "easier",
+   "it": "Era la sera più bella della sua vita.",
+   "ref": "It was the most beautiful evening of his life.",
+   "mt": "It was the best night of his life.",
+   "ms": 412
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "B1",
+   "version": "original",
+   "it": "Nella bottega del maestro Ferri il tempo sembrava scorrere più lentamente.",
+   "ref": "In maestro Ferri's workshop time seemed to flow more slowly.",
+   "mt": "In the shop of Maestro Ferri time seemed to run slower.",
+   "ms": 737
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "B1",
+   "version": "original",
+   "it": "Sui muri erano appesi violini senza corde, come uccelli che aspettano la primavera.",
+   "ref": "On the walls hung violins without strings, like birds waiting for spring.",
+   "mt": "On the walls were violins without strings, like birds waiting for spring.",
+   "ms": 963
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "B1",
+   "version": "original",
+   "it": "Il maestro aveva settantatré anni e lavorava ancora dieci ore al giorno.",
+   "ref": "The maestro was seventy-three and still worked ten hours a day.",
+   "mt": "The maestro was seventy - three years old and still worked ten hours a day.",
+   "ms": 1041
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "B1",
+   "version": "original",
+   "it": "Un lunedì di ottobre bussò alla porta un ragazzo di diciannove anni.",
+   "ref": "One Monday in October a nineteen-year-old boy knocked at the door.",
+   "mt": "One Monday in October knocked on the door at a 19 - year - old boy.",
+   "ms": 1335
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "B1",
+   "version": "original",
+   "it": "Si chiamava Nicolò e voleva imparare il mestiere.",
+   "ref": "His name was Nicolò and he wanted to learn the trade.",
+   "mt": "His name was Nicolò and he wanted to learn the profession.",
+   "ms": 705
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "B1",
+   "version": "original",
+   "it": "«Sai suonare?» gli chiese il maestro.",
+   "ref": "\"Can you play?\" the maestro asked him.",
+   "mt": "\"Can you play?\" asked the maestro.",
+   "ms": 537
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "B1",
+   "version": "original",
+   "it": "«No», ammise Nicolò. «Ma so ascoltare.»",
+   "ref": "\"No,\" Nicolò admitted. \"But I know how to listen.\"",
+   "mt": "\"No,\" Nicolò admitted. \"But I can listen.\"",
+   "ms": 672
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "B1",
+   "version": "original",
+   "it": "Per due anni Nicolò non toccò un solo violino.",
+   "ref": "For two years Nicolò did not touch a single violin.",
+   "mt": "For two years Nicolò did not touch a single violino.",
+   "ms": 758
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "B1",
+   "version": "original",
+   "it": "Tagliava il legno, preparava la colla e puliva gli attrezzi.",
+   "ref": "He cut the wood, prepared the glue and cleaned the tools.",
+   "mt": "He cut wood, prepared glue and cleaned tools.",
+   "ms": 503
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "B1",
+   "version": "original",
+   "it": "Il maestro gli faceva bussare su ogni tavola di abete e gli chiedeva che cosa sentisse.",
+   "ref": "The maestro made him tap on every plank of spruce and asked him what he heard.",
+   "mt": "The maestro knocked him on every spruce board and asked him what he felt.",
+   "ms": 1197
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "B1",
+   "version": "original",
+   "it": "Il terzo inverno, finalmente, Nicolò costruì il suo primo violino.",
+   "ref": "In the third winter, finally, Nicolò built his first violin.",
+   "mt": "On the third winter, Nicolò finally built his first violino.",
+   "ms": 794
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "B1",
+   "version": "original",
+   "it": "Il maestro lo prese in mano, lo girò, lo guardò controluce.",
+   "ref": "The maestro took it in his hands, turned it, looked at it against the light.",
+   "mt": "The maestro took him in his hand, turned him around, and carried him.",
+   "ms": 981
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "B1",
+   "version": "original",
+   "it": "Poi chiamò una violinista che abitava nella stessa strada.",
+   "ref": "Then he called a violinist who lived in the same street.",
+   "mt": "Then he called a violinist who lived on the same street.",
+   "ms": 815
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "B1",
+   "version": "original",
+   "it": "Quando la donna cominciò a suonare, Nicolò chiuse gli occhi.",
+   "ref": "When the woman began to play, Nicolò closed his eyes.",
+   "mt": "When the woman began to play, Nicolò closed his eyes.",
+   "ms": 685
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "B1",
+   "version": "original",
+   "it": "Non sapeva suonare nemmeno una nota, ma riconobbe ogni suono.",
+   "ref": "He couldn't play even a single note, but he recognised every sound.",
+   "mt": "He couldn't play a single note, but he recognized every sound.",
+   "ms": 953
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "B1",
+   "version": "original",
+   "it": "«Hai visto?» disse il maestro. «Avevi ragione tu: sapevi ascoltare.»",
+   "ref": "\"You see?\" said the maestro. \"You were right: you knew how to listen.\"",
+   "mt": "\"Did you see?\" said the maestro. \"You were right: you could listen.\"",
+   "ms": 1277
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "A2",
+   "version": "easier",
+   "it": "Il maestro Ferri costruiva violini a Cremona.",
+   "ref": "Maestro Ferri made violins in Cremona.",
+   "mt": "The maestro Ferri built violins in Cremona.",
+   "ms": 743
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "A2",
+   "version": "easier",
+   "it": "Nella sua bottega c'erano molti violini senza corde.",
+   "ref": "In his workshop there were many violins without strings.",
+   "mt": "In his shop there were many cordless violins.",
+   "ms": 615
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "A2",
+   "version": "easier",
+   "it": "Il maestro aveva settantatré anni, ma lavorava ancora tutto il giorno.",
+   "ref": "The maestro was seventy-three, but he still worked all day.",
+   "mt": "The maestro was 73 years old, but he was still working all day.",
+   "ms": 903
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "A2",
+   "version": "easier",
+   "it": "Un giorno è arrivato un ragazzo di diciannove anni.",
+   "ref": "One day a nineteen-year-old boy arrived.",
+   "mt": "One day a 19-year-old boy arrived.",
+   "ms": 555
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "A2",
+   "version": "easier",
+   "it": "Si chiamava Nicolò e voleva imparare il mestiere.",
+   "ref": "His name was Nicolò and he wanted to learn the trade.",
+   "mt": "His name was Nicolò and he wanted to learn the profession.",
+   "ms": 0
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "A2",
+   "version": "easier",
+   "it": "«Sai suonare?», ha chiesto il maestro.",
+   "ref": "\"Can you play?\" asked the maestro.",
+   "mt": "\"Do you know how to play?\" asked the maestro.",
+   "ms": 689
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "A2",
+   "version": "easier",
+   "it": "«No», ha detto Nicolò. «Ma so ascoltare.»",
+   "ref": "\"No,\" said Nicolò. \"But I know how to listen.\"",
+   "mt": "\"No,\" Nicolò said. \"But I can listen.\"",
+   "ms": 677
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "A2",
+   "version": "easier",
+   "it": "Per due anni Nicolò non ha toccato un violino.",
+   "ref": "For two years Nicolò didn't touch a violin.",
+   "mt": "For two years Nicolò did not touch a violino.",
+   "ms": 612
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "A2",
+   "version": "easier",
+   "it": "Tagliava il legno e puliva gli attrezzi.",
+   "ref": "He cut wood and cleaned the tools.",
+   "mt": "He cut wood and cleaned tools.",
+   "ms": 315
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "A2",
+   "version": "easier",
+   "it": "Ogni giorno il maestro gli chiedeva: «Che cosa senti?»",
+   "ref": "Every day the maestro asked him: \"What do you hear?\"",
+   "mt": "Every day the maestro asked him, \"What do you hear?\"",
+   "ms": 749
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "A2",
+   "version": "easier",
+   "it": "Il terzo inverno Nicolò ha costruito il suo primo violino.",
+   "ref": "In the third winter Nicolò made his first violin.",
+   "mt": "The third winter Nicolò built his first violino.",
+   "ms": 550
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "A2",
+   "version": "easier",
+   "it": "Il maestro ha chiamato una violinista.",
+   "ref": "The maestro called a violinist.",
+   "mt": "Maestro called a violinist.",
+   "ms": 429
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "A2",
+   "version": "easier",
+   "it": "Quando la donna ha suonato, Nicolò ha chiuso gli occhi.",
+   "ref": "When the woman played, Nicolò closed his eyes.",
+   "mt": "When the woman played, Nicolò closed his eyes.",
+   "ms": 542
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "A2",
+   "version": "easier",
+   "it": "Non sapeva suonare, ma conosceva ogni suono.",
+   "ref": "He couldn't play, but he knew every sound.",
+   "mt": "He couldn't play, but he knew every sound.",
+   "ms": 670
+  },
+  {
+   "story": "il-violino-di-cremona",
+   "level": "A2",
+   "version": "easier",
+   "it": "«Hai visto?», ha detto il maestro. «Sai ascoltare.»",
+   "ref": "\"You see?\" said the maestro. \"You know how to listen.\"",
+   "mt": "\"Did you see?\" said the maestro. \"You know how to listen.\"",
+   "ms": 1056
+  }
+ ]
+}
