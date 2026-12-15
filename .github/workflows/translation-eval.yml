@@ -1,0 +1,31 @@
+name: Translation check
+
+# Scores open Opus-MT models against the starter stories' hand-written translations (chrF), to decide
+# whether on-device translation is good enough to offer for imported books. Reads models from Hugging
+# Face; sends no one's books anywhere (only Leggo's own starter stories are translated, here in CI).
+on:
+  workflow_dispatch:
+  push:
+    branches: ['leggo/**']
+    paths: [scripts/eval-translation.py, .github/workflows/translation-eval.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Get the libraries
+        run: pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch transformers sentencepiece sacremoses sacrebleu
+      - name: Translate and score
+        run: python scripts/eval-translation.py translation-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: translation-report
+          path: translation-report.json
