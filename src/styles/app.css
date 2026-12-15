@@ -437,7 +437,8 @@
   font-weight: 600;
   white-space: nowrap;
 }
-.chip[aria-pressed='true'] {
+.chip[aria-pressed='true'],
+.chip[aria-checked='true'] {
   background: var(--ink);
   color: var(--surface);
   border-color: var(--ink);

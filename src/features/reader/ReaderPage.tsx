@@ -11,6 +11,8 @@ import { recordEncounter } from '../../core/memory/encounters';
 import { isFamiliar } from '../../core/memory/coverage';
 import { noteChapterFinished } from '../../core/memory/chapters';
 import { ponteMark } from '../../core/lang/ponte';
+import { usePack } from '../../core/lang/pack';
+import { LENSES, lensStarts, type LensId } from '../../core/grammar';
 import { useReadingTime } from './useReadingTime';
 import { TopBar } from '../../ui/TopBar';
 import { Icon } from '../../ui/Icon';
@@ -44,6 +46,8 @@ export function ReaderPage() {
   const nebbia = useSettings((s) => s.nebbia);
   const ponteLayer = useSettings((s) => s.ponteLayer);
   const level = useSettings((s) => s.level);
+  const grammarLens = useSettings((s) => s.grammarLens);
+  const packStatus = usePack((s) => s.status);
 
   const saved = useLiveQuery(() => db.positions.get([bookId, 'read']), [bookId]);
   const paramChapter = params.get('c');
@@ -69,6 +73,17 @@ export function ReaderPage() {
     ]);
     return { book, chapter, sentences: new Map(sentences.map((s) => [s.id, s])), chapterCount };
   }, [bookId, chapterIdx]);
+
+  // Grammar lens: how many words it tints in this chapter.
+  const lensCount = useMemo(() => {
+    if (grammarLens === 'none' || !data) return 0;
+    const d = getDictionary();
+    let n = 0;
+    for (const s of data.sentences.values()) n += lensStarts(d, s.text, grammarLens).size;
+    return n;
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- count again once the dictionary pack has been added
+  }, [grammarLens, data, packStatus]);
+  const lensName = LENSES.find((l) => l.id === grammarLens)?.[lang];
 
   const marks = useLiveQuery(async () => {
     const [hl, bm, notes, words] = await Promise.all([
@@ -378,6 +393,17 @@ export function ReaderPage() {
         </header>
         {firstVisit ? <p className="hint-bubble">{t('tryTapping')}</p> : null}
         {fog ? <p className="fog-note" role="status">{t('nebbiaOn')}</p> : null}
+        {lensName ? (
+          <p className="lens-note" role="status">
+            <span className="lens-swatch" aria-hidden="true" />
+            <span className="grow">
+              <b>{lensName}</b> · {t('lensCount').replace('{n}', String(lensCount))}
+            </span>
+            <button className="icon-btn" aria-label={t('lensClear')} onClick={() => setSetting('grammarLens', 'none')}>
+              <Icon name="close" size={18} />
+            </button>
+          </p>
+        ) : null}
         <article className={fog ? 'reading fog' : 'reading'} lang="it" dir="ltr" ref={articleRef} onClick={paged ? undefined : onTap} onKeyDown={onKey}>
           {chapter.blocks.map((block, bi) => {
             const ss = block.sentenceIds.map((id) => sentences.get(id)).filter((s): s is Sentence => Boolean(s));
@@ -386,7 +412,7 @@ export function ReaderPage() {
                 <p>
                   {ss.map((s, si) => (
                     <span key={s.id}>
-                      <SentenceView s={s} colour={marks?.hl.get(s.id)} saved={marks?.savedLemmas} dict={dict} selected={sel?.sentence.id === s.id ? sel.token : undefined} listening={listeningSid === s.id} cleared={cleared.has(s.id)} knowledge={fog ? knowledge : null} level={level} ponte={ponteLayer} />
+                      <SentenceView s={s} colour={marks?.hl.get(s.id)} saved={marks?.savedLemmas} dict={dict} selected={sel?.sentence.id === s.id ? sel.token : undefined} listening={listeningSid === s.id} cleared={cleared.has(s.id)} knowledge={fog ? knowledge : null} level={level} ponte={ponteLayer} lens={grammarLens} packKey={packStatus} />
                       {marks?.bm.has(s.id) || marks?.notes.has(s.id) ? <span className="marker" aria-hidden="true" /> : null}
                       {si < ss.length - 1 ? ' ' : ''}
                     </span>
@@ -458,6 +484,19 @@ export function ReaderPage() {
             </span>
             <Toggle checked={ponteLayer} onChange={(v) => setSetting('ponteLayer', v)} label={t('ponteLayer')} />
           </div>
+          <div className="lens-row">
+            <span className="grow">
+              {t('grammarLens')}
+              <span className="caption" style={{ display: 'block' }}>{t('grammarLensHint')}</span>
+            </span>
+            <div className="lens-chips" role="radiogroup" aria-label={t('grammarLens')}>
+              {(['none', ...LENSES.map((l) => l.id)] as const).map((id) => (
+                <button key={id} className="chip" role="radio" aria-checked={grammarLens === id} onClick={() => setSetting('grammarLens', id)}>
+                  {id === 'none' ? t('lensNone') : LENSES.find((l) => l.id === id)![lang]}
+                </button>
+              ))}
+            </div>
+          </div>
           <div className="list-row">
             <span className="grow">
               {t('nebbia')}
@@ -481,7 +520,9 @@ function SentenceView({
   cleared,
   knowledge,
   level,
-  ponte
+  ponte,
+  lens,
+  packKey
 }: {
   s: Sentence;
   colour: string | undefined;
@@ -493,6 +534,8 @@ function SentenceView({
   knowledge?: Map<string, Knowledge['status']> | null | undefined;
   level: Level;
   ponte: boolean;
+  lens: LensId | 'none';
+  packKey: string;
 }) {
   const tokens = useMemo(() => tokenize(s.text), [s.text]);
   const savedWords = useMemo(() => {
@@ -519,6 +562,11 @@ function SentenceView({
     });
     return out;
   }, [tokens, knowledge, ponte, dict, level]);
+  const lensed = useMemo(
+    () => (lens === 'none' ? null : lensStarts(dict, s.text, lens)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- packKey: tint again once the dictionary pack has been added
+    [s.text, lens, dict, packKey]
+  );
   const cls = ['sent', cleared ? 'clear' : '', colour ? `hl-${colour}` : '', selected !== undefined ? 'active' : '', listening ? 'listening' : ''].filter(Boolean).join(' ');
   return (
     <span className={cls} data-sid={s.id} tabIndex={0}>
@@ -527,7 +575,7 @@ function SentenceView({
           <span
             key={i}
             data-w={i}
-            className={['w', savedWords.has(i) ? 'saved' : '', wordMarks.get(i) ?? '', selected && selected.start === tk.start ? 'on' : ''].filter(Boolean).join(' ')}
+            className={['w', savedWords.has(i) ? 'saved' : '', wordMarks.get(i) ?? '', lensed?.has(tk.start) ? 'g-lens' : '', selected && selected.start === tk.start ? 'on' : ''].filter(Boolean).join(' ')}
           >
             {tk.text}
           </span>

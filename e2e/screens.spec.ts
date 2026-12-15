@@ -383,3 +383,60 @@ test('learning screens', async ({ page, browserName }, info) => {
   await page.waitForTimeout(400);
   await shot('ar-11-frasario');
 });
+
+// M8: grammar notes and the grammar lens.
+test('grammar screens', async ({ page, browserName }, info) => {
+  test.skip(browserName !== 'webkit', 'screenshots come from WebKit');
+  test.setTimeout(120_000);
+  const width = info.project.name.replace('webkit-', '');
+  const shot = (name: string) => page.screenshot({ path: `preview-screenshots/${MILESTONE}/${width}/${name}.png` });
+  const lettera = 'starter-la-lettera-nel-cassetto';
+  const openSentence = async (text: string) => {
+    const s = page.locator('[data-sid]', { hasText: text }).first();
+    await s.scrollIntoViewIfNeeded();
+    await s.focus();
+    await page.keyboard.press('Enter');
+    await page.getByRole('dialog').waitFor();
+  };
+
+  await onboard(page);
+  await page.goto(`./#/read/${lettera}?c=0`);
+  await openSentence('era morta');
+  await page.getByRole('dialog').locator('.grammar').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(400);
+  await shot('53-grammar-notes');
+  await page.keyboard.press('Escape');
+  await page.goto(`./#/read/starter-una-sera-a-venezia?c=1`);
+  await openSentence('meglio che lei');
+  await page.getByRole('dialog').locator('.grammar').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(400);
+  await shot('54-grammar-congiuntivo');
+  await page.keyboard.press('Escape');
+
+  await page.goto(`./#/read/${lettera}?c=0`);
+  await page.getByRole('button', { name: 'Reading text' }).click();
+  await page.getByRole('radio', { name: 'Past tenses' }).click();
+  await page.locator('.lens-row').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  await shot('55-grammar-lens-picker');
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(300);
+  await shot('56-reader-lens-past');
+  await page.getByRole('button', { name: 'Reading text' }).click();
+  await page.getByRole('radio', { name: 'Pronouns' }).click();
+  await page.keyboard.press('Escape');
+  await page.goto(`./#/read/starter-la-ricetta-della-nonna?c=0`);
+  await page.waitForTimeout(400);
+  await shot('57-reader-lens-pronouns');
+
+  await page.goto('./#/settings');
+  await page.getByRole('radio', { name: 'العربيّة' }).click();
+  await page.goto(`./#/read/${lettera}?c=0`);
+  await page.waitForTimeout(400);
+  await shot('ar-12-reader-lens');
+  await page.getByRole('button', { name: 'Turn off the grammar lens' }).or(page.getByRole('button', { name: 'أوقِف عدسة القواعد' })).click();
+  await openSentence('era morta');
+  await page.getByRole('dialog').locator('.grammar').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(400);
+  await shot('ar-13-grammar-notes');
+});

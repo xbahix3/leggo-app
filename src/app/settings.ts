@@ -1,3 +1,4 @@
+import type { LensId } from '../core/grammar/patterns';
 import { create } from 'zustand';
 import { db } from '../core/store/db';
 
@@ -24,6 +25,8 @@ export interface Settings {
   nebbia: boolean;
   /** Ponte layer: underline words from Arabic, false friends and look-alikes in the reader. */
   ponteLayer: boolean;
+  /** Grammar lens: tint the words of one kind of grammar in the reader. */
+  grammarLens: LensId | 'none';
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -41,7 +44,8 @@ export const DEFAULT_SETTINGS: Settings = {
   ownVoice: 'device',
   openTo: 'today',
   nebbia: false,
-  ponteLayer: false
+  ponteLayer: false,
+  grammarLens: 'none'
 };
 
 interface SettingsState extends Settings {

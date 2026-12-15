@@ -83,3 +83,27 @@ describe('grammar patterns', () => {
     expect(perSentence).toBeLessThan(15);
   });
 });
+
+describe('grammarOf', () => {
+  it('lists each point once, in reading order, with the words it covers', async () => {
+    const { grammarOf, lensStarts } = await import('./index');
+    const text = 'Quando sono arrivato, il treno era già partito.';
+    const hits = grammarOf(dict, text);
+    const ids = hits.map((h) => h.pattern.id);
+    expect(new Set(ids.map((id, i) => `${id}:${hits[i]!.starts.join()}`)).size).toBe(hits.length);
+    const trap = hits.find((h) => h.pattern.id === 'past-trapassato');
+    expect(trap?.words).toEqual(['era', 'partito']);
+    expect(hits.map((h) => h.starts[0]!)).toEqual([...hits.map((h) => h.starts[0]!)].sort((a, b) => a - b));
+    const past = lensStarts(dict, text, 'past');
+    expect(past.has(text.indexOf('era'))).toBe(true);
+    expect(past.has(text.indexOf('treno'))).toBe(false);
+  });
+
+  it('is quick enough to tint a long chapter', async () => {
+    const { lensStarts } = await import('./index');
+    const sentences = starterStories().flatMap((s) => s.chapters.flatMap((c) => c.paragraphs.flatMap((p) => p.map((x) => x[0]))));
+    const t0 = performance.now();
+    for (const s of sentences) lensStarts(dict, s, 'past');
+    expect((performance.now() - t0) / sentences.length).toBeLessThan(5);
+  });
+});

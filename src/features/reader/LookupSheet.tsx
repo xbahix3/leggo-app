@@ -20,6 +20,7 @@ import { ponteFor } from '../../core/lang/ponte';
 import { PonteNoteView } from '../learn/PonteNote';
 import { correctSentence } from '../../core/library/library';
 import { Structure } from './Structure';
+import { GrammarNotes } from './GrammarNotes';
 
 const COLOURS: Highlight['colour'][] = ['yellow', 'green', 'blue', 'pink'];
 
@@ -158,6 +159,7 @@ export function LookupSheet({ sentence, token, onClose }: { sentence: Sentence |
           {t('structure')}
         </button>
         {showStructure ? <Structure sentence={sentence} lang={lang} /> : null}
+        <GrammarNotes sentence={sentence} lang={lang} />
         {extra?.leggoNote ? (
           <div className="lk-note">
             <div className="lk-label"><Icon name="lightbulb" size={16} /><SourceChip kind="leggo" label={t('source_leggo')} /></div>
