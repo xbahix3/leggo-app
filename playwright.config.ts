@@ -32,6 +32,12 @@ export default defineConfig({
         deviceScaleFactor: 3
       }
     })),
-    { name: 'chromium-390', use: { ...devices['Pixel 7'], browserName: 'chromium' as const, viewport: { width: 390, height: 844 } } }
+    { name: 'chromium-390', use: { ...devices['Pixel 7'], browserName: 'chromium' as const, viewport: { width: 390, height: 844 } } },
+    // Desktop browsers run only the platform spec (milestone 9).
+    ...(['chromium', 'firefox', 'webkit'] as const).map((b) => ({
+      name: `desktop-${b}`,
+      testMatch: /platforms\.spec\.ts/,
+      use: { ...devices[b === 'chromium' ? 'Desktop Chrome' : b === 'firefox' ? 'Desktop Firefox' : 'Desktop Safari'], viewport: { width: 1280, height: 800 } }
+    }))
   ]
 });

@@ -67,6 +67,10 @@ jobs:
         if: always()
         timeout-minutes: 15
         run: npx playwright test e2e/a11y.spec.ts --project=webkit-390 --project=chromium-390
+      - name: Desktop browsers (Chrome, Firefox and Safari's engine at 1280 px)
+        if: always()
+        timeout-minutes: 10
+        run: SCREENSHOTS=1 MILESTONE=m9 npx playwright test e2e/platforms.spec.ts --project=desktop-chromium --project=desktop-firefox --project=desktop-webkit
       # Each milestone's screenshots cover the screens it touched; earlier ones stay in their own folders.
       - name: Preview screenshots
         if: always() && github.event_name != 'pull_request'
