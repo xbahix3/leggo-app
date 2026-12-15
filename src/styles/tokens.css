@@ -93,7 +93,7 @@
 }
 
 :root {
-  --font-ar: 'Noto Naskh Arabic Variable', 'Geeza Pro', 'Noto Naskh Arabic', serif;
+  --font-ar: 'Noto Sans Arabic Variable', 'Geeza Pro', 'Noto Sans Arabic', sans-serif;
   --read-size: 19px;
   --read-leading: 1.6;
   --space-1: 4px;

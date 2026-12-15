@@ -189,7 +189,7 @@ Each card gives: problem, solution, flow, technical approach, data, dependencies
 - **Problem:** Arabic speakers are explained to in English.
 - **Solution:** a full fusha interface and glosses, with correct right-to-left and mixed-direction layout.
 - **Flow:** choose العربية; navigation mirrors; Italian stays left to right; glosses are in fusha with source labels.
-- **Technical:** `dir`/`lang` attributes, `<bdi>`, logical CSS properties, Noto Naskh Arabic, and a separate fusha string catalogue reviewed by a fusha reader.
+- **Technical:** `dir`/`lang` attributes, `<bdi>`, logical CSS properties, Noto Sans Arabic, and a separate fusha string catalogue reviewed by a fusha reader.
 - **Data:** `settings.uiLang`, `glosses(ar)`.
 - **Dependencies:** F-RD-02.
 - **Edge cases:** punctuation placement, numbers (Western or Arabic-Indic digits as a setting), Italian inside Arabic sentences.

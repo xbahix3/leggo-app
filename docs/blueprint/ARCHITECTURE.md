@@ -89,7 +89,7 @@ content/        starter library sources and build scripts (run on the developer'
 
 **Arabic.**
 
-- Explanation blocks use `dir="rtl" lang="ar"` with Noto Naskh Arabic.
+- Explanation blocks use `dir="rtl" lang="ar"` with Noto Sans Arabic.
 - Mixed lines (an Italian word inside an Arabic gloss) use `<bdi>`.
 - Visual tests cover mixed-direction layouts.
 

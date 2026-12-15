@@ -55,7 +55,7 @@ A late-night radio studio: built for listening.
 | radius: control / sheet | 10 px / 20 px |
 | Player background | Taken from the book cover's dominant colour, darkened to keep text contrast at 4.5:1 or more |
 
-**Arabic in every theme:** Noto Naskh Arabic. It is set 1–2 px larger than the Latin text beside it, with a line height of 1.5 or more.
+**Arabic in every theme:** Noto Sans Arabic (changed from Noto Naskh Arabic on Dec 15 at the user's request: Naskh's stacked letters were hard to read on a phone). It is set slightly larger than the Latin text beside it, with a line height of 1.8, so harakat have room.
 
 All fonts are SIL Open Font License and self-hosted, with no font CDN at runtime.
 

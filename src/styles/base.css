@@ -35,8 +35,8 @@ body {
 .ar,
 [lang='ar'] {
   font-family: var(--font-ar);
-  font-size: 1.08em;
-  line-height: 1.65;
+  font-size: 1.05em;
+  line-height: 1.8;
 }
 
 [lang='it'].reading,

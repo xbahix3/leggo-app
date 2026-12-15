@@ -7,7 +7,7 @@ import '@fontsource-variable/fraunces';
 import '@fontsource-variable/figtree';
 import '@fontsource-variable/newsreader';
 import '@fontsource-variable/space-grotesk';
-import '@fontsource-variable/noto-naskh-arabic';
+import './styles/arabic-font.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/app.css';

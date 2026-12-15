@@ -117,3 +117,30 @@ test('milestone screens', async ({ page, browserName }, info) => {
   await page.waitForTimeout(300);
   await shot('19-voice-studio');
 });
+
+// The Arabic screens on their own, in WebKit at every width and in Chromium at 390 px, so the
+// Arabic typeface can be checked in both engines.
+test('arabic screens', async ({ page }, info) => {
+  const folder = info.project.name.startsWith('webkit-') ? info.project.name.replace('webkit-', '') : info.project.name;
+  const shot = (name: string) => page.screenshot({ path: `preview-screenshots/${MILESTONE}/${folder}/${name}.png` });
+  await page.goto('./');
+  await onboard(page);
+  await page.goto('./#/settings');
+  await page.getByRole('radio', { name: 'Notturno' }).click();
+  await page.getByRole('radio', { name: 'العربيّة' }).click();
+  await page.waitForTimeout(300);
+  await shot('ar-1-settings');
+  await page.goto('./#/');
+  await page.waitForTimeout(300);
+  await shot('ar-2-today');
+  await page.goto('./#/read/starter-una-sera-a-venezia');
+  await page.waitForTimeout(300);
+  await shot('ar-3-reader');
+  await tapWord(page, 'sera');
+  await page.waitForTimeout(400);
+  await shot('ar-4-word-sheet');
+  await page.keyboard.press('Escape');
+  await page.goto('./#/voices');
+  await page.waitForTimeout(300);
+  await shot('ar-5-voice-studio');
+});
