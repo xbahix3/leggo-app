@@ -81,7 +81,10 @@ async function updateKnowledge(lemmaId: string, card: CardRow, grade: Grade, now
   const next: Knowledge = k
     ? { ...k, lastSeenAt: at, status: known ? 'known' : grade === Rating.Again || k.status === 'new' ? 'learning' : k.status }
     : { lemmaId, status: known ? 'known' : 'learning', lookups: 0, firstSeenAt: at, lastSeenAt: at };
-  if (known) next.knownSource = 'review';
+  if (known) {
+    next.knownSource = 'review';
+    next.knownAt ??= at;
+  }
   else if (next.status === 'learning') delete next.knownSource;
   await db.knowledge.put(next);
 }

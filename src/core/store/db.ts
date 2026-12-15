@@ -54,7 +54,7 @@ export interface Encounter {
   sentenceId: string;
   bookId: string;
   lemmaId?: string;
-  kind: 'seen' | 'lookup' | 'replay' | 'slowReplay' | 'mark' | 'translate';
+  kind: 'seen' | 'lookup' | 'replay' | 'slowReplay' | 'mark' | 'translate' | 'fogClear';
   mode: Mode;
   at: string;
 }
@@ -66,6 +66,8 @@ export interface Knowledge {
   firstSeenAt: string;
   lastSeenAt: string;
   knownSource?: 'review' | 'marked' | 'inferred';
+  /** When the word first became known; used for the growth chart. */
+  knownAt?: string;
 }
 
 export interface Highlight {
@@ -99,6 +101,8 @@ export interface SessionRow {
   startedAt: string;
   endedAt: string;
   sentencesCovered: number;
+  /** Active seconds, which can be less than the span from start to end. */
+  seconds?: number;
 }
 
 export interface SettingRow {
