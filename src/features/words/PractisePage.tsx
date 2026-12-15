@@ -20,7 +20,7 @@ export function PractisePage() {
   const [mode, setMode] = useState<Mode>('dictation');
   const [index, setIndex] = useState(0);
   const sentences = useLiveQuery(async () => {
-    const items = await db.items.where('type').equals('sentence').filter((i) => !i.deletedAt).toArray();
+    const items = await db.items.filter((i) => i.type === 'sentence' && !i.deletedAt).toArray();
     const rows = await db.sentences.bulkGet(items.sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map((i) => i.sentenceId));
     return rows.filter((s): s is Sentence => Boolean(s));
   }, []);
