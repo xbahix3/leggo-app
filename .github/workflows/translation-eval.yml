@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
   push:
     branches: ['leggo/**']
-    paths: [scripts/eval-translation.py, .github/workflows/translation-eval.yml]
+    paths: [scripts/eval-translation.py, src/core/translate/**, e2e/device/translate.spec.ts, .github/workflows/translation-eval.yml]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   eval:
@@ -29,3 +29,33 @@ jobs:
         with:
           name: translation-report
           path: translation-report.json
+
+  device:
+    # The app's own code, in WebKit (closest to iPhone Safari) and Chromium: download, translate
+    # every starter sentence, score it, then the sentence sheet end to end.
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Translate in WebKit
+        run: npx playwright test -c playwright.device.config.ts e2e/device/translate.spec.ts --project=webkit
+      - name: Translate in Chromium
+        if: always()
+        run: npx playwright test -c playwright.device.config.ts e2e/device/translate.spec.ts --project=chromium
+      - name: Push the report to the leggo/device-translate branch
+        if: always()
+        run: |
+          set -e
+          mkdir -p /tmp/device-translate && cd /tmp/device-translate
+          git init -q -b leggo/device-translate
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Device translation check for ${GITHUB_SHA::7}" --allow-empty
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" leggo/device-translate

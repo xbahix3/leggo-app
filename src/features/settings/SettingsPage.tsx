@@ -10,6 +10,7 @@ import { useSettings, type ThemeName, type UiLang, type Settings } from '../../a
 import { exportBackup, restoreBackup, downloadBytes, BackupError } from '../../core/store/backup';
 import { storageStatus, formatBytes } from '../../core/store/persist';
 import { useToast } from '../../ui/toastStore';
+import { TranslationSetting } from './TranslationSetting';
 
 const THEMES: { id: ThemeName; name: string }[] = [
   { id: 'carta', name: 'Carta' },
@@ -128,6 +129,8 @@ export function SettingsPage() {
             ))}
           </div>
         </section>
+
+        <TranslationSetting />
 
         <section className="settings-group">
           <h2>{t('backup')}</h2>

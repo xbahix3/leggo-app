@@ -164,6 +164,24 @@ const STRINGS = {
   download: { en: 'Download', ar: 'نزِّل' },
   downloading: { en: 'Downloading… {pct}%', ar: 'جارٍ التنزيل… {pct}٪' },
   remove: { en: 'Remove', ar: 'احذف' },
+  mtTitle: { en: 'Translation on this phone', ar: 'الترجمة على هذا الهاتف' },
+  mtAbout: {
+    en: 'For sentences in your own books, Leggo can translate Italian into English on this phone when you ask. The translation model (Opus-MT) downloads once from Hugging Face, about {mb} MB. Your books never leave the phone.',
+    ar: 'يستطيع Leggo أن يترجم جمل كتبك الخاصة من الإيطالية إلى الإنجليزية على هذا الهاتف عندما تطلب ذلك. يُنزَّل نموذج الترجمة (Opus-MT) مرةً واحدةً من Hugging Face، وحجمه نحو {mb} ميغابايت. لا تغادر كتبك الهاتف أبدًا.'
+  },
+  mtArabicLater: {
+    en: 'Translation into Arabic is not offered yet: the open models Leggo tested are too often wrong.',
+    ar: 'الترجمة إلى العربية غير متاحة بعد: النماذج المفتوحة التي اختبرها Leggo تخطئ كثيرًا.'
+  },
+  mtNotInstalled: { en: 'Not downloaded', ar: 'غير منزَّلة' },
+  mtInstalled: { en: 'On this phone · {size}', ar: 'على هذا الهاتف · {size}' },
+  mtReady: { en: 'Translation is ready', ar: 'الترجمة جاهزة' },
+  mtDownloadFailed: { en: 'The download stopped. Try again when you have a connection.', ar: 'توقّف التنزيل. حاول مرةً أخرى عند توفّر الاتصال.' },
+  mtTranslate: { en: 'Translate on this phone', ar: 'ترجِم على هذا الهاتف' },
+  mtWorking: { en: 'Translating…', ar: 'جارٍ الترجمة…' },
+  mtWarning: { en: 'Machine translation into English, made on this phone. It can be wrong.', ar: 'ترجمة آليّة إلى الإنجليزية على هذا الهاتف، وقد تكون خاطئة.' },
+  mtSetUp: { en: 'Set up translation on this phone', ar: 'جهِّز الترجمة على هذا الهاتف' },
+  mtFailed: { en: 'This sentence could not be translated', ar: 'تعذّرت ترجمة هذه الجملة' },
   voiceSpeed: { en: 'Makes one second of speech in {s} seconds on this phone.', ar: 'تُنتج ثانيةً من الكلام في {s} ثانية على هذا الهاتف.' },
   ownBooksVoice: { en: 'Your own books are read by', ar: 'تُقرأ كتبك بصوت' },
   pronunciation: { en: 'Pronunciation', ar: 'النطق' },

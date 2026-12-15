@@ -8,6 +8,7 @@ Usage: python scripts/eval-translation.py <out.json>
 """
 import glob
 import json
+import re
 import sys
 import time
 
@@ -43,6 +44,12 @@ src = [r["it"] for r in rows]
 t0 = time.time()
 it_en = translate(load("Helsinki-NLP/opus-mt-it-en"), src)
 report["systems"]["it-en"] = {"chrF": round(sacrebleu.corpus_chrf(it_en, [[r["en"] for r in rows]]).score, 1), "seconds": round(time.time() - t0, 1)}
+
+# What the app does: plain quotation marks in, stray music notes out (see src/core/translate/marian.ts).
+norm = lambda t: re.sub(r"\s+", " ", re.sub(r"[«»“”„]", '"', t)).strip()
+clean = lambda t: re.sub(r"\s+([,.!?;:])", r"\1", re.sub(r"\s+", " ", t.replace("♪", ""))).strip()
+it_en_app = [clean(x) for x in translate(load("Helsinki-NLP/opus-mt-it-en"), [norm(x) for x in src])]
+report["systems"]["it-en as the app does it"] = {"chrF": round(sacrebleu.corpus_chrf(it_en_app, [[r["en"] for r in rows]]).score, 1)}
 
 try:
     t0 = time.time()

@@ -21,6 +21,7 @@ import { PonteNoteView } from '../learn/PonteNote';
 import { correctSentence } from '../../core/library/library';
 import { Structure } from './Structure';
 import { GrammarNotes } from './GrammarNotes';
+import { MachineTranslation } from './MachineTranslation';
 
 const COLOURS: Highlight['colour'][] = ['yellow', 'green', 'blue', 'pink'];
 
@@ -154,7 +155,9 @@ export function LookupSheet({ sentence, token, onClose }: { sentence: Sentence |
             <p lang={lang}>{translation}</p>
             <div style={{ marginTop: 6 }}><SourceChip kind="checked" label={t('translation')} /></div>
           </div>
-        ) : null}
+        ) : (
+          <MachineTranslation key={sentence.id} text={sentence.text} />
+        )}
         <button className="btn btn-small" style={{ marginTop: 10 }} aria-expanded={showStructure} onClick={() => setShowStructure((v) => !v)}>
           {t('structure')}
         </button>

@@ -461,6 +461,10 @@ test('easier version screens', async ({ page, browserName }, info) => {
   await page.locator('[data-sid]').first().waitFor();
   await page.waitForTimeout(400);
   await shot('60-reader-easier');
+  await page.goto('./#/settings');
+  await page.getByRole('heading', { name: 'Translation on this phone' }).scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  await shot('61-settings-translation');
 
   await page.goto('./#/settings');
   await page.getByRole('radio', { name: 'العربيّة' }).click();
