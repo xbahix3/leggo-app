@@ -1,0 +1,32 @@
+{
+  "title": "Il faro di Capo Nero",
+  "author": "Marta Lanzi",
+  "format": "epub",
+  "cover": true,
+  "warnings": [
+    {
+      "kind": "footnotes",
+      "count": 3
+    }
+  ],
+  "chapters": [
+    {
+      "title": "Uno. La tempesta",
+      "blocks": [
+        "p: Il vento arrivò di notte, all'improvviso. Tommaso salì le scale del faro con la lanterna in mano.",
+        "p: Dalla finestra vedeva solo il mare nero e la pioggia. Il sig. Bruni, il vecchio guardiano, dormiva ancora.",
+        "quote: Chi guarda il mare di notte non è mai solo.",
+        "p: Alle tre la luce si spense. Tommaso accese una candela e aspettò l'alba."
+      ]
+    },
+    {
+      "title": "Due. La canzone del guardiano",
+      "blocks": [
+        "p: La mattina dopo il guardiano cantava in cucina una canzone antica.",
+        "verse: Torna la barca al porto,\ntorna la luce al mare,\ne chi aspetta sulla riva\nsmette di aspettare.",
+        "list: pane",
+        "list: caffè"
+      ]
+    }
+  ]
+}

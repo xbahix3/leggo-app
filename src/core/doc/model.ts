@@ -56,6 +56,12 @@ export interface Book {
   wordCount: number;
   chapterCount: number;
   archived: boolean;
+  /** Collections you put the book in (F-IM-05). */
+  collectionIds?: string[];
+  /** True when the book's own cover picture is stored in `covers`. */
+  hasCover?: boolean;
+  /** The level was estimated from the book's vocabulary at import. */
+  levelEstimated?: boolean;
   createdAt: string;
   updatedAt: string;
 }

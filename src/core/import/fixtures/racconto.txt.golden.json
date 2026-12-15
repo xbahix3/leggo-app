@@ -1,0 +1,25 @@
+{
+  "title": "La casa sul lago",
+  "author": "Anna Ferri",
+  "format": "txt",
+  "cover": false,
+  "warnings": [],
+  "chapters": [
+    {
+      "title": "Capitolo 1. L'arrivo",
+      "blocks": [
+        "p: Era una mattina di settembre quando Giulia arrivò al lago. La strada era stretta e piena di curve, e il pullman andava piano. Dal finestrino si vedevano le montagne, ancora verdi, e l'acqua grigia sotto le nuvole.",
+        "p: La casa della zia era alla fine del paese, vicino al porto. Aveva le finestre blu e un piccolo giardino con un albero di limoni. Giulia prese la valigia e suonò il campanello.",
+        "p: «Finalmente!» disse la zia Rosa. «Ti aspettavo da un'ora.»"
+      ]
+    },
+    {
+      "title": "Capitolo 2. Il segreto della zia",
+      "blocks": [
+        "p: La sera mangiarono insieme in cucina. La zia aveva preparato la pasta con il pesce del lago, e il pane era ancora caldo. Dopo cena, la zia aprì un cassetto e prese una vecchia fotografia.",
+        "p: «Questa è tua nonna» disse. «Non ti ho mai raccontato la sua storia, vero?»",
+        "p: Giulia guardò la foto per molto tempo. La donna sorrideva, davanti alla stessa casa, con le stesse finestre blu."
+      ]
+    }
+  ]
+}

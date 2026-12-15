@@ -1,0 +1,28 @@
+{
+  "title": "Lettere da Trieste",
+  "author": "Paolo Venier",
+  "format": "pdf",
+  "cover": false,
+  "warnings": [
+    {
+      "kind": "headersRemoved",
+      "count": 1
+    }
+  ],
+  "chapters": [
+    {
+      "title": "Prima lettera",
+      "blocks": [
+        "p: Cara Elena, ti scrivo dal caffè vicino al porto. Qui il vento soffia forte e la gente cammina in fretta, con il cappello in mano. Ho trovato una stanza piccola ma luminosa, al terzo piano di una casa gialla, e dalla finestra vedo le navi che partono per la Grecia. La padrona di casa è una signora gentile che parla tre lingue e cucina sempre troppo.",
+        "p: Domani comincio il lavoro alla biblioteca. Sono un po’ nervoso, ma anche contento. Ti racconterò tutto nella prossima lettera."
+      ]
+    },
+    {
+      "title": "Seconda lettera",
+      "blocks": [
+        "p: Cara Elena, la biblioteca è enorme e silenziosa. Il direttore mi ha mostrato i libri più antichi, scritti a mano, con le pagine gialle e fragili. Lavoro in una sala con altre due persone: Franco, che non parla mai, e Lucia, che parla sempre.",
+        "p: Il sabato andiamo insieme sul molo a guardare il tramonto. Il mare cambia colore ogni minuto, dal blu al rosa, e poi diventa nero."
+      ]
+    }
+  ]
+}

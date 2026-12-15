@@ -145,12 +145,36 @@ export interface LexiconEntry {
   updatedAt: string;
 }
 
-export const SCHEMA_VERSION = 2;
+/** A shelf you name yourself (F-IM-05). */
+export interface Collection {
+  id: string;
+  name: string;
+  createdAt: string;
+}
+
+/** The file you imported, kept so you can check the text against it (optional; not in backups). */
+export interface SourceFile {
+  bookId: string;
+  name: string;
+  mime: string;
+  bytes: number;
+  blob?: Blob;
+  /** Photo imports keep each page, made smaller. */
+  pages?: Blob[];
+  createdAt: string;
+}
+
+export interface CoverImage {
+  bookId: string;
+  blob: Blob;
+}
+
+export const SCHEMA_VERSION = 3;
 
 /** Stores the user owns: these go into a backup. */
 export const USER_STORES = [
   'books', 'chapters', 'sentences', 'leggoNotes', 'items', 'cards', 'reviewLogs', 'encounters', 'knowledge',
-  'highlights', 'notes', 'bookmarks', 'positions', 'sessions', 'settings', 'lexicon'
+  'highlights', 'notes', 'bookmarks', 'positions', 'sessions', 'settings', 'lexicon', 'collections'
 ] as const;
 
 export class LeggoDB extends Dexie {
@@ -172,6 +196,9 @@ export class LeggoDB extends Dexie {
   meta!: Table<MetaRow, string>;
   audio!: Table<AudioAsset, string>;
   lexicon!: Table<LexiconEntry, [string, string]>;
+  collections!: Table<Collection, string>;
+  sourceFiles!: Table<SourceFile, string>;
+  covers!: Table<CoverImage, string>;
 
   constructor(name = 'leggo') {
     super(name);
@@ -196,6 +223,11 @@ export class LeggoDB extends Dexie {
     });
     this.version(2).stores({
       lexicon: '[scope+term], scope'
+    });
+    this.version(3).stores({
+      collections: 'id, name',
+      sourceFiles: 'bookId',
+      covers: 'bookId'
     });
   }
 }
