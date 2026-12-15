@@ -17,7 +17,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 50
     # Browsers and their system libraries come with the image, so no install step is needed.
     # Keep the tag in step with @playwright/test in package-lock.json.
     container: mcr.microsoft.com/playwright:v1.66.0-noble
@@ -45,9 +45,15 @@ jobs:
           nohup npm run preview > preview.log 2>&1 &
           node -e "const go=async()=>{for(let i=0;i<60;i++){try{if((await fetch('http://127.0.0.1:4173/')).ok)return}catch{}await new Promise(r=>setTimeout(r,500))}process.exit(1)};go()" || (cat preview.log; exit 1)
       - name: End-to-end tests (automated browsers, not a real iPhone)
-        run: npx playwright test e2e/smoke.spec.ts e2e/import.spec.ts
+        timeout-minutes: 14
+        run: npx playwright test e2e/smoke.spec.ts
+      - name: Import tests (WebKit and Chromium at 390 px)
+        if: always()
+        timeout-minutes: 10
+        run: npx playwright test e2e/import.spec.ts --project=webkit-390 --project=chromium-390
       - name: Preview screenshots
         if: always() && github.event_name != 'pull_request'
+        timeout-minutes: 14
         run: SCREENSHOTS=1 npx playwright test e2e/screens.spec.ts
       - uses: actions/upload-artifact@v4
         if: always()

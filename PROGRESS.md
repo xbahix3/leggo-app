@@ -12,7 +12,8 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 | M3 The player | Done in code: prepared chapter files, read-along, locked-listening status; the real-iPhone gate (checklist items 1 to 4) is pending |
 | M4 Voices on the phone | Done in code: Paola runs on the phone (ONNX Runtime Web), chapters of your own books are prepared for locked listening, Voice Studio; checked in WebKit and Chromium in CI; the real-iPhone check is pending |
 | M5 Words and memory | Done in code: zero-tap deck, review weighted to your next chapters, chapter familiarity, dictation, shadowing, Anki export; checked in WebKit and Chromium in CI, including a review session offline |
-| M6 to M9 | Not started |
+| M6 Your own books | Done in code: import from EPUB, PDF, text files, pasted text and photos of pages, with a preview before adding; collections, archive, search, delete and a storage page; checked in WebKit and Chromium in CI |
+| M7 to M9 | Not started |
 
 ## Current state (M1)
 
@@ -62,6 +63,9 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 - Hash router, so the app works from any static folder and offline.
 - The system voice is used only for instant playback; it stops when the screen locks. Locked listening needs prepared audio (M0, M3, M4).
 - Screenshots come from CI (GitHub Actions, WebKit at the six brief widths), because this build environment has no browser.
+- Import runs on the main thread for EPUB (the browser's XML parser isn't available in workers); PDF and photo text recognition run in workers.
+- Original files and covers are kept on the phone but left out of backups, which stay small; the Storage page says so.
+- The text-recognition files are served by Leggo and cached after the first use, never fetched from a third-party site.
 - Arabic typeface: Noto Sans Arabic (Dec 15, at your request) instead of Noto Naskh Arabic, with taller lines. Arabic screens are also captured in Chromium at 390 px.
 
 ## M5 additions
@@ -72,6 +76,19 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 - Today shows how familiar the next chapter is (words you know or are learning, plus words below your chosen level, which is an inference) and how many new words it has. Names and numbers are left out.
 - Words › Practise: dictation (marks missed or differently spelled words, accents count, no score) and shadowing (record yourself and compare by ear; the recording stays in the page and is gone when you leave).
 - Words › Anki file: a CSV with Anki's header lines (Italian, English, Arabic, your sentence with the word in bold, translation, tags).
+
+## M6 additions
+
+- Import (Library › Import): an EPUB, a PDF, a text file, pasted text, or photos of printed pages. Everything happens on the phone; nothing is uploaded.
+- EPUB: chapters from the book's own table of contents, cover kept, footnotes and note links left out (and counted), verse, quotes and lists keep their shape. Books with DRM are refused with a plain explanation.
+- PDF (PDF.js): page numbers and repeated running heads removed, words split across lines joined, chapters from the PDF's outline or from large headings. Scanned PDFs without text are refused, with a pointer to the photo import.
+- Text and pasted text: chapter headings found (Capitolo, roman numerals, numbers, `# `); long text with no headings is split into parts of about 2,500 words.
+- Photos (Tesseract.js, Italian "best" model): a one-time download of about 6 MB from Leggo itself, asked for first. You check the recognised text page by page before adding; pages it's unsure of are flagged.
+- Preview before adding: title, author, a level estimated from the words (you can change it), warnings, and each chapter with its first words, to rename, edit, join with the one above or leave out. You choose whether to keep the original file.
+- Correct the text: in an imported book, the sentence sheet lets you fix a recognition or typing mistake in place (notes, highlights and saved words stay attached), with the original photos alongside.
+- Library: search titles and authors (accents and case ignored), collections as shelves, an Archived shelf. Book page: collections, archive, delete (imported books only, with a confirmation).
+- Settings › Space used by each book: text, audio, original file and cover per book, with Remove audio and Remove original.
+- Golden files for the three readers (`src/core/import/fixtures/*.golden.json`), from fixtures written for Leggo.
 
 ## Outstanding work
 
@@ -88,6 +105,9 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 - The voice download is pinned to the `main` branch of the Hugging Face repository, not a fixed revision.
 - Prepared chapters of your own books are kept as WAV (about 2.6 MB per minute).
 - M5 gate: a 5-minute review session offline on your iPhone (passes in Chromium in CI); the microphone for shadowing needs your iPhone too.
+
+- M6: scanned PDFs (pages as pictures) are refused rather than read with text recognition; photograph the pages instead.
+- M6: the 300-page and photo-import checks run in CI browsers; importing a large EPUB and photos from the camera need your iPhone.
 
 ## Known issues
 
@@ -123,5 +143,5 @@ CI runs on GitHub Actions in this private repository, which uses the free monthl
 
 ## Next steps
 
-1. M6: import (EPUB, PDF, text, photos).
+1. M7: Today, progress and the differentiators (ROADMAP.md).
 2. M0, M3 and M4 checks on your iPhone, once you want the test page hosted.
