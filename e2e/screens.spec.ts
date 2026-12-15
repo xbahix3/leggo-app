@@ -284,13 +284,13 @@ test('learning screens', async ({ page, browserName }, info) => {
   await page.getByText('Rileggi: read it again').waitFor({ timeout: 8000 }).catch(() => undefined);
   await page.waitForTimeout(400);
   await shot('37-today');
-  await page.mouse.wheel(0, 700);
+  await page.evaluate(() => window.scrollBy(0, 700));
   await page.waitForTimeout(300);
   await shot('38-today-lower');
   await page.goto('./#/progress');
   await page.waitForTimeout(500);
   await shot('39-progress');
-  await page.mouse.wheel(0, 800);
+  await page.evaluate(() => window.scrollBy(0, 800));
   await page.waitForTimeout(300);
   await shot('40-progress-lower');
   await page.goto('./#/book/starter-il-violino-di-cremona');

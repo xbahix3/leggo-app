@@ -25,7 +25,7 @@ async function rows(page: Page, store: string): Promise<Record<string, unknown>[
 test('Today opens in under 300 ms and suggests what to do next from your own reading', async ({ page }) => {
   await onboard(page);
   await page.locator('[data-sid]').nth(3).scrollIntoViewIfNeeded();
-  await page.mouse.wheel(0, 200);
+  await page.evaluate(() => window.scrollBy(0, 200));
   await page.waitForTimeout(800);
   await putRows(page, 'meta', [{ key: 'firstRead:starter-caffe-di-marco:0', value: { at: daysAgo(5), ratio: 0.2 } }]);
   await page.goto('./#/library');
@@ -120,6 +120,7 @@ test('Leggo can open straight to the last book', async ({ page }) => {
   await onboard(page);
   await page.goto('./#/settings');
   await page.getByRole('radio', { name: 'Last book' }).click();
+  await putRows(page, 'positions', [{ bookId: 'starter-caffe-di-marco', mode: 'read', sentenceId: 'starter-caffe-di-marco:0:0:0', at: new Date().toISOString() }]);
   await page.goto('./');
   await page.reload();
   await expect(page.locator('article.reading')).toBeVisible();
