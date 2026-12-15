@@ -1,3 +1,4 @@
+import { ensureStarterLibrary } from './seed';
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import { db, nowIso, SCHEMA_VERSION, USER_STORES } from './db';
 
@@ -99,6 +100,10 @@ export async function restoreBackup(zip: Uint8Array): Promise<Manifest> {
       if (firstReads.length) await db.meta.bulkPut(firstReads);
     }
   });
+  // A backup made before the latest starter stories (the easier versions, say) carries older
+  // starter books: rebuild them, keeping each one's archive state.
+  await db.meta.delete('starterVersion');
+  await ensureStarterLibrary();
   return manifest;
 }
 
