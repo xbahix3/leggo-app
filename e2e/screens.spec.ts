@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { onboard, putRows, tapWord } from './helpers';
+import { faroEpub } from './importFixtures';
 
 /**
  * Preview screenshots for the milestone report (brief §32): preview-screenshots/<milestone>/<width>/<screen>.png.
@@ -177,4 +178,67 @@ test('arabic screens', async ({ page }, info) => {
   await page.goto('./#/practise');
   await page.waitForTimeout(300);
   await shot('ar-7-practise');
+});
+
+// M6: importing your own books, the library's shelves and the storage page.
+test('import screens', async ({ page, browser, browserName }, info) => {
+  test.skip(browserName !== 'webkit', 'screenshots come from WebKit');
+  test.setTimeout(150_000);
+  const width = info.project.name.replace('webkit-', '');
+  const shot = (name: string) => page.screenshot({ path: `preview-screenshots/${MILESTONE}/${width}/${name}.png` });
+  await onboard(page);
+  await page.goto('./#/library');
+  await page.waitForTimeout(300);
+  await shot('25-library-import');
+  await page.goto('./#/import');
+  await page.waitForTimeout(200);
+  await shot('26-import-choose');
+  await page.getByTestId('import-file').setInputFiles({ name: 'faro.epub', mimeType: 'application/epub+zip', buffer: faroEpub() });
+  await page.getByLabel('Chapter 1').waitFor();
+  await page.waitForTimeout(300);
+  await shot('27-import-preview');
+  await page.locator('.import-chapters').scrollIntoViewIfNeeded();
+  await shot('28-import-chapters');
+  await page.getByRole('button', { name: 'Edit text' }).first().click();
+  await page.waitForTimeout(400);
+  await shot('29-import-edit-text');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Add to library' }).click();
+  await page.getByRole('button', { name: 'Collections' }).waitFor();
+  await page.locator('.toast').waitFor({ state: 'detached', timeout: 8000 }).catch(() => undefined);
+  await shot('30-book-imported');
+  await page.getByRole('button', { name: 'Collections' }).click();
+  await page.getByLabel('Collection name').fill('Mare');
+  await page.getByRole('dialog').getByRole('button', { name: 'Add' }).click();
+  await page.getByLabel('Collection name').fill('Da rileggere');
+  await page.getByRole('dialog').getByRole('button', { name: 'Add' }).click();
+  await page.waitForTimeout(300);
+  await shot('31-collections');
+  await page.keyboard.press('Escape');
+  const bookUrl = page.url();
+  await page.goto(`${bookUrl.replace('/book/', '/read/')}?c=1`);
+  await page.locator('.block-verse').first().scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  await shot('32-reader-verse');
+  await page.goto('./#/library');
+  await page.waitForTimeout(300);
+  await shot('33-library-shelves');
+  await page.goto('./#/settings/storage');
+  await page.waitForTimeout(400);
+  await shot('34-storage');
+
+  if (width === '390') {
+    const printer = await browser.newPage({ viewport: { width: 900, height: 600 } });
+    await printer.setContent('<body style="margin:60px;background:#fbfaf6;font:32px/1.5 Georgia,serif;color:#222"><p>La mattina Giulia prende il treno per Bologna.</p><p>Legge un libro e guarda la campagna dal finestrino.</p></body>');
+    const photo = await printer.screenshot({ type: 'jpeg', quality: 90 });
+    await printer.close();
+    await page.goto('./#/import');
+    await page.getByTestId('import-photos').setInputFiles({ name: 'pagina.jpg', mimeType: 'image/jpeg', buffer: photo });
+    await page.getByRole('heading', { name: 'Text recognition' }).waitFor();
+    await shot('35-photo-download');
+    await page.getByRole('button', { name: /Download and continue/ }).click();
+    await page.getByLabel('Photo 1').waitFor({ timeout: 90_000 });
+    await page.waitForTimeout(300);
+    await shot('36-photo-check');
+  }
 });
