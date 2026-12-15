@@ -91,6 +91,8 @@ test('the sentence sheet of your own book translates a sentence on request, and 
   await expect(section.getByText(/about \d+ MB/)).toBeVisible();
   await section.getByRole('button', { name: 'Download' }).click();
   await expect(section.getByText(/On this phone ·/)).toBeVisible({ timeout: 15 * 60_000 });
+  await page.waitForTimeout(4000); // let the "ready" notice fade before the picture
+  await section.scrollIntoViewIfNeeded();
   await page.screenshot({ path: join(out, 'mt-settings.png') });
 
   await page.goto('/#/import');
@@ -108,5 +110,7 @@ test('the sentence sheet of your own book translates a sentence on request, and 
   await expect(sheet.locator('.lk-mt p[lang="en"]')).toHaveText(/sea|beach/i, { timeout: 120_000 });
   await expect(sheet.getByText('Machine translation', { exact: true })).toBeVisible();
   await expect(sheet.getByText(/It can be wrong/)).toBeVisible();
+  await sheet.locator('.lk-mt').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
   await page.screenshot({ path: join(out, 'mt-sheet.png') });
 });

@@ -7,6 +7,8 @@ import { db, nowIso, SCHEMA_VERSION, USER_STORES } from './db';
  */
 
 export const APP_VERSION = '0.1.0';
+const FIRST_READ = 'firstRead:';
+const META_FILE = 'meta-firstRead';
 
 export interface Manifest {
   format: 'leggo-backup';
@@ -24,6 +26,10 @@ export async function exportBackup(): Promise<Uint8Array> {
     counts[name] = rows.length;
     files[`data/${name}.jsonl`] = strToU8(rows.map((r) => JSON.stringify(r)).join('\n'));
   }
+  // Rileggi's first-read snapshots live in the meta store, beside settings that aren't yours to keep.
+  const firstReads = await db.meta.where('key').startsWith(FIRST_READ).toArray();
+  counts[META_FILE] = firstReads.length;
+  files[`data/${META_FILE}.jsonl`] = strToU8(firstReads.map((r) => JSON.stringify(r)).join('\n'));
   const manifest: Manifest = { format: 'leggo-backup', appVersion: APP_VERSION, schemaVersion: SCHEMA_VERSION, createdAt: nowIso(), counts };
   files['manifest.json'] = strToU8(JSON.stringify(manifest, null, 2));
   return zipSync(files, { level: 6 });
@@ -71,12 +77,26 @@ export async function restoreBackup(zip: Uint8Array): Promise<Manifest> {
       throw new BackupError(`The backup is damaged (${name}). Nothing was changed.`);
     }
   }
+  let firstReads: { key: string; value: unknown }[] = [];
+  const mf = files[`data/${META_FILE}.jsonl`];
+  if (mf) {
+    try {
+      firstReads = strFromU8(mf).split('\n').filter(Boolean).map((l) => JSON.parse(l) as { key: string; value: unknown }).filter((r) => typeof r.key === 'string' && r.key.startsWith(FIRST_READ));
+    } catch {
+      throw new BackupError('The backup is damaged (first reads). Nothing was changed.');
+    }
+  }
   const safety = await exportBackup();
   await db.meta.put({ key: 'preRestoreSnapshot', value: { at: nowIso(), bytes: safety } });
-  await db.transaction('rw', USER_STORES.map((n) => db.table(n)), async () => {
+  await db.transaction('rw', [...USER_STORES.map((n) => db.table(n)), db.meta], async () => {
     for (const name of USER_STORES) {
       await db.table(name).clear();
       if (parsed[name]!.length) await db.table(name).bulkAdd(parsed[name]!);
+    }
+    // Backups from before M8 have no first reads: keep the ones on this device then.
+    if (mf) {
+      await db.meta.where('key').startsWith(FIRST_READ).delete();
+      if (firstReads.length) await db.meta.bulkPut(firstReads);
     }
   });
   return manifest;

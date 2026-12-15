@@ -29,6 +29,23 @@ describe('backup and restore', () => {
     expect(await db.books.count()).toBe(14); // 8 stories and 6 easier retellings
   });
 
+  it('keeps Rileggi first reads, and leaves the device’s own when an older backup has none', async () => {
+    await db.meta.put({ key: 'firstRead:starter-caffe-di-marco:0', value: { at: '2026-12-01T00:00:00Z', ratio: 0.71 } });
+    await db.meta.put({ key: 'starterVersion', value: 2 });
+    const zip = await exportBackup();
+    await db.meta.delete('firstRead:starter-caffe-di-marco:0');
+    await db.meta.put({ key: 'firstRead:starter-una-nuova-casa:0', value: { at: '2026-12-02T00:00:00Z', ratio: 0.5 } });
+    const manifest = await restoreBackup(zip);
+    expect(manifest.counts['meta-firstRead']).toBe(1);
+    expect(await db.meta.get('firstRead:starter-caffe-di-marco:0')).toMatchObject({ value: { ratio: 0.71 } });
+    expect(await db.meta.get('firstRead:starter-una-nuova-casa:0')).toBeUndefined();
+    expect((await db.meta.get('starterVersion'))?.value).toBe(2);
+
+    const old = zipSync({ 'manifest.json': strToU8('{"format":"leggo-backup","schemaVersion":1}') });
+    await restoreBackup(old);
+    expect(await db.meta.get('firstRead:starter-caffe-di-marco:0')).toBeTruthy();
+  });
+
   it('keeps a snapshot of the data it replaced', async () => {
     await db.settings.put({ key: 'theme', value: 'piazza' });
     const zip = await exportBackup();
