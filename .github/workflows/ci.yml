@@ -70,6 +70,9 @@ jobs:
       - name: Desktop browsers (Chrome, Firefox and Safari's engine at 1280 px)
         if: always()
         timeout-minutes: 10
+        # Firefox refuses to start when HOME belongs to another user, as it does in this container.
+        env:
+          HOME: /root
         run: SCREENSHOTS=1 MILESTONE=m9 npx playwright test e2e/platforms.spec.ts --project=desktop-chromium --project=desktop-firefox --project=desktop-webkit
       # Each milestone's screenshots cover the screens it touched; earlier ones stay in their own folders.
       - name: Preview screenshots

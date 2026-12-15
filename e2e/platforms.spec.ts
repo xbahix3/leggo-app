@@ -43,5 +43,5 @@ test('the book page offers the easier version, and the player opens', async ({ p
   await page.goto('./#/book/starter-la-lettera-nel-cassetto');
   await expect(page.getByRole('radio', { name: /Easier/ })).toBeVisible();
   await page.goto('./#/listen/starter-caffe-di-marco');
-  await expect(page.getByRole('button', { name: /Play/ }).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Listen', exact: true }).first()).toBeVisible();
 });

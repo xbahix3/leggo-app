@@ -450,11 +450,11 @@ test('easier version screens', async ({ page, browserName }, info) => {
 
   await onboard(page);
   await page.goto(`./#/book/${lettera}`);
-  await page.getByRole('radiogroup').waitFor();
+  await page.locator('.version-pick').getByRole('radiogroup').waitFor();
   await page.waitForTimeout(400);
   await shot('58-book-versions');
   await page.goto(`./#/book/${lettera}-easier`);
-  await page.getByRole('radiogroup').waitFor();
+  await page.locator('.version-pick').getByRole('radiogroup').waitFor();
   await page.waitForTimeout(400);
   await shot('59-book-easier');
   await page.goto(`./#/read/${lettera}-easier?c=0`);
@@ -469,7 +469,7 @@ test('easier version screens', async ({ page, browserName }, info) => {
   await page.goto('./#/settings');
   await page.getByRole('radio', { name: 'العربيّة' }).click();
   await page.goto(`./#/book/${lettera}-easier`);
-  await page.getByRole('radiogroup').waitFor();
+  await page.locator('.version-pick').getByRole('radiogroup').waitFor();
   await page.waitForTimeout(400);
   await shot('ar-14-book-versions');
 });

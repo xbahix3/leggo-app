@@ -30,7 +30,6 @@
   font-family: var(--font-read);
   font-size: 15px;
   color: var(--ink-muted);
-  opacity: 0.7;
   display: -webkit-box;
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
