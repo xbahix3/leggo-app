@@ -14,7 +14,8 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 | M5 Words and memory | Done in code: zero-tap deck, review weighted to your next chapters, chapter familiarity, dictation, shadowing, Anki export; checked in WebKit and Chromium in CI, including a review session offline |
 | M6 Your own books | Done in code: import from EPUB, PDF, text files, pasted text and photos of pages, with a preview before adding; collections, archive, search, delete and a storage page; checked in WebKit and Chromium in CI |
 | M7 Today, progress and the differentiators | Done in code: adaptive Today, a progress page, a difficulty strip per chapter, Rileggi, Nebbia, Ponte, Frasario and Ascolta-leggi-riascolta; checked in WebKit and Chromium in CI |
-| M8 to M9 | Not started |
+| M8 Explanations, deepened | Done in code: grammar notes and a grammar lens (151 patterns), Arabic meanings for the 3,000 most common words, easier retellings of the six A2 and B1 stories, and opt-in translation into English on the phone; checked in WebKit and Chromium in CI |
+| M9 Polish | Done in code: smaller first load, accessibility check of every screen, upgrade and backup tests, desktop pass, install guide, licences test and the real-iPhone checklist. The release tag and hosting wait for your yes, and the iPhone checklist for your phone |
 
 ## Current state (M1)
 
@@ -104,15 +105,34 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 - Ascolta-leggi-riascolta (book page): listen without the text, read with lookups, listen again; Leggo compares your "What?" taps in the two listens.
 - Settings › When Leggo opens: Today, the last book, or the last listening.
 
+## M8 additions
+
+- Grammar notes in the sentence sheet and a grammar lens in the reader, in English and Arabic: 151 patterns over the dictionary's readings (tenses, pronouns, articulated prepositions, the si, and more), checked by hand on the starter stories at about 98% precision.
+- Arabic meanings for the 3,000 most common words (1,911 new lines in `src/content/dict/ar-common.txt`), written by Claude and not yet checked by a fusha reader.
+- Easier retellings: each A2 and B1 story has a version one level down with shorter sentences, the same chapter titles and English and fusha translations. The book page has an Original and Easier switch; each version keeps its own reading place, and both have prepared narration.
+- Translation on the phone (Settings → Translation on this phone): Opus-MT Italian to English, a one-time download of about 147 MB from Hugging Face, only when you press Download. It runs in a background worker; nothing you read leaves the phone. In the sentence sheet, sentences without a checked translation get a "Translate on this phone" button, and the result is marked as machine translation that can be wrong.
+- Measured on all 232 starter sentences in WebKit and Chromium: chrF 74.9 against the stories' own translations (A1 77.9, A2 75.6, B1 70.5), about 0.9 s per sentence and 2.2 s at worst. Names get translated (Tommaso comes out as Thomas).
+- Italian to Arabic machine translation isn't offered: the open models score chrF 44 directly and 39 through English, too low to be useful. The human adequacy ratings in TEST_STRATEGY.md §3 haven't been done.
+- Backups now keep Rileggi's first reads.
+- Research note, parked: a small language model on the phone (`docs/research/on-device-language-model.md`).
+
+## M9 additions
+
+- First load: the main file is 185 KB gzipped (it was 312 KB). The three tabs are in it; every other screen, the starter stories and the Arabic word list load when first needed and are kept offline like the rest.
+- Accessibility: every screen in Carta, Piazza and Notturno, in English and in Arabic, is checked with axe against WCAG 2.2 A and AA, including target size, in WebKit and Chromium. The reader and its sheet are checked by keyboard alone. VoiceOver on an iPhone is on the checklist.
+- Upgrades: a database from schema version 1 opens with every row kept, older starter stories are brought up to date without losing archive state, reading places or saved words, and an older backup restores into the new version. Fixed: restoring a backup made before the easier versions left them out.
+- Desktop: the main paths pass in Chrome, Firefox and Safari's engine at 1280 px, with the reading column kept to a comfortable line length. Android Chrome is covered by the Chromium runs at 390 px.
+- Install guide (`docs/INSTALL.md`) and the real-iPhone checklist with a results table (`docs/IPHONE_CHECKLIST.md`).
+- The Sources and licences page names every library that ships, and a test keeps it that way.
+
 ## Outstanding work
 
 - M1: the two public-domain classics (Pinocchio and one late-19th-century collection). The editions must be fetched and checked; this build environment cannot download them.
 - M1: install-from-Safari, offline and 60-second first-use checks on your iPhone.
 - M0: test page hosting (your yes), locked listening proof, voice bake-off (model files must be downloaded on a machine that can reach Hugging Face).
 - Fusha translations, glosses and notes were written by Claude and need a check by a fusha reader.
-- Code splitting: the main bundle is 195 KB gzipped; split by route in M9.
 - Dictionary pack: forms of lemmas outside the top 15,000 or outside the frequency list don't resolve (for example `camminò`); a bigger pack or a second tier comes later.
-- Arabic meanings exist for about 875 lemmas (starter plus pack); the rest show English.
+- Arabic meanings exist for about 2,800 lemmas (starter plus pack); the rest show English. The 1,911 added in M8 need a fusha reader's check, in batches of 250 as TEST_STRATEGY.md §3 plans.
 - M3 gate: locked listening, chapter-to-chapter play and lock-screen controls need your iPhone (TEST_STRATEGY.md §2, items 1 to 4).
 - Narration quality needs a listen. Word error rates are 12 to 15% by Whisper small (see M4).
 - M4 gate: preparing a chapter on your iPhone and listening with the screen locked.
@@ -123,7 +143,8 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 - M6: scanned PDFs (pages as pictures) are refused rather than read with text recognition; photograph the pages instead.
 - M6: the 300-page and photo-import checks run in CI browsers; importing a large EPUB and photos from the camera need your iPhone.
 - M7: the Ponte and Frasario lists were written by Claude from the usual etymologies and need a check by a person; the Arabic notes need a fusha reader.
-- M7: first-read snapshots for Rileggi are not in backups yet.
+- M8: the easier retellings need a read by a person; machine translation needs the human adequacy ratings (TEST_STRATEGY.md §3); the translation model is pinned to the `main` branch on Hugging Face.
+- M9: the release tag, and hosting for the iPhone checks, wait for your yes. The iPhone checklist (`docs/IPHONE_CHECKLIST.md`) is the gate for M9 and for M0 and M3 to M5.
 
 ## Known issues
 
@@ -159,5 +180,5 @@ CI runs on GitHub Actions in this private repository, which uses the free monthl
 
 ## Next steps
 
-1. M8: offline explanations, deepened (ROADMAP.md).
-2. M0, M3 and M4 checks on your iPhone, once you want the test page hosted.
+1. Your yes to host Leggo, so the iPhone checklist can run, and to tag a release. Free hosts exist, but GitHub Pages is free only for public repositories, so the choice of host is yours.
+2. A fusha reader's check of the Arabic, and a person's read of the Ponte, Frasario and easier stories.

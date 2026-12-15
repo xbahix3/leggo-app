@@ -50,4 +50,4 @@ npx vite preview --host   # serves dist/ on your network
 
 The offline service worker only runs on HTTPS or on `localhost`, so a phone opening your
 computer's address over plain HTTP gets the app without offline support. Any static host
-with HTTPS (for example GitHub Pages, which is free) serves `dist/` as it is.
+with HTTPS serves `dist/` as it is. GitHub Pages is one, free for public repositories only.
