@@ -274,6 +274,7 @@ const STRINGS = {
   shortChapter: { en: 'very short', ar: 'قصيرٌ جدًّا' },
   audioRemoved: { en: 'Audio removed. You can make it again any time.', ar: 'حُذف الصوت، ويمكنك إنشاؤه من جديد متى شئت.' },
   originalRemoved: { en: 'Original removed. The book stays.', ar: 'حُذف الأصل، وبقي الكتاب.' },
+  importSaveFailed: { en: 'The book couldn’t be saved on this phone. Nothing was added.', ar: 'تعذّر حفظ الكتاب على هذا الهاتف، ولم يُضَف شيء.' },
   dailyCapReached: { en: 'That’s 50 cards today. The rest wait for tomorrow.', ar: 'راجعتَ ٥٠ بطاقة اليوم، والباقي ينتظر الغد.' }
 } satisfies Record<string, Record<UiLang, string>>;
 

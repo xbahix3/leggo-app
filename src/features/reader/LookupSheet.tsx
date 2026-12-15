@@ -245,7 +245,7 @@ function CorrectText({ sentence }: { sentence: Sentence }) {
   const [draft, setDraft] = useState(sentence.text);
   const [showPages, setShowPages] = useState(false);
   const pages = useLiveQuery(async () => (await db.sourceFiles.get(sentence.bookId))?.pages ?? [], [sentence.bookId]);
-  const urls = useMemo(() => (showPages ? (pages ?? []).map((b) => URL.createObjectURL(b)) : []), [pages, showPages]);
+  const urls = useMemo(() => (showPages ? (pages ?? []).map((b) => URL.createObjectURL(new Blob([b], { type: 'image/jpeg' }))) : []), [pages, showPages]);
   useEffect(() => () => urls.forEach((u) => URL.revokeObjectURL(u)), [urls]);
 
   if (!editing) {

@@ -158,15 +158,20 @@ export interface SourceFile {
   name: string;
   mime: string;
   bytes: number;
-  blob?: Blob;
-  /** Photo imports keep each page, made smaller. */
-  pages?: Blob[];
+  /**
+   * File contents as plain bytes, not a Blob: Safari can refuse Blobs in IndexedDB (private
+   * browsing, and the WebKit test browser), while bytes always store.
+   */
+  data?: ArrayBuffer;
+  /** Photo imports keep each page, made smaller, as JPEG bytes. */
+  pages?: ArrayBuffer[];
   createdAt: string;
 }
 
 export interface CoverImage {
   bookId: string;
-  blob: Blob;
+  data: ArrayBuffer;
+  mime: string;
 }
 
 export const SCHEMA_VERSION = 3;

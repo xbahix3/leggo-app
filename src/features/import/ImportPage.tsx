@@ -304,6 +304,9 @@ function Preview({ draft: initial, original, onAdded }: { draft: ImportDraft; or
       await saveImported(built, { ...(initial.cover ? { cover: initial.cover } : {}), ...(keep && original ? { original } : {}) });
       toast(t('addedToLibrary'));
       onAdded(id);
+    } catch (e) {
+      console.error('Saving the imported book failed', e);
+      toast(t('importSaveFailed'));
     } finally {
       setBusy(false);
     }

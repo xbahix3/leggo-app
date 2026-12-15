@@ -18,8 +18,8 @@ const EMBLEMS = [
 
 /** An imported book's own cover picture, when it has one. */
 function useCoverUrl(bookId: string | undefined, has: boolean | undefined): string | null {
-  const blob = useLiveQuery(async () => (bookId && has ? ((await db.covers.get(bookId))?.blob ?? null) : null), [bookId, has]);
-  const url = useMemo(() => (blob ? URL.createObjectURL(blob) : null), [blob]);
+  const row = useLiveQuery(async () => (bookId && has ? ((await db.covers.get(bookId)) ?? null) : null), [bookId, has]);
+  const url = useMemo(() => (row ? URL.createObjectURL(new Blob([row.data], { type: row.mime })) : null), [row]);
   useEffect(() => () => {
     if (url) URL.revokeObjectURL(url);
   }, [url]);

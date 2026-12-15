@@ -14,15 +14,19 @@ export interface KeepOriginal {
 /** Writes an imported book in one transaction, so a failed import leaves nothing behind. */
 export async function saveImported(built: BuiltBook, extras: { cover?: Blob; original?: KeepOriginal }): Promise<string> {
   const id = built.book.id;
+  // Read the files into bytes before the transaction: awaiting anything else inside it would end it.
+  const cover = extras.cover ? { bookId: id, data: await extras.cover.arrayBuffer(), mime: extras.cover.type || 'image/jpeg' } : null;
+  const o = extras.original;
+  const data = o?.blob ? await o.blob.arrayBuffer() : undefined;
+  const pages = o?.pages ? await Promise.all(o.pages.map((p) => p.arrayBuffer())) : undefined;
   await db.transaction('rw', [db.books, db.chapters, db.sentences, db.covers, db.sourceFiles], async () => {
     await db.books.put(built.book);
     await db.chapters.bulkPut(built.chapters);
     await db.sentences.bulkPut(built.sentences);
-    if (extras.cover) await db.covers.put({ bookId: id, blob: extras.cover });
-    const o = extras.original;
+    if (cover) await db.covers.put(cover);
     if (o) {
-      const bytes = (o.blob?.size ?? 0) + (o.pages ?? []).reduce((n, p) => n + p.size, 0);
-      await db.sourceFiles.put({ bookId: id, name: o.name, mime: o.mime, bytes, ...(o.blob ? { blob: o.blob } : {}), ...(o.pages ? { pages: o.pages } : {}), createdAt: nowIso() });
+      const bytes = (data?.byteLength ?? 0) + (pages ?? []).reduce((n, p) => n + p.byteLength, 0);
+      await db.sourceFiles.put({ bookId: id, name: o.name, mime: o.mime, bytes, ...(data ? { data } : {}), ...(pages ? { pages } : {}), createdAt: nowIso() });
     }
   });
   return id;
@@ -110,7 +114,7 @@ export async function storageByBook(): Promise<BookStorage[]> {
       text,
       audio: audio.filter((a) => a.bookId === b.id).reduce((n, a) => n + (a.blob?.size ?? 0), 0),
       original: originals.find((o) => o.bookId === b.id)?.bytes ?? 0,
-      cover: covers.find((c) => c.bookId === b.id)?.blob.size ?? 0
+      cover: covers.find((c) => c.bookId === b.id)?.data.byteLength ?? 0
     });
   }
   return out.sort((a, b) => b.text + b.audio + b.original + b.cover - (a.text + a.audio + a.original + a.cover));

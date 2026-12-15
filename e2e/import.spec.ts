@@ -9,6 +9,14 @@ async function chooseFile(page: Page, name: string, mimeType: string, buffer: Bu
 
 const addToLibrary = (page: Page) => page.getByRole('button', { name: 'Add to library' });
 
+// Print the page's own errors into the test log, so a failure in CI says why.
+test.beforeEach(({ page }) => {
+  page.on('console', (m) => {
+    if (m.type() === 'error') console.log(`[page error] ${m.text()}`);
+  });
+  page.on('pageerror', (e) => console.log(`[page exception] ${e.message}`));
+});
+
 test('pasted text becomes a book you can open and read', async ({ page }) => {
   await onboard(page);
   await page.goto('./#/library');
@@ -95,7 +103,7 @@ test('a photo of a page is read on the phone, checked and corrected', async ({ p
   await page.locator('[data-sid]').first().focus();
   await page.keyboard.press('Enter');
   await page.getByRole('dialog').getByRole('button', { name: 'Correct the text' }).click();
-  await page.getByRole('dialog').locator('#correct-input').fill('La mattina Giulia prende il treno per Bologna.');
+  await page.getByRole('dialog').locator('#correct-input').fill('Ogni mattina Giulia prende il treno per Bologna.');
   await page.getByRole('dialog').getByRole('button', { name: 'Show the original' }).click();
   await expect(page.getByRole('dialog').getByRole('img', { name: 'Photo 1' })).toBeVisible();
   await page.getByRole('dialog').getByRole('button', { name: 'Save', exact: true }).click();
