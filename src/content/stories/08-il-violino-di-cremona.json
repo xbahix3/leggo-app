@@ -59,5 +59,45 @@
       "en": "\"controluce\" means against the light, held up so that light shines through.",
       "ar": "‏«controluce» تعني في مواجهة الضوء، أي مرفوعًا بحيث ينفذ الضوء من خلاله."
     }
+  },
+  "easier": {
+    "level": "A2",
+    "chapters": [
+      {
+        "title": "La bottega",
+        "paragraphs": [
+          [
+            ["Il maestro Ferri costruiva violini a Cremona.", "Maestro Ferri made violins in Cremona.", "كان المعلّم فيرّي يصنع الكمانات في كريمونا."],
+            ["Nella sua bottega c'erano molti violini senza corde.", "In his workshop there were many violins without strings.", "في ورشته كانت كماناتٌ كثيرة بلا أوتار."],
+            ["Il maestro aveva settantatré anni, ma lavorava ancora tutto il giorno.", "The maestro was seventy-three, but he still worked all day.", "كان المعلّم في الثالثة والسبعين، لكنه ظلّ يعمل طوال اليوم."]
+          ],
+          [
+            ["Un giorno è arrivato un ragazzo di diciannove anni.", "One day a nineteen-year-old boy arrived.", "وفي يومٍ من الأيام جاء شابٌّ في التاسعة عشرة."],
+            ["Si chiamava Nicolò e voleva imparare il mestiere.", "His name was Nicolò and he wanted to learn the trade.", "كان اسمه نيكولو، وكان يريد أن يتعلم الصنعة."],
+            ["«Sai suonare?», ha chiesto il maestro.", "\"Can you play?\" asked the maestro.", "سأل المعلّم: «هل تعرف العزف؟»"],
+            ["«No», ha detto Nicolò. «Ma so ascoltare.»", "\"No,\" said Nicolò. \"But I know how to listen.\"", "قال نيكولو: «لا، لكنني أعرف كيف أُصغي.»"]
+          ]
+        ]
+      },
+      {
+        "title": "Il primo violino",
+        "paragraphs": [
+          [
+            ["Per due anni Nicolò non ha toccato un violino.", "For two years Nicolò didn't touch a violin.", "طوالَ سنتين لم يلمس نيكولو كمانًا."],
+            ["Tagliava il legno e puliva gli attrezzi.", "He cut wood and cleaned the tools.", "كان يقطع الخشب وينظّف الأدوات."],
+            ["Ogni giorno il maestro gli chiedeva: «Che cosa senti?»", "Every day the maestro asked him: \"What do you hear?\"", "وكلَّ يوم كان المعلّم يسأله: «ماذا تسمع؟»"]
+          ],
+          [
+            ["Il terzo inverno Nicolò ha costruito il suo primo violino.", "In the third winter Nicolò made his first violin.", "في الشتاء الثالث صنع نيكولو كمانه الأول."],
+            ["Il maestro ha chiamato una violinista.", "The maestro called a violinist.", "فاستدعى المعلّم عازفةَ كمان."]
+          ],
+          [
+            ["Quando la donna ha suonato, Nicolò ha chiuso gli occhi.", "When the woman played, Nicolò closed his eyes.", "وعندما عزفت المرأة أغمض نيكولو عينيه."],
+            ["Non sapeva suonare, ma conosceva ogni suono.", "He couldn't play, but he knew every sound.", "لم يكن يعرف العزف، لكنه كان يعرف كلَّ صوت."],
+            ["«Hai visto?», ha detto il maestro. «Sai ascoltare.»", "\"You see?\" said the maestro. \"You know how to listen.\"", "قال المعلّم: «أرأيت؟ أنت تعرف كيف تُصغي.»"]
+          ]
+        ]
+      }
+    ]
   }
 }

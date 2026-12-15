@@ -62,6 +62,10 @@ export interface Book {
   hasCover?: boolean;
   /** The level was estimated from the book's vocabulary at import. */
   levelEstimated?: boolean;
+  /** A starter story's easier retelling points back to the story it retells; it stays off the shelves. */
+  versionOf?: string;
+  /** The story's easier retelling, when it has one. */
+  easierId?: string;
   createdAt: string;
   updatedAt: string;
 }

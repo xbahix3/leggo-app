@@ -68,5 +68,50 @@
       "en": "\"che mi avessi dimenticata\": congiuntivo trapassato after pensare che, for an earlier action. The participle agrees with mi (a woman).",
       "ar": "‏«che mi avessi dimenticata»: صيغة الالتزام في الماضي الأسبق بعد pensare che لحدثٍ سابق. ويطابق اسمُ المفعول الضميرَ mi (لأنّ المتكلّمة امرأة)."
     }
+  },
+  "easier": {
+    "level": "A2",
+    "chapters": [
+      {
+        "title": "La scrivania",
+        "paragraphs": [
+          [
+            ["La zia Ada è morta in primavera, a novantun anni.", "Aunt Ada died in the spring, at ninety-one.", "تُوفّيت العمة آدا في الربيع عن واحدٍ وتسعين عامًا."],
+            ["In autunno Elena è andata a Trieste per svuotare la sua casa.", "In the autumn Elena went to Trieste to empty her house.", "في الخريف ذهبت إلينا إلى ترييستي لتُفرغ بيتها."],
+            ["Nelle stanze c'era ancora odore di caffè e di libri vecchi.", "The rooms still smelled of coffee and old books.", "كانت في الغرف ما تزال رائحةُ القهوة والكتب القديمة."]
+          ],
+          [
+            ["L'ultimo giorno Elena ha aperto la scrivania della zia.", "On the last day Elena opened her aunt's desk.", "في اليوم الأخير فتحت إلينا مكتبَ عمتها."],
+            ["In un cassetto c'era una busta azzurra.", "In a drawer there was a light blue envelope.", "في أحد الأدراج كان ظرفٌ أزرقُ فاتح."],
+            ["Sulla busta c'era solo un nome: «Paolo».", "On the envelope there was only a name: \"Paolo\".", "على الظرف كان اسمٌ واحد فقط: «باولو»."]
+          ],
+          [
+            ["Elena non sapeva cosa fare.", "Elena didn't know what to do.", "لم تكن إلينا تعرف ماذا تفعل."],
+            ["Era una lettera privata.", "It was a private letter.", "كانت رسالةً خاصة."],
+            ["Alla fine si è seduta vicino alla finestra e l'ha aperta.", "In the end she sat down by the window and opened it.", "وفي النهاية جلست بجانب النافذة وفتحتها."]
+          ]
+        ]
+      },
+      {
+        "title": "Caro Paolo",
+        "paragraphs": [
+          [
+            ["«Caro Paolo, finalmente ho il coraggio di scriverti.", "\"Dear Paolo, at last I have the courage to write to you.", "«عزيزي باولو، أخيرًا صارت عندي الشجاعة لأكتب إليك."],
+            ["Nel 1956 ti ho aspettato alla stazione, ma tu non sei venuto.", "In 1956 I waited for you at the station, but you didn't come.", "في عام 1956 انتظرتُك في المحطة، لكنك لم تأتِ."],
+            ["Per molti anni ho pensato a te.»", "For many years I thought about you.\"", "فكّرتُ فيك سنواتٍ كثيرة.»"]
+          ],
+          [
+            ["La lettera non aveva una fine.", "The letter had no ending.", "لم تكن للرسالة نهاية."],
+            ["Elena è rimasta ferma per molti minuti.", "Elena stayed still for many minutes.", "بقيت إلينا ساكنةً دقائقَ كثيرة."],
+            ["Poi ha telefonato a sua madre.", "Then she phoned her mother.", "ثم اتصلت بأمها."],
+            ["«Mamma, chi era Paolo?»", "\"Mum, who was Paolo?\"", "«أمي، مَن كان باولو؟»"]
+          ],
+          [
+            ["La madre non ha parlato per molto tempo.", "Her mother didn't speak for a long time.", "لم تتكلم الأم وقتًا طويلًا."],
+            ["«Era tuo nonno», ha detto alla fine.", "\"He was your grandfather,\" she said at last.", "قالت أخيرًا: «كان جدَّكِ»."]
+          ]
+        ]
+      }
+    ]
   }
 }

@@ -66,5 +66,49 @@
       "en": "\"le\" here is an indirect object pronoun: to her. \"le ha offerto\" = offered (to) her.",
       "ar": "‏«le» هنا ضميرُ مفعولٍ غير مباشر بمعنى «لها». «le ha offerto» أي قدّمت لها."
     }
+  },
+  "easier": {
+    "level": "A1",
+    "chapters": [
+      {
+        "title": "In stazione",
+        "paragraphs": [
+          [
+            ["È sabato mattina e Giulia è alla stazione di Firenze.", "It is Saturday morning and Giulia is at the station in Florence.", "إنه صباحُ السبت، وجوليا في محطة فلورنسا."],
+            ["Vuole prendere il treno per Napoli.", "She wants to take the train to Naples.", "تريد أن تركب القطار إلى نابولي."],
+            ["Suo fratello Luca abita a Napoli.", "Her brother Luca lives in Naples.", "أخوها لوكا يسكن في نابولي."]
+          ],
+          [
+            ["Alla biglietteria c'è una fila lunga.", "There is a long queue at the ticket office.", "عند شبّاك التذاكر طابورٌ طويل."],
+            ["Giulia compra un biglietto.", "Giulia buys a ticket.", "تشتري جوليا تذكرة."],
+            ["«Il treno parte dal binario sei», dice l'impiegato.", "\"The train leaves from platform six,\" says the clerk.", "يقول الموظف: «يغادر القطار من الرصيف السادس»."]
+          ],
+          [
+            ["Giulia guarda il tabellone.", "Giulia looks at the departures board.", "تنظر جوليا إلى لوحة المواعيد."],
+            ["Accanto al suo treno c'è una parola rossa: «ritardo».", "Next to her train there is a red word: \"delay\".", "بجانب قطارها كلمةٌ حمراء: «تأخير»."],
+            ["Il treno ha quaranta minuti di ritardo.", "The train is forty minutes late.", "القطار متأخرٌ أربعين دقيقة."]
+          ]
+        ]
+      },
+      {
+        "title": "Il viaggio",
+        "paragraphs": [
+          [
+            ["Giulia scrive a Luca: «Arrivo tardi, scusa!»", "Giulia writes to Luca: \"I'm arriving late, sorry!\"", "تكتب جوليا إلى لوكا: «سأصل متأخرةً، آسفة!»"],
+            ["Luca risponde: «Nessun problema. Ti aspetto.»", "Luca answers: \"No problem. I'll wait for you.\"", "يجيب لوكا: «لا مشكلة. سأنتظرك.»"]
+          ],
+          [
+            ["Sul treno Giulia si siede vicino al finestrino.", "On the train Giulia sits down by the window.", "في القطار تجلس جوليا بجانب النافذة."],
+            ["Fuori ci sono colline verdi e piccoli paesi.", "Outside there are green hills and small towns.", "في الخارج تلالٌ خضراء وقرًى صغيرة."],
+            ["Una signora le offre un'arancia.", "A lady offers her an orange.", "تقدّم لها سيدةٌ برتقالة."],
+            ["Parlano di cucina e di viaggi per due ore.", "They talk about cooking and travel for two hours.", "تتحدثان عن الطبخ والسفر ساعتين."]
+          ],
+          [
+            ["Il treno arriva a Napoli.", "The train arrives in Naples.", "يصل القطار إلى نابولي."],
+            ["Giulia pensa: «Il ritardo è la parte più bella del viaggio.»", "Giulia thinks: \"The delay is the best part of the trip.\"", "تفكّر جوليا: «التأخير أجملُ جزءٍ في الرحلة.»"]
+          ]
+        ]
+      }
+    ]
   }
 }

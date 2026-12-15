@@ -43,8 +43,8 @@ export function TodayPage() {
     return book && !book.archived ? { ...p, book, line: sentence?.text ?? '' } : null;
   }, []);
   const suggestion = useLiveQuery(async () => {
-    const books = (await db.books.toArray()).filter((b) => !b.archived);
-    const started = new Set((await db.positions.toArray()).map((p) => p.bookId));
+    const books = (await db.books.toArray()).filter((b) => !b.archived && !b.versionOf);
+    const started = new Set((await db.positions.toArray()).map((p) => p.bookId.replace(/-easier$/, '')));
     const target = LEVEL_ORDER.indexOf(level);
     const fresh = books.filter((b) => !started.has(b.id) && b.source === 'starter');
     fresh.sort((a, b) => Math.abs(LEVEL_ORDER.indexOf(a.level) - target) - Math.abs(LEVEL_ORDER.indexOf(b.level) - target) || a.title.localeCompare(b.title));

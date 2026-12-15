@@ -59,11 +59,17 @@ jobs:
         if: always()
         timeout-minutes: 10
         run: npx playwright test e2e/grammar.spec.ts --project=webkit-320 --project=webkit-390 --project=chromium-390
+      - name: Easier version tests (WebKit at 320 and 390 px, Chromium at 390 px)
+        if: always()
+        timeout-minutes: 10
+        run: npx playwright test e2e/easier.spec.ts --project=webkit-320 --project=webkit-390 --project=chromium-390
       # Each milestone's screenshots cover the screens it touched; earlier ones stay in their own folders.
       - name: Preview screenshots
         if: always() && github.event_name != 'pull_request'
-        timeout-minutes: 14
-        run: SCREENSHOTS=1 npx playwright test e2e/screens.spec.ts --grep "grammar screens"
+        timeout-minutes: 20
+        run: |
+          SCREENSHOTS=1 MILESTONE=m7 npx playwright test e2e/screens.spec.ts --grep "learning screens"
+          SCREENSHOTS=1 npx playwright test e2e/screens.spec.ts --grep "grammar screens|easier version screens"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

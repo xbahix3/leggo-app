@@ -65,5 +65,50 @@
       "en": "\"ne\" replaces a quantity of something already mentioned: \"ne trova molte\" = she finds many (of them).",
       "ar": "‏«ne» تحلّ محلّ كمّيّةٍ من شيءٍ سبق ذكره: «ne trova molte» أي تجد كثيرًا منها."
     }
+  },
+  "easier": {
+    "level": "A1",
+    "chapters": [
+      {
+        "title": "Ballarò",
+        "paragraphs": [
+          [
+            ["Amira è a Palermo con la sua amica Chiara.", "Amira is in Palermo with her friend Chiara.", "أميرة في باليرمو مع صديقتها كيارا."],
+            ["Oggi vanno al mercato di Ballarò.", "Today they go to the Ballarò market.", "اليوم تذهبان إلى سوق بالّارو."],
+            ["Il mercato è pieno di voci e di colori.", "The market is full of voices and colours.", "السوق مليءٌ بالأصوات والألوان."]
+          ],
+          [
+            ["Un uomo grida: «Arance! Carciofi!»", "A man shouts: \"Oranges! Artichokes!\"", "يصيح رجل: «برتقال! خرشوف!»"],
+            ["Amira guarda i carciofi.", "Amira looks at the artichokes.", "تنظر أميرة إلى الخرشوف."],
+            ["«Carciofo», dice. «In arabo è kharshuf.»", "\"Carciofo,\" she says. \"In Arabic it is kharshuf.\"", "تقول: «كارتشوفو. وبالعربية هو خرشوف.»"]
+          ],
+          [
+            ["Chiara dice: «Tanti anni fa gli arabi sono venuti in Sicilia.", "Chiara says: \"Many years ago the Arabs came to Sicily.", "تقول كيارا: «قبل سنواتٍ كثيرة جاء العرب إلى صقلية."],
+            ["Hanno portato le arance e lo zucchero.", "They brought oranges and sugar.", "وجلبوا البرتقال والسكر."],
+            ["E anche le parole.»", "And words too.\"", "والكلماتِ أيضًا.»"]
+          ]
+        ]
+      },
+      {
+        "title": "Il prezzo giusto",
+        "paragraphs": [
+          [
+            ["Amira vuole comprare lo zafferano per sua madre.", "Amira wants to buy saffron for her mother.", "تريد أميرة أن تشتري الزعفران لأمها."],
+            ["«Quanto costa?», chiede.", "\"How much is it?\" she asks.", "تسأل: «بكم هو؟»"],
+            ["«Dieci euro», dice il venditore.", "\"Ten euros,\" says the seller.", "يقول البائع: «عشرة يوروهات»."]
+          ],
+          [
+            ["«Dieci? È troppo!», dice Chiara.", "\"Ten? That's too much!\" says Chiara.", "تقول كيارا: «عشرة؟ هذا كثير!»"],
+            ["Il venditore ride.", "The seller laughs.", "يضحك البائع."],
+            ["«Va bene, otto. Lei parla la lingua dei miei nonni.»", "\"All right, eight. You speak my grandparents' language.\"", "«حسنًا، ثمانية. أنتِ تتكلمين لغةَ أجدادي.»"]
+          ],
+          [
+            ["Amira paga e sorride.", "Amira pays and smiles.", "تدفع أميرة وتبتسم."],
+            ["Al mercato trova tante parole arabe.", "At the market she finds many Arabic words.", "في السوق تجد كلماتٍ عربيةً كثيرة."],
+            ["Ogni parola è un piccolo ponte.", "Every word is a small bridge.", "كلُّ كلمةٍ جسرٌ صغير."]
+          ]
+        ]
+      }
+    ]
   }
 }

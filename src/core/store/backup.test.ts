@@ -26,7 +26,7 @@ describe('backup and restore', () => {
     expect(await db.items.get('i1')).toMatchObject({ text: 'caffè' });
     expect(await db.positions.get(['starter-caffe-di-marco', 'read'])).toMatchObject({ sentenceId: 'starter-caffe-di-marco:0:2:1' });
     expect((await db.settings.get('theme'))?.value).toBe('notturno');
-    expect(await db.books.count()).toBe(8);
+    expect(await db.books.count()).toBe(14); // 8 stories and 6 easier retellings
   });
 
   it('keeps a snapshot of the data it replaced', async () => {

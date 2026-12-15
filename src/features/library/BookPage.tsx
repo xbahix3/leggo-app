@@ -29,10 +29,12 @@ export function BookPage() {
     const book = await db.books.get(bookId);
     const chapters = await db.chapters.where('bookId').equals(bookId).sortBy('idx');
     const pos = await db.positions.get([bookId, 'read']);
-    return { book, chapters, pos };
+    const otherId = book?.easierId ?? book?.versionOf;
+    const other = otherId ? await db.books.get(otherId) : undefined;
+    return { book, chapters, pos, other };
   }, [bookId]);
   if (!data) return null;
-  const { book, chapters, pos } = data;
+  const { book, chapters, pos, other } = data;
   if (!book) return <main className="page"><TopBar fallback="/library" /><p className="empty">This book is no longer on this device.</p></main>;
   const currentChapter = pos ? parseSentenceId(pos.sentenceId).chapter : -1;
   const imported = book.source !== 'starter';
@@ -62,6 +64,23 @@ export function BookPage() {
           </p>
           {book.blurb ? <p className="blurb" lang={lang}>{book.blurb[lang]}</p> : null}
         </div>
+        {other ? (
+          <div className="version-pick">
+            <div className="segmented" role="radiogroup" aria-label={t('storyVersion')}>
+              {[book.versionOf ? other : book, book.versionOf ? book : other].map((b) => (
+                <button
+                  key={b.id}
+                  role="radio"
+                  aria-checked={b.id === book.id}
+                  onClick={() => (b.id === book.id ? undefined : void navigate(`/book/${b.id}`, { replace: true }))}
+                >
+                  {b.versionOf ? t('easierVersion') : t('originalVersion')} · {b.level}
+                </button>
+              ))}
+            </div>
+            <p className="caption">{t(book.versionOf ? 'easierVersionNote' : 'originalVersionNote')}</p>
+          </div>
+        ) : null}
         <div className="book-actions">
           <button className="btn btn-primary" onClick={() => void navigate(`/read/${book.id}`)}>
             <Icon name="text" size={18} /> {pos ? t('continueReading') : t('startReading')}

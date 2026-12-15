@@ -107,8 +107,15 @@ const manifest = {
 };
 
 let totalMs = 0;
+const books = [];
 for (const file of readdirSync(storiesDir).filter((f) => f.endsWith('.json')).sort()) {
   const story = JSON.parse(readFileSync(join(storiesDir, file), 'utf8'));
+  books.push({ id: story.id, chapters: story.chapters });
+  // A story's easier retelling is its own book in the app, so it gets its own files and timings.
+  if (story.easier) books.push({ id: `${story.id}-easier`, chapters: story.easier.chapters });
+}
+
+for (const story of books) {
   const bookId = `starter-${story.id}`;
   const chapters = {};
   mkdirSync(join(outDir, story.id), { recursive: true });

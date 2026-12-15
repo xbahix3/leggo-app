@@ -34,6 +34,7 @@ dai|part|m|A1|from the (plural)|من الـ (جمع)||
 nel|part|m|A1|in the|في الـ||
 nella|part|f|A1|in the|في الـ||
 nei|part|m|A1|in the (plural)|في الـ (جمع)||
+nelle|part|f|A1|in the (plural)|في الـ (جمع)||
 nell'|part||A1|in the|في الـ||
 sul|part|m|A1|on the|على الـ||
 sulla|part|f|A1|on the|على الـ||
@@ -72,6 +73,7 @@ subito|adv||A1|at once, immediately|فورًا||
 qui|adv||A1|here|هنا|qua|
 lì|adv||A1|there|هناك|là|
 molto|adv||A1|very, a lot; much, many|جدًّا، كثيرًا؛ كثير|molta,molti,molte|
+troppo|adv||A1|too, too much; too many|أكثر من اللازم؛ كثير جدًّا|troppa,troppi,troppe|
 tanto|adv||A1|so much; many|كثيرًا؛ كثير|tanta,tanti,tante|
 poco|adv||A1|little, not much|قليلًا|poca,pochi,poche|
 più|adv||A1|more, most|أكثر||

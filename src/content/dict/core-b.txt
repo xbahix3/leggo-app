@@ -10,7 +10,7 @@ sapere|v||A1|to know, to know how to|عرف، يعرف كيف|so,sai,sa,sappiamo
 potere|v||A1|to be able to, can|استطاع|posso,puoi,può,possiamo,potete,possono,potrò,potrei,possa|
 dovere|v||A1|to have to, must|يجب، اضطرّ|devo,devi,deve,dobbiamo,dovete,devono,dovrò,dovrei,debba|
 vedere|v||A1|to see|رأى|vidi,vide,videro,visto,vista,vedrò,vedrei|
-venire|v||A1|to come|جاء، أتى|vengo,vieni,viene,veniamo,venite,vengono,venni,venisti,venne,vennero,verrò,verrei,venga,venuto,venuta|
+venire|v||A1|to come|جاء، أتى|vengo,vieni,viene,veniamo,venite,vengono,venni,venisti,venne,vennero,verrò,verrei,venga,venuto,venuta,venuti,venute|
 prendere|v||A1|to take|أخذ|presi,prese,presero,preso,presa|
 mettere|v||A1|to put|وضع|misi,mise,misero,messo,messa|
 ammettere|v||B1|to admit|اعترف|ammisi,ammise,ammesso|
@@ -54,6 +54,9 @@ camminare|v||A1|to walk|مشى||
 portare|v||A1|to bring, to carry|أحضر، حمل||
 pensare|v||A1|to think|فكّر، ظنّ||
 parlare|v||A1|to speak, to talk|تكلّم، تحدّث||
+mangiare|v||A1|to eat|أكلَ||
+telefonare|v||A1|to phone, to call|اتّصل هاتفيًّا||
+conoscere|v||A1|to know (a person, a place, a sound)|عرف، تعرّف إلى||
 preparare|v||A1|to prepare, to make|أعدّ، حضّر||
 pagare|v||A1|to pay|دفع||
 salutare|v||A1|to greet, to say goodbye|حيّا، ودّع||
@@ -94,6 +97,7 @@ sistemarsi|v||B1|to settle in|استقرّ||
 ## (nouns)
 abete|n|m|B1|fir, spruce|التنّوب (شجر)||
 albergo|n|m|A1|hotel|فندق||
+odore|n|m|A2|smell|رائحة||
 amica|n|f|A1|friend (female)|صديقة|amico,amici,amiche|
 anno|n|m|A1|year|سنة، عام||
 arancia|n|f|A1|orange|برتقالة|arance|ponte:From Arabic nāranj (نارنج), originally Persian.

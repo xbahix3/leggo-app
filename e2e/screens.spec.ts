@@ -440,3 +440,32 @@ test('grammar screens', async ({ page, browserName }, info) => {
   await page.waitForTimeout(400);
   await shot('ar-13-grammar-notes');
 });
+
+test('easier version screens', async ({ page, browserName }, info) => {
+  test.skip(browserName !== 'webkit', 'screenshots come from WebKit');
+  test.setTimeout(90_000);
+  const width = info.project.name.replace('webkit-', '');
+  const shot = (name: string) => page.screenshot({ path: `preview-screenshots/${MILESTONE}/${width}/${name}.png` });
+  const lettera = 'starter-la-lettera-nel-cassetto';
+
+  await onboard(page);
+  await page.goto(`./#/book/${lettera}`);
+  await page.getByRole('radiogroup').waitFor();
+  await page.waitForTimeout(400);
+  await shot('58-book-versions');
+  await page.goto(`./#/book/${lettera}-easier`);
+  await page.getByRole('radiogroup').waitFor();
+  await page.waitForTimeout(400);
+  await shot('59-book-easier');
+  await page.goto(`./#/read/${lettera}-easier?c=0`);
+  await page.locator('[data-sid]').first().waitFor();
+  await page.waitForTimeout(400);
+  await shot('60-reader-easier');
+
+  await page.goto('./#/settings');
+  await page.getByRole('radio', { name: 'العربيّة' }).click();
+  await page.goto(`./#/book/${lettera}-easier`);
+  await page.getByRole('radiogroup').waitFor();
+  await page.waitForTimeout(400);
+  await shot('ar-14-book-versions');
+});

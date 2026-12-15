@@ -8,6 +8,7 @@ bravo|adj||A1|good, skilled; (bravo!) well done|ماهر؛ (bravo!) أحسنت||
 caldo|adj||A1|hot, warm|ساخن، دافئ||
 caro|adj||A1|dear; expensive|عزيز؛ غالٍ||
 familiare|adj||B1|familiar|مألوف||
+felice|adj||A1|happy|سعيد||
 forte|adj||A1|strong|قويّ||
 fresco|adj||A1|fresh, cool|طازج، بارد قليلًا|freschi,fresche|
 giallo|adj||A1|yellow|أصفر||
@@ -41,6 +42,7 @@ Chiara|name||A1|Chiara (a name)|كيارا (اسم)||
 Elena|name||A1|Elena (a name)|إيلينا (اسم)||
 Ferri|name||A1|Ferri (a surname)|فيرّي (اسم عائلة)||
 Firenze|name||A1|Florence|فلورنسا||
+Cremona|name||A1|Cremona (a city)|كريمونا (مدينة)||
 Giulia|name||A1|Giulia (a name)|جوليا (اسم)||
 Luca|name||A1|Luca (a name)|لوكا (اسم)||
 Lucia|name||A1|Lucia (a name)|لوتشيا (اسم)||

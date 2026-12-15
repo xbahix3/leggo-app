@@ -59,8 +59,13 @@ const storiesDir = 'src/content/stories';
 const report = { model: model.split('/').pop(), limit: LIMIT, sentences: [], chapters: [] };
 let errors = 0;
 let refWords = 0;
+const books = [];
 for (const file of readdirSync(storiesDir).filter((f) => f.endsWith('.json')).sort()) {
   const story = JSON.parse(readFileSync(join(storiesDir, file), 'utf8'));
+  books.push({ id: story.id, chapters: story.chapters });
+  if (story.easier) books.push({ id: `${story.id}-easier`, chapters: story.easier.chapters });
+}
+for (const story of books) {
   story.chapters.forEach((chapter, ci) => {
     if (partial && !existsSync(join(work, `${story.id}-${ci}-0-0.wav`))) return;
     let chErr = 0;

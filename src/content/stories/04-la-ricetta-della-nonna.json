@@ -52,5 +52,37 @@
       "en": "Negative imperative for tu uses non + infinitive: \"non ti preoccupare\" (don't worry), \"non avere fretta\".",
       "ar": "النهي للمخاطَب المفرد يكون بـ non مع المصدر: «non ti preoccupare» (لا تقلق) و«non avere fretta» (لا تستعجل)."
     }
+  },
+  "easier": {
+    "level": "A1",
+    "chapters": [
+      {
+        "title": "La pasta fresca",
+        "paragraphs": [
+          [
+            ["Ogni domenica Tommaso mangia dalla nonna.", "Every Sunday Tommaso eats at his grandmother's.", "كلَّ يوم أحد يأكل توماسو عند جدته."],
+            ["Oggi la nonna dice: «Oggi fai tu la pasta.»", "Today Grandma says: \"Today you make the pasta.\"", "اليوم تقول الجدة: «اليوم أنت تصنع المعكرونة.»"]
+          ],
+          [
+            ["«Metti la farina sul tavolo.", "\"Put the flour on the table.", "«ضعِ الدقيق على الطاولة."],
+            ["Fai un buco in mezzo.", "Make a hole in the middle.", "اصنعْ حفرةً في الوسط."],
+            ["Poi rompi le uova nel buco.»", "Then break the eggs into the hole.\"", "ثم اكسرِ البيض في الحفرة.»"]
+          ],
+          [
+            ["Tommaso rompe tre uova, ma un uovo cade per terra.", "Tommaso breaks three eggs, but one egg falls on the floor.", "يكسر توماسو ثلاث بيضات، لكنّ بيضةً تسقط على الأرض."],
+            ["«Non è un problema», dice la nonna.", "\"It's not a problem,\" says Grandma.", "تقول الجدة: «ليست مشكلة»."]
+          ],
+          [
+            ["«Adesso mescola con la forchetta.", "\"Now mix with the fork.", "«الآن اخلطْ بالشوكة."],
+            ["Poi lavora la pasta con le mani per dieci minuti.»", "Then work the dough with your hands for ten minutes.\"", "ثم اعجنِ العجين بيديك عشرَ دقائق.»"]
+          ],
+          [
+            ["Alla fine la pasta è liscia e gialla.", "In the end the dough is smooth and yellow.", "في النهاية يصبح العجين ناعمًا وأصفر."],
+            ["Tommaso è stanco, ma è felice.", "Tommaso is tired, but he is happy.", "توماسو متعب، لكنه سعيد."],
+            ["«Bravo!», dice la nonna.", "\"Well done!\" says Grandma.", "تقول الجدة: «أحسنت!»"]
+          ]
+        ]
+      }
+    ]
   }
 }

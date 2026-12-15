@@ -63,5 +63,48 @@
       "en": "\"è meglio che\" + congiuntivo: è meglio che lei non abbia fretta. Lei is the polite 'you'.",
       "ar": "‏«è meglio che» تتطلّب صيغة الالتزام: è meglio che lei non abbia fretta. و lei هنا ضمير المخاطَب للاحترام."
     }
+  },
+  "easier": {
+    "level": "A2",
+    "chapters": [
+      {
+        "title": "Senza mappa",
+        "paragraphs": [
+          [
+            ["Youssef aveva solo una sera a Venezia.", "Youssef had only one evening in Venice.", "كان عند يوسف مساءٌ واحد فقط في البندقية."],
+            ["Il giorno dopo aveva il volo per Tunisi.", "The next day he had his flight to Tunis.", "وفي اليوم التالي كانت عنده رحلةٌ جوية إلى تونس."],
+            ["Il telefono era scarico e la mappa era in albergo.", "His phone was dead and the map was at the hotel.", "كانت بطارية هاتفه فارغة، وكانت الخريطة في الفندق."],
+            ["«Va bene», ha pensato. «Stasera cammino senza mappa.»", "\"All right,\" he thought. \"Tonight I'll walk without a map.\"", "فكّر: «حسنًا. الليلةَ أمشي بلا خريطة.»"]
+          ],
+          [
+            ["Ha camminato per strade molto strette.", "He walked along very narrow streets.", "مشى في شوارعَ ضيقةٍ جدًا."],
+            ["Ha attraversato ponti e piccole piazze.", "He crossed bridges and small squares.", "وعبر جسورًا وساحاتٍ صغيرة."],
+            ["Le piazze erano silenziose.", "The squares were quiet.", "كانت الساحات هادئة."]
+          ]
+        ]
+      },
+      {
+        "title": "Il gondoliere",
+        "paragraphs": [
+          [
+            ["A un certo punto è arrivato davanti a un canale.", "At one point he came up to a canal.", "وفي لحظةٍ ما وصل أمام قناة."],
+            ["Lì c'era un uomo con una gondola.", "There was a man there with a gondola.", "كان هناك رجلٌ معه جندول."],
+            ["«Scusi, dov'è Rialto?», ha chiesto Youssef.", "\"Excuse me, where is Rialto?\" Youssef asked.", "سأل يوسف: «عفوًا، أين ريالتو؟»"]
+          ],
+          [
+            ["L'uomo ha sorriso.", "The man smiled.", "ابتسم الرجل."],
+            ["«Vuole arrivare presto o vuole vedere Venezia?»", "\"Do you want to get there quickly, or do you want to see Venice?\"", "«هل تريد أن تصل بسرعة أم تريد أن ترى البندقية؟»"],
+            ["«Voglio vedere Venezia», ha risposto Youssef.", "\"I want to see Venice,\" Youssef answered.", "أجاب يوسف: «أريد أن أرى البندقية»."],
+            ["«Allora non deve avere fretta.»", "\"Then you mustn't be in a hurry.\"", "«إذن عليك ألّا تستعجل.»"]
+          ],
+          [
+            ["Il gondoliere gli ha spiegato una strada lunga.", "The gondolier explained a long way to him.", "شرح له صاحبُ الجندول طريقًا طويلًا."],
+            ["Youssef ha camminato fino a mezzanotte.", "Youssef walked until midnight.", "مشى يوسف حتى منتصف الليل."],
+            ["Quando ha visto il ponte di Rialto, era molto felice.", "When he saw the Rialto bridge, he was very happy.", "وعندما رأى جسر ريالتو كان سعيدًا جدًا."],
+            ["Era la sera più bella della sua vita.", "It was the most beautiful evening of his life.", "كان أجملَ مساءٍ في حياته."]
+          ]
+        ]
+      }
+    ]
   }
 }

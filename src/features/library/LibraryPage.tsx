@@ -26,6 +26,7 @@ export function LibraryPage() {
   const order = (l: Level) => ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].indexOf(l);
 
   const visible = (books ?? []).filter((b) => {
+    if (b.versionOf) return false;
     if (shelf === 'archived') {
       if (!b.archived) return false;
     } else {

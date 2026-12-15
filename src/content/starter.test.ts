@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildStarterLibrary, starterStories } from './starter';
+import { buildStarterLibrary, isShelfBook, starterStories } from './starter';
 import { getDictionary } from '../core/lang/load';
 import { analyse } from '../core/lang/lemmatize';
 import { tokenize } from '../core/doc/segment';
@@ -8,8 +8,30 @@ describe('starter library', () => {
   const books = buildStarterLibrary();
 
   it('ships 8 graded stories from A1 to B1', () => {
-    expect(books).toHaveLength(8);
-    expect(new Set(books.map((b) => b.book.level))).toEqual(new Set(['A1', 'A2', 'B1']));
+    const shelf = books.filter((b) => isShelfBook(b.book));
+    expect(shelf).toHaveLength(8);
+    expect(new Set(shelf.map((b) => b.book.level))).toEqual(new Set(['A1', 'A2', 'B1']));
+  });
+
+  it('gives every A2 and B1 story an easier retelling one level down, with the same chapters', () => {
+    const order = ['A1', 'A2', 'B1', 'B2'];
+    for (const s of starterStories()) {
+      const main = books.find((b) => b.book.id === `starter-${s.id}`)!;
+      const easy = books.find((b) => b.book.versionOf === main.book.id);
+      if (s.level === 'A1') {
+        expect(easy, s.id).toBeUndefined();
+        continue;
+      }
+      expect(easy, s.id).toBeDefined();
+      expect(main.book.easierId).toBe(easy!.book.id);
+      expect(order.indexOf(easy!.book.level)).toBe(order.indexOf(main.book.level) - 1);
+      expect(easy!.chapters.map((c) => c.title)).toEqual(main.chapters.map((c) => c.title));
+      expect(easy!.book.title).toBe(main.book.title);
+      // Shorter sentences on average: that is what makes it easier to read.
+      const avg = (b: typeof main) => b.book.wordCount / b.sentences.length;
+      expect(avg(easy!), s.id).toBeLessThan(avg(main));
+      expect(easy!.sentences.every((x) => x.id.startsWith(`${easy!.book.id}:`))).toBe(true);
+    }
   });
 
   it('gives every sentence an English and an Arabic translation', () => {

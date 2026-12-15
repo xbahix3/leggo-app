@@ -13,6 +13,8 @@ export interface StoryFile {
   blurb: { en: string; ar: string };
   chapters: { title: string; paragraphs: [string, string, string][][] }[];
   notes: Record<string, { en: string; ar: string }>;
+  /** A simpler retelling at a lower level, built as its own book (F-LIB easier versions). */
+  easier?: { level: Level; chapters: StoryFile['chapters']; notes?: Record<string, { en: string; ar: string }> };
 }
 
 export interface BuiltBook {
@@ -24,10 +26,9 @@ export interface BuiltBook {
 
 const files = import.meta.glob<StoryFile>('./stories/*.json', { eager: true, import: 'default' });
 
-export const STARTER_VERSION = 1;
+export const STARTER_VERSION = 2;
 
-export function buildStory(story: StoryFile, now = new Date(0).toISOString()): BuiltBook {
-  const bookId = `starter-${story.id}`;
+export function buildStory(story: StoryFile, now = new Date(0).toISOString(), bookId = `starter-${story.id}`): BuiltBook {
   const chapters: Chapter[] = [];
   const sentences: Sentence[] = [];
   const notes: Record<string, { en: string; ar: string }> = {};
@@ -76,5 +77,18 @@ export function starterStories(): StoryFile[] {
 }
 
 export function buildStarterLibrary(): BuiltBook[] {
-  return starterStories().map((s) => buildStory(s));
+  return starterStories().flatMap((s) => {
+    const main = buildStory(s);
+    if (!s.easier) return [main];
+    const easierId = `${main.book.id}-easier`;
+    const easy = buildStory({ ...s, level: s.easier.level, chapters: s.easier.chapters, notes: s.easier.notes ?? {} }, undefined, easierId);
+    easy.book.versionOf = main.book.id;
+    main.book.easierId = easierId;
+    return [main, easy];
+  });
+}
+
+/** The book a reader means when they pick a story: easier retellings fold into their original. */
+export function isShelfBook(b: { versionOf?: string }): boolean {
+  return !b.versionOf;
 }
