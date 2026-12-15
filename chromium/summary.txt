@@ -1,0 +1,37 @@
+starter-caffe-di-marco chapter 0: WER 16.7%
+starter-una-nuova-casa chapter 0: WER 10.0%
+Overall WER 12.9%; 17 of 32 sentences above 5%
+  25%  Marco abita a Roma.
+        heard: Marco, abitato a Roma.
+  38%  Il bar è piccolo, ma è molto bello.
+        heard: di bare piccolo ma è molto bello.
+  14%  «Sì, grazie. E oggi anche un cornetto.»
+        heard: Sì, grazie. Ho oggi anche un cornetto.
+  100%  Lucia prepara il caffè.
+        heard: Nell'esame preparare i caffè.
+  25%  Poi guarda l'orologio.
+        heard: poi guarda l'orologgio.
+  20%  Sono le otto e mezza.
+        heard: Sono l'8 e mezza.
+  60%  «Oh no, è tardi!» dice.
+        heard: o no è tardi di scuola?
+  50%  Lucia ride.
+        heard: Lucia Trid
+  50%  Sara ha ventotto anni.
+        heard: Sarà 28 anni.
+  14%  Oggi arriva a Bologna con due valigie.
+        heard: Oggi arriva a Bologna con due valigia.
+  14%  Ha un nuovo lavoro in una biblioteca.
+        heard: a un nuovo lavoro in una biblioteca.
+  14%  «No, mi dispiace. Ci sono le scale.»
+        heard: No, mi dispiace, ci sono le scala.
+  10%  La casa ha una camera, una cucina e un bagno.
+        heard: La casa ha una camera, una cucina, un bagno.
+  10%  Sulla terrazza ci sono tante piante e un gatto grigio.
+        heard: Sulla terrazza ci sono tante piante e un gatto viriggio.
+  50%  «E lui chi è?» chiede Sara.
+        heard: è lui che ha chiede Sara.
+  10%  La signora sorride: «È Pepe. Abita qui da molti anni.»
+        heard: La signora sorride e Pepe, abita qui da molti anni.
+  17%  «Va bene, Pepe. Adesso abitiamo insieme.»
+        heard: Da bene Pepe, adesso abitiamo insieme!

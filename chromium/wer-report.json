@@ -1,0 +1,211 @@
+{
+ "model": "ggml-small.bin",
+ "limit": 0.05,
+ "sentences": [
+  {
+   "id": "starter-caffe-di-marco:0:0:0",
+   "text": "Marco abita a Roma.",
+   "heard": "Marco, abitato a Roma.",
+   "wer": 0.25
+  },
+  {
+   "id": "starter-caffe-di-marco:0:0:1",
+   "text": "Ogni mattina va al bar sotto casa.",
+   "heard": "ogni mattina va al bar sotto casa.",
+   "wer": 0
+  },
+  {
+   "id": "starter-caffe-di-marco:0:0:2",
+   "text": "Il bar è piccolo, ma è molto bello.",
+   "heard": "di bare piccolo ma è molto bello.",
+   "wer": 0.375
+  },
+  {
+   "id": "starter-caffe-di-marco:0:1:0",
+   "text": "«Buongiorno, Lucia!» dice Marco.",
+   "heard": "Buongiorno, Lucia, dice Marco.",
+   "wer": 0
+  },
+  {
+   "id": "starter-caffe-di-marco:0:1:1",
+   "text": "«Buongiorno, Marco! Un caffè, come sempre?»",
+   "heard": "Buongiorno Marco, un caffè, come sempre!",
+   "wer": 0
+  },
+  {
+   "id": "starter-caffe-di-marco:0:1:2",
+   "text": "«Sì, grazie. E oggi anche un cornetto.»",
+   "heard": "Sì, grazie. Ho oggi anche un cornetto.",
+   "wer": 0.143
+  },
+  {
+   "id": "starter-caffe-di-marco:0:2:0",
+   "text": "Lucia prepara il caffè.",
+   "heard": "Nell'esame preparare i caffè.",
+   "wer": 1
+  },
+  {
+   "id": "starter-caffe-di-marco:0:2:1",
+   "text": "Il caffè è caldo e forte.",
+   "heard": "Il caffè è caldo e forte.",
+   "wer": 0
+  },
+  {
+   "id": "starter-caffe-di-marco:0:2:2",
+   "text": "Marco beve il caffè in piedi, al banco.",
+   "heard": "Marco beve il caffè in piedi al banco.",
+   "wer": 0
+  },
+  {
+   "id": "starter-caffe-di-marco:0:3:0",
+   "text": "Poi guarda l'orologio.",
+   "heard": "poi guarda l'orologgio.",
+   "wer": 0.25
+  },
+  {
+   "id": "starter-caffe-di-marco:0:3:1",
+   "text": "Sono le otto e mezza.",
+   "heard": "Sono l'8 e mezza.",
+   "wer": 0.2
+  },
+  {
+   "id": "starter-caffe-di-marco:0:3:2",
+   "text": "«Oh no, è tardi!» dice.",
+   "heard": "o no è tardi di scuola?",
+   "wer": 0.6
+  },
+  {
+   "id": "starter-caffe-di-marco:0:3:3",
+   "text": "Paga, saluta Lucia e corre al lavoro.",
+   "heard": "Paga, saluta Lucia e corre al lavoro.",
+   "wer": 0
+  },
+  {
+   "id": "starter-caffe-di-marco:0:4:0",
+   "text": "Ma il cornetto resta sul banco.",
+   "heard": "Ma il cornetto resta sul banco.",
+   "wer": 0
+  },
+  {
+   "id": "starter-caffe-di-marco:0:4:1",
+   "text": "Lucia ride.",
+   "heard": "Lucia Trid",
+   "wer": 0.5
+  },
+  {
+   "id": "starter-caffe-di-marco:0:4:2",
+   "text": "«Domani, Marco. Il cornetto è per domani.»",
+   "heard": "Domani Marco, il cornetto è per domani.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-nuova-casa:0:0:0",
+   "text": "Sara ha ventotto anni.",
+   "heard": "Sarà 28 anni.",
+   "wer": 0.5
+  },
+  {
+   "id": "starter-una-nuova-casa:0:0:1",
+   "text": "Oggi arriva a Bologna con due valigie.",
+   "heard": "Oggi arriva a Bologna con due valigia.",
+   "wer": 0.143
+  },
+  {
+   "id": "starter-una-nuova-casa:0:0:2",
+   "text": "Ha un nuovo lavoro in una biblioteca.",
+   "heard": "a un nuovo lavoro in una biblioteca.",
+   "wer": 0.143
+  },
+  {
+   "id": "starter-una-nuova-casa:0:1:0",
+   "text": "La signora Bianchi apre la porta.",
+   "heard": "La signora Bianchi apre la porta.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-nuova-casa:0:1:1",
+   "text": "«Ecco le chiavi. La casa è al terzo piano.»",
+   "heard": "Ecco le chiavi, la casa è al terzo piano.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-nuova-casa:0:1:2",
+   "text": "«C'è l'ascensore?» chiede Sara.",
+   "heard": "C'è l'ascensore, chiede Sara.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-nuova-casa:0:1:3",
+   "text": "«No, mi dispiace. Ci sono le scale.»",
+   "heard": "No, mi dispiace, ci sono le scala.",
+   "wer": 0.143
+  },
+  {
+   "id": "starter-una-nuova-casa:0:2:0",
+   "text": "La casa ha una camera, una cucina e un bagno.",
+   "heard": "La casa ha una camera, una cucina, un bagno.",
+   "wer": 0.1
+  },
+  {
+   "id": "starter-una-nuova-casa:0:2:1",
+   "text": "Le pareti sono bianche e il pavimento è di legno.",
+   "heard": "Le pareti sono bianche e il pavimento è di legno.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-nuova-casa:0:2:2",
+   "text": "Sara apre la finestra della cucina.",
+   "heard": "Sara apre la finestra della cucina.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-nuova-casa:0:3:0",
+   "text": "Davanti alla finestra c'è una terrazza.",
+   "heard": "Davanti alla finestra c'è una terrazza.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-nuova-casa:0:3:1",
+   "text": "Sulla terrazza ci sono tante piante e un gatto grigio.",
+   "heard": "Sulla terrazza ci sono tante piante e un gatto viriggio.",
+   "wer": 0.1
+  },
+  {
+   "id": "starter-una-nuova-casa:0:3:2",
+   "text": "«E lui chi è?» chiede Sara.",
+   "heard": "è lui che ha chiede Sara.",
+   "wer": 0.5
+  },
+  {
+   "id": "starter-una-nuova-casa:0:3:3",
+   "text": "La signora sorride: «È Pepe. Abita qui da molti anni.»",
+   "heard": "La signora sorride e Pepe, abita qui da molti anni.",
+   "wer": 0.1
+  },
+  {
+   "id": "starter-una-nuova-casa:0:4:0",
+   "text": "Sara guarda il gatto, e il gatto guarda Sara.",
+   "heard": "Sara guarda il gatto, e il gatto guarda Sara.",
+   "wer": 0
+  },
+  {
+   "id": "starter-una-nuova-casa:0:4:1",
+   "text": "«Va bene, Pepe. Adesso abitiamo insieme.»",
+   "heard": "Da bene Pepe, adesso abitiamo insieme!",
+   "wer": 0.167
+  }
+ ],
+ "chapters": [
+  {
+   "book": "starter-caffe-di-marco",
+   "chapter": 0,
+   "wer": 0.167
+  },
+  {
+   "book": "starter-una-nuova-casa",
+   "chapter": 0,
+   "wer": 0.1
+  }
+ ],
+ "overall": 0.129
+}
