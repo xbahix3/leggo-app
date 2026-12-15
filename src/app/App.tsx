@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import { createHashRouter, Navigate, Outlet, RouterProvider, useLocation } from 'react-router';
 import { useSettings } from './settings';
 import { db } from '../core/store/db';
@@ -8,22 +8,7 @@ import { requestPersistence } from '../core/store/persist';
 import { Shell } from './Shell';
 import { TodayPage } from '../features/today/TodayPage';
 import { LibraryPage } from '../features/library/LibraryPage';
-import { BookPage } from '../features/library/BookPage';
-import { ReaderPage } from '../features/reader/ReaderPage';
 import { WordsPage } from '../features/words/WordsPage';
-import { PractisePage } from '../features/words/PractisePage';
-import { ReviewPage } from '../features/words/ReviewPage';
-import { SettingsPage } from '../features/settings/SettingsPage';
-import { SourcesPage } from '../features/settings/SourcesPage';
-import { StoragePage } from '../features/settings/StoragePage';
-import { ImportPage } from '../features/import/ImportPage';
-import { VoiceStudioPage } from '../features/voice-studio/VoiceStudioPage';
-import { WelcomePage } from '../features/onboarding/WelcomePage';
-import { PlayerPage } from '../features/player/PlayerPage';
-import { ProgressPage } from '../features/progress/ProgressPage';
-import { FrasarioPage } from '../features/learn/FrasarioPage';
-import { PontePage } from '../features/learn/PontePage';
-import { SessionPage } from '../features/learn/SessionPage';
 import { UpdateBanner } from './UpdateBanner';
 import { ToastHost } from '../ui/toast';
 
@@ -34,11 +19,17 @@ function Gate() {
   return <Outlet />;
 }
 
+/** Screens other than the three tabs load when first opened, which keeps the first load small. */
+function page<K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) {
+  return async () => ({ Component: (await load())[name] });
+}
+
 const routes: Parameters<typeof createHashRouter>[0] = [
   {
     element: <Gate />,
+    hydrateFallbackElement: <div className="boot" aria-busy="true" />,
     children: [
-      { path: '/welcome', element: <WelcomePage /> },
+      { path: '/welcome', lazy: page(() => import('../features/onboarding/WelcomePage'), 'WelcomePage') },
       {
         element: <Shell />,
         children: [
@@ -47,20 +38,20 @@ const routes: Parameters<typeof createHashRouter>[0] = [
           { path: '/words', element: <WordsPage /> }
         ]
       },
-      { path: '/book/:bookId', element: <BookPage /> },
-      { path: '/read/:bookId', element: <ReaderPage /> },
-      { path: '/listen/:bookId', element: <PlayerPage /> },
-      { path: '/review', element: <ReviewPage /> },
-      { path: '/practise', element: <PractisePage /> },
-      { path: '/settings', element: <SettingsPage /> },
-      { path: '/settings/sources', element: <SourcesPage /> },
-      { path: '/settings/storage', element: <StoragePage /> },
-      { path: '/import', element: <ImportPage /> },
-      { path: '/voices', element: <VoiceStudioPage /> },
-      { path: '/progress', element: <ProgressPage /> },
-      { path: '/frasario', element: <FrasarioPage /> },
-      { path: '/ponte', element: <PontePage /> },
-      { path: '/session/:bookId', element: <SessionPage /> },
+      { path: '/book/:bookId', lazy: page(() => import('../features/library/BookPage'), 'BookPage') },
+      { path: '/read/:bookId', lazy: page(() => import('../features/reader/ReaderPage'), 'ReaderPage') },
+      { path: '/listen/:bookId', lazy: page(() => import('../features/player/PlayerPage'), 'PlayerPage') },
+      { path: '/review', lazy: page(() => import('../features/words/ReviewPage'), 'ReviewPage') },
+      { path: '/practise', lazy: page(() => import('../features/words/PractisePage'), 'PractisePage') },
+      { path: '/settings', lazy: page(() => import('../features/settings/SettingsPage'), 'SettingsPage') },
+      { path: '/settings/sources', lazy: page(() => import('../features/settings/SourcesPage'), 'SourcesPage') },
+      { path: '/settings/storage', lazy: page(() => import('../features/settings/StoragePage'), 'StoragePage') },
+      { path: '/import', lazy: page(() => import('../features/import/ImportPage'), 'ImportPage') },
+      { path: '/voices', lazy: page(() => import('../features/voice-studio/VoiceStudioPage'), 'VoiceStudioPage') },
+      { path: '/progress', lazy: page(() => import('../features/progress/ProgressPage'), 'ProgressPage') },
+      { path: '/frasario', lazy: page(() => import('../features/learn/FrasarioPage'), 'FrasarioPage') },
+      { path: '/ponte', lazy: page(() => import('../features/learn/PontePage'), 'PontePage') },
+      { path: '/session/:bookId', lazy: page(() => import('../features/learn/SessionPage'), 'SessionPage') },
       { path: '*', element: <Navigate to="/" replace /> }
     ]
   }

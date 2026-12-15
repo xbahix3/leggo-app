@@ -5,7 +5,7 @@ import { db } from '../../core/store/db';
 import { sessionCount } from '../../core/memory/queue';
 import { newFromReading, refreshDeck } from '../../core/memory/deck';
 import { exportAnki } from '../../core/memory/anki';
-import { downloadBytes } from '../../core/store/backup';
+import { downloadBytes } from '../../core/store/download';
 import { useToast } from '../../ui/toastStore';
 import './practise.css';
 import { deleteItem } from '../../core/memory/items';

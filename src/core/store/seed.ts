@@ -1,10 +1,12 @@
-import { buildStarterLibrary, STARTER_VERSION } from '../../content/starter';
+import { STARTER_VERSION } from '../../content/starter-version';
 import { db } from './db';
 
 /** Installs or updates the bundled starter library. Never touches user data. */
 export async function ensureStarterLibrary(): Promise<void> {
   const current = await db.meta.get('starterVersion');
   if (current?.value === STARTER_VERSION) return;
+  // The stories load only when they need writing, so later starts don't carry them.
+  const { buildStarterLibrary } = await import('../../content/starter');
   const built = buildStarterLibrary();
   await db.transaction('rw', [db.books, db.chapters, db.sentences, db.leggoNotes, db.meta], async () => {
     for (const b of built) {

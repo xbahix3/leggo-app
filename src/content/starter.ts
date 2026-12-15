@@ -26,7 +26,7 @@ export interface BuiltBook {
 
 const files = import.meta.glob<StoryFile>('./stories/*.json', { eager: true, import: 'default' });
 
-export const STARTER_VERSION = 2;
+export { STARTER_VERSION } from './starter-version';
 
 export function buildStory(story: StoryFile, now = new Date(0).toISOString(), bookId = `starter-${story.id}`): BuiltBook {
   const chapters: Chapter[] = [];

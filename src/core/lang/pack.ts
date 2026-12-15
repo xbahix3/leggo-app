@@ -1,7 +1,6 @@
 import { create } from 'zustand';
 import type { Dictionary, Lemma, Pos } from './dictionary';
 import { getDictionary } from './load';
-import arabic from '../../content/dict/ar-common.txt?raw';
 
 /** The Wiktionary-based dictionary pack built by scripts/build-dict-pack.mjs. */
 export interface DictPack {
@@ -90,6 +89,7 @@ export async function loadDictionaryPack(): Promise<void> {
     if (!res.ok) throw new Error(String(res.status));
     const dict = getDictionary();
     const added = mergePack(dict, (await res.json()) as DictPack);
+    const { default: arabic } = await import('../../content/dict/ar-common.txt?raw');
     applyArabic(dict, arabic);
     usePack.setState({ status: 'ready', lemmas: added });
   } catch {
