@@ -46,8 +46,8 @@ export function TodayPage() {
     const p = await lastPosition();
     if (!p) return null;
     const chapter = Number(p.sentenceId.split(':')[1] ?? 0);
-    const target = (await db.chapters.get([p.bookId, chapter + 1])) ? chapter + 1 : chapter;
-    return chapterCoverage(p.bookId, target, getDictionary(), level);
+    const isNext = Boolean(await db.chapters.get([p.bookId, chapter + 1]));
+    return { isNext, ...(await chapterCoverage(p.bookId, isNext ? chapter + 1 : chapter, getDictionary(), level)) };
   }, [level]);
 
   const hour = new Date().getHours();
@@ -72,7 +72,7 @@ export function TodayPage() {
               <p className="line" lang="it">{resume.line}</p>
               {next && next.words ? (
                 <p className="caption familiar">
-                  {t('familiarBefore')} {Math.round(next.ratio * 100)}% {t('familiarAfter')}
+                  {next.isNext ? t('familiarBefore') : t('familiarThis')} {Math.round(next.ratio * 100)}% {t('familiarAfter')}
                   {' · '}
                   {newWords(next.newLemmas, lang)}
                 </p>

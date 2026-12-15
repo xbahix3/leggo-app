@@ -11,7 +11,8 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 | M2 The reader | Done in code: pages layout, dictionary pack v1, structure view and Arabic pass added; device checks pending |
 | M3 The player | Done in code: prepared chapter files, read-along, locked-listening status; the real-iPhone gate (checklist items 1 to 4) is pending |
 | M4 Voices on the phone | Done in code: Paola runs on the phone (ONNX Runtime Web), chapters of your own books are prepared for locked listening, Voice Studio; checked in WebKit and Chromium in CI; the real-iPhone check is pending |
-| M5 to M9 | Not started (M5 review exists in a first form) |
+| M5 Words and memory | Done in code: zero-tap deck, review weighted to your next chapters, chapter familiarity, dictation, shadowing, Anki export; checked in WebKit and Chromium in CI, including a review session offline |
+| M6 to M9 | Not started |
 
 ## Current state (M1)
 
@@ -63,6 +64,15 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 - Screenshots come from CI (GitHub Actions, WebKit at the six brief widths), because this build environment has no browser.
 - Arabic typeface: Noto Sans Arabic (Dec 15, at your request) instead of Noto Naskh Arabic, with taller lines. Arabic screens are also captured in Chromium at 390 px.
 
+## M5 additions
+
+- Zero-tap deck: a word you look up twice (lookups 30 seconds apart), a sentence you slow down with "Cosa?" and a Segna mark become review items by themselves, at most 20 a day. Names and numbers are left out. Words › New from your reading lists them until you first review them; a deleted one never comes back on its own.
+- Review: rounds of 15 cards, at most 50 a day (so a long break never means hundreds), cards for words in the chapter you're on and the next one first, then the oldest. A card you mark Again comes back in the same round. Listening cards play the prepared narration of that sentence when the chapter has one, otherwise the phone's voice.
+- A word counts as known once one of its cards is in review with at least 21 days' stability (FSRS).
+- Today shows how familiar the next chapter is (words you know or are learning, plus words below your chosen level, which is an inference) and how many new words it has. Names and numbers are left out.
+- Words › Practise: dictation (marks missed or differently spelled words, accents count, no score) and shadowing (record yourself and compare by ear; the recording stays in the page and is gone when you leave).
+- Words › Anki file: a CSV with Anki's header lines (Italian, English, Arabic, your sentence with the word in bold, translation, tags).
+
 ## Outstanding work
 
 - M1: the two public-domain classics (Pinocchio and one late-19th-century collection). The editions must be fetched and checked; this build environment cannot download them.
@@ -77,6 +87,7 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 - M4 gate: preparing a chapter on your iPhone and listening with the screen locked.
 - The voice download is pinned to the `main` branch of the Hugging Face repository, not a fixed revision.
 - Prepared chapters of your own books are kept as WAV (about 2.6 MB per minute).
+- M5 gate: a 5-minute review session offline on your iPhone (passes in Chromium in CI); the microphone for shadowing needs your iPhone too.
 
 ## Known issues
 
@@ -112,5 +123,5 @@ CI runs on GitHub Actions in this private repository, which uses the free monthl
 
 ## Next steps
 
-1. M5: review (spaced repetition) in full.
+1. M6: import (EPUB, PDF, text, photos).
 2. M0, M3 and M4 checks on your iPhone, once you want the test page hosted.

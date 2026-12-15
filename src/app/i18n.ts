@@ -190,6 +190,7 @@ const STRINGS = {
   exportAnki: { en: 'Anki file', ar: 'ملفّ ⁦Anki⁩' },
   exportedAnki: { en: 'Saved a file Anki can import', ar: 'حُفِظ ملفٌّ يستطيع ⁦Anki⁩ استيراده' },
   familiarBefore: { en: 'The next chapter is', ar: 'الفصل التالي مألوفٌ لك بنسبة' },
+  familiarThis: { en: 'This chapter is', ar: 'هذا الفصل مألوفٌ لك بنسبة' },
   familiarAfter: { en: 'familiar', ar: '' },
   roundDone: { en: 'That’s this round. More cards are waiting.', ar: 'انتهت هذه الجولة، وبطاقاتٌ أخرى بانتظارك.' },
   reviewMore: { en: 'Review more', ar: 'راجِع المزيد' },
