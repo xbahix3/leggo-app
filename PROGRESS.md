@@ -109,7 +109,7 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 
 - Grammar notes in the sentence sheet and a grammar lens in the reader, in English and Arabic: 151 patterns over the dictionary's readings (tenses, pronouns, articulated prepositions, the si, and more), checked by hand on the starter stories at about 98% precision.
 - Arabic meanings for the 3,000 most common words (1,911 new lines in `src/content/dict/ar-common.txt`), written by Claude and not yet checked by a fusha reader.
-- Easier retellings: each A2 and B1 story has a version one level down with shorter sentences, the same chapter titles and English and fusha translations. The book page has an Original and Easier switch; each version keeps its own reading place, and both have prepared narration.
+- Easier retellings: each A2 and B1 story has a version one level down with shorter sentences, the same chapter titles and English and fusha translations. The book page has an Original and Easier switch; each version keeps its own reading place, and both have prepared narration (11 new chapter files; 3.9 MB of narration in all). Whisper small hears the whole starter narration at 14.5% word error rate, the same level as before.
 - Translation on the phone (Settings → Translation on this phone): Opus-MT Italian to English, a one-time download of about 147 MB from Hugging Face, only when you press Download. It runs in a background worker; nothing you read leaves the phone. In the sentence sheet, sentences without a checked translation get a "Translate on this phone" button, and the result is marked as machine translation that can be wrong.
 - Measured on all 232 starter sentences in WebKit and Chromium: chrF 74.9 against the stories' own translations (A1 77.9, A2 75.6, B1 70.5), about 0.9 s per sentence and 2.2 s at worst. Names get translated (Tommaso comes out as Thomas).
 - Italian to Arabic machine translation isn't offered: the open models score chrF 44 directly and 39 through English, too low to be useful. The human adequacy ratings in TEST_STRATEGY.md §3 haven't been done.
@@ -158,7 +158,7 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 | --- | --- |
 | Typecheck | Pass |
 | Lint (0 warnings) | Pass |
-| Unit tests | 114 pass (adds the Italian spelling rules and sentence phonemes, Piper ids, trimming and chapter joining, speech normaliser) |
+| Unit tests | 345 pass |
 | Production build | Pass |
 | E2E (CI, WebKit at 320/375/390/393/430/440 px, Chromium at 390 px) | 78 pass: first use under 60 s, Voice Studio (pronunciation entry kept after reload), save a word, position restore, pages (turn, margins line up, place kept after reload), structure view, Arabic right-to-left, offline (Chromium), axe on every theme |
 | Screenshots | 19 screens at 6 widths, branch `leggo/screenshots`, folder `preview-screenshots/m4/` |
