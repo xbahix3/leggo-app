@@ -6,7 +6,7 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 
 | Milestone | State |
 | --- | --- |
-| M0 Proof on your iPhone | Test page built (`proof/`, in the build as `dist/proof/`); hosting on hold at your request ("Not yet") |
+| M0 Proof on your iPhone | Test page built (`proof/`, in the build as `dist/proof/`); hosted on GitHub Pages at https://xbahix3.github.io/leggo-app/ (the test page is at `proof/` there); iPhone checks pending |
 | M1 Foundation | Done in code; device checks pending (see below) |
 | M2 The reader | Done in code: pages layout, dictionary pack v1, structure view and Arabic pass added; device checks pending |
 | M3 The player | Done in code: prepared chapter files, read-along, locked-listening status; the real-iPhone gate (checklist items 1 to 4) is pending |
@@ -15,7 +15,7 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 | M6 Your own books | Done in code: import from EPUB, PDF, text files, pasted text and photos of pages, with a preview before adding; collections, archive, search, delete and a storage page; checked in WebKit and Chromium in CI |
 | M7 Today, progress and the differentiators | Done in code: adaptive Today, a progress page, a difficulty strip per chapter, Rileggi, Nebbia, Ponte, Frasario and Ascolta-leggi-riascolta; checked in WebKit and Chromium in CI |
 | M8 Explanations, deepened | Done in code: grammar notes and a grammar lens (151 patterns), Arabic meanings for the 3,000 most common words, easier retellings of the six A2 and B1 stories, and opt-in translation into English on the phone; checked in WebKit and Chromium in CI |
-| M9 Polish | Done in code: smaller first load, accessibility check of every screen, upgrade and backup tests, desktop pass, install guide, licences test and the real-iPhone checklist. The release tag and hosting wait for your yes, and the iPhone checklist for your phone |
+| M9 Polish | Done in code: smaller first load, accessibility check of every screen, upgrade and backup tests, desktop pass, install guide, licences test and the real-iPhone checklist. Hosted on GitHub Pages since 16 Dec 2026. The release tag waits for your yes, and the iPhone checklist for your phone |
 
 ## Current state (M1)
 
@@ -129,7 +129,7 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 
 - M1: the two public-domain classics (Pinocchio and one late-19th-century collection). The editions must be fetched and checked; this build environment cannot download them.
 - M1: install-from-Safari, offline and 60-second first-use checks on your iPhone.
-- M0: test page hosting (your yes), locked listening proof, voice bake-off (model files must be downloaded on a machine that can reach Hugging Face).
+- M0: locked listening proof, voice bake-off (model files must be downloaded on a machine that can reach Hugging Face).
 - Fusha translations, glosses and notes were written by Claude and need a check by a fusha reader.
 - Dictionary pack: forms of lemmas outside the top 15,000 or outside the frequency list don't resolve (for example `camminò`); a bigger pack or a second tier comes later.
 - Arabic meanings exist for about 2,800 lemmas (starter plus pack); the rest show English. The 1,911 added in M8 need a fusha reader's check, in batches of 250 as TEST_STRATEGY.md §3 plans.
@@ -144,7 +144,7 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 - M6: the 300-page and photo-import checks run in CI browsers; importing a large EPUB and photos from the camera need your iPhone.
 - M7: the Ponte and Frasario lists were written by Claude from the usual etymologies and need a check by a person; the Arabic notes need a fusha reader.
 - M8: the easier retellings need a read by a person; machine translation needs the human adequacy ratings (TEST_STRATEGY.md §3); the translation model is pinned to the `main` branch on Hugging Face.
-- M9: the release tag, and hosting for the iPhone checks, wait for your yes. The iPhone checklist (`docs/IPHONE_CHECKLIST.md`) is the gate for M9 and for M0 and M3 to M5.
+- M9: the release tag waits for your yes. The app is hosted at https://xbahix3.github.io/leggo-app/ (public repository, GitHub Pages from the `gh-pages` branch, deployed by `.github/workflows/pages.yml` on each push to `leggo/rebuild`). The iPhone checklist (`docs/IPHONE_CHECKLIST.md`) is the gate for M9 and for M0 and M3 to M5.
 
 ## Known issues
 
@@ -166,7 +166,7 @@ Branch: `leggo/rebuild` (PR 1 stays open as reference; `master` is untouched). P
 
 ### Real iPhone verification
 
-None yet. Waiting on M0 hosting. To check first: Arabic text in Safari (في with its two dots, vowel marks in place).
+None yet. The app is hosted, so the checklist can run. To check first: Arabic text in Safari (في with its two dots, vowel marks in place).
 
 Fixed after reading the screenshots: an ordinary word that matched a dictionary entry exactly was labelled "name"; Italian sentences inside the Arabic interface now stay left-to-right so their punctuation sits in the right place.
 
@@ -180,5 +180,6 @@ CI runs on GitHub Actions in this private repository, which uses the free monthl
 
 ## Next steps
 
-1. Your yes to host Leggo, so the iPhone checklist can run, and to tag a release. Free hosts exist, but GitHub Pages is free only for public repositories, so the choice of host is yours.
+1. The iPhone checklist (`docs/IPHONE_CHECKLIST.md`) on your phone at https://xbahix3.github.io/leggo-app/.
+2. Your yes to tag a release.
 2. A fusha reader's check of the Arabic, and a person's read of the Ponte, Frasario and easier stories.
