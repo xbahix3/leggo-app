@@ -182,4 +182,4 @@ CI runs on GitHub Actions in this private repository, which uses the free monthl
 
 1. The iPhone checklist (`docs/IPHONE_CHECKLIST.md`) on your phone at https://xbahix3.github.io/leggo-app/.
 2. Your yes to tag a release.
-2. A fusha reader's check of the Arabic, and a person's read of the Ponte, Frasario and easier stories.
+3. A fusha reader's check of the Arabic, and a person's read of the Ponte, Frasario and easier stories.
