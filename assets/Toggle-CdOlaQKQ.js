@@ -1,0 +1,2 @@
+import{at as e}from"./main-BFVhmwVm.js";var t=e();function n({checked:e,onChange:n,label:r}){return(0,t.jsx)(`button`,{type:`button`,role:`switch`,"aria-checked":e,"aria-label":r,className:`toggle`,onClick:()=>n(!e)})}export{n as t};
+//# sourceMappingURL=Toggle-CdOlaQKQ.js.map
